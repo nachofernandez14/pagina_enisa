@@ -1,0 +1,150 @@
+<section class="relative min-h-screen overflow-hidden bg-ink text-white">
+  <div class="absolute inset-0 bg-gradient-to-br from-enisa-dark via-enisa to-ink opacity-90"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgba(255,255,255,0.14),transparent_55%)]"></div>
+
+  <div class="relative mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-6 pt-32 pb-12 lg:grid-cols-[1fr_1.2fr]">
+    <div class="max-w-2xl">
+      <p data-hero="eyebrow" class="mb-6 inline-block rounded-full border border-white/30 px-4 py-1 text-xs font-semibold tracking-widest uppercase">
+        Comercio exterior · Mendoza
+      </p>
+      <h1 data-hero="title" class="text-5xl leading-[1.05] font-black md:text-7xl">
+        30 años despachando en Mendoza
+      </h1>
+      <p data-hero="text" class="mt-6 max-w-xl text-lg text-white/85 md:text-xl">
+        Aduana, logística y comercio exterior con presencia real en el Puerto Terrestre Mendoza y la Zona Franca.
+      </p>
+      <div data-hero="cta" class="mt-10 flex flex-wrap gap-4">
+        <a href="#contacto" class="rounded-full bg-white px-7 py-3 font-bold text-enisa transition-transform hover:-translate-y-0.5">
+          Hablemos de tu operación
+        </a>
+        <a href="#servicios" class="rounded-full border border-white/60 px-7 py-3 font-bold text-white transition-colors hover:bg-white/10">
+          Ver servicios
+        </a>
+      </div>
+      <p data-hero="badge" class="mt-8 text-sm font-medium text-white/80">
+        Único despachante con oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca.
+      </p>
+    </div>
+
+    <div class="relative">
+      <svg id="crane-scene" viewBox="150 60 1010 440" class="h-auto w-full" role="img" aria-label="Grúa de puerto cargando un contenedor ENISA en un barco" fill="none">
+        <defs>
+          <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ff7a6b" stop-opacity="0.5" />
+            <stop offset="1" stop-color="#ff7a6b" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b91c1c" />
+            <stop offset="1" stop-color="#450a0a" />
+          </linearGradient>
+          <linearGradient id="quay" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4b5563" />
+            <stop offset="1" stop-color="#111318" />
+          </linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#374151" />
+            <stop offset="1" stop-color="#0b0f14" />
+          </linearGradient>
+          <pattern id="corr" width="6" height="30" patternUnits="userSpaceOnUse">
+            <line x1="3" y1="0" x2="3" y2="30" stroke="#000" stroke-opacity="0.22" stroke-width="1.5" />
+          </pattern>
+          <pattern id="lattice" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 0 L14 14 M14 0 L0 14" stroke="#000" stroke-opacity="0.35" stroke-width="1.5" />
+          </pattern>
+          <pattern id="wave" width="40" height="10" patternUnits="userSpaceOnUse">
+            <path d="M0 5 Q10 0 20 5 T40 5" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.2" />
+          </pattern>
+          <g id="c-red"><rect width="60" height="30" fill="#dc2626" /><rect width="60" height="30" fill="url(#corr)" /></g>
+          <g id="c-white"><rect width="60" height="30" fill="#e5e7eb" /><rect width="60" height="30" fill="url(#corr)" /></g>
+          <g id="c-gray"><rect width="60" height="30" fill="#4b5563" /><rect width="60" height="30" fill="url(#corr)" /></g>
+          <g id="enisa-box">
+            <rect width="60" height="30" fill="#f8fafc" />
+            <rect width="60" height="30" fill="url(#corr)" />
+            <rect width="60" height="4" fill="#dc2626" />
+            <rect y="26" width="60" height="4" fill="#dc2626" />
+            <image href="/enisa-logo.avif" x="3" y="5" width="54" height="20" />
+          </g>
+        </defs>
+
+        <g id="layer-back">
+          <circle cx="930" cy="170" r="170" fill="url(#sun)" />
+          <g fill="#2a0508" fill-opacity="0.45">
+            <rect x="1120" y="200" width="10" height="270" />
+            <rect x="1090" y="194" width="110" height="6" />
+            <rect x="1080" y="250" width="50" height="4" />
+          </g>
+          <g fill="#2a0508" fill-opacity="0.5">
+            <rect x="150" y="380" width="60" height="30" />
+            <rect x="212" y="380" width="60" height="30" />
+            <rect x="181" y="350" width="60" height="30" />
+            <rect x="150" y="410" width="60" height="30" />
+          </g>
+        </g>
+
+        <g id="layer-mid">
+          <g id="ship">
+            <path d="M590 380 H1140 Q1152 380 1138 418 L1100 472 H640 Q612 472 590 380 Z" fill="url(#hull)" />
+            <rect x="596" y="398" width="544" height="3" fill="#f3f4f6" fill-opacity="0.8" />
+            <rect x="590" y="376" width="560" height="5" fill="#374151" />
+            <use href="#c-white" x="610" y="348" />
+            <use href="#c-gray" x="670" y="348" />
+            <use href="#c-red" x="640" y="318" />
+            <rect x="1040" y="300" width="90" height="76" fill="#e5e7eb" />
+            <rect x="1048" y="316" width="74" height="10" fill="#111827" />
+            <rect x="1052" y="334" width="66" height="10" fill="#111827" />
+            <rect x="1062" y="262" width="46" height="38" fill="#dc2626" />
+            <rect x="1062" y="262" width="46" height="8" fill="#111827" />
+            <use id="slot-0" href="#c-gray" x="770" y="348" opacity="0" />
+            <use id="slot-1" href="#c-white" x="830" y="348" opacity="0" />
+            <use id="slot-2" href="#c-red" x="890" y="348" opacity="0" />
+            <use id="slot-3" href="#enisa-box" x="830" y="318" opacity="0" />
+            <g id="smoke" fill="#d1d5db">
+              <circle class="puff" cx="1085" cy="256" r="7" />
+              <circle class="puff" cx="1085" cy="256" r="7" />
+              <circle class="puff" cx="1085" cy="256" r="7" />
+            </g>
+          </g>
+
+          <rect x="200" y="112" width="100" height="24" fill="#4b5563" />
+          <rect x="262" y="90" width="38" height="26" fill="#dc2626" />
+          <rect x="268" y="96" width="26" height="10" fill="#111827" />
+          <rect x="262" y="462" width="76" height="8" fill="#374151" />
+          <path d="M276 470 H324 L306 120 H294 Z" fill="#cfd4db" />
+          <path d="M276 470 H324 L306 120 H294 Z" fill="url(#lattice)" />
+          <rect x="290" y="112" width="730" height="16" fill="#e5e7eb" />
+          <rect x="290" y="112" width="730" height="16" fill="url(#lattice)" />
+          <rect x="300" y="128" width="700" height="5" fill="#9ca3af" />
+          <circle class="blink" cx="300" cy="106" r="3" fill="#fca5a5" />
+          <circle class="blink" cx="1018" cy="110" r="3" fill="#fca5a5" />
+
+          <g id="trolley">
+            <rect x="284" y="133" width="32" height="16" fill="#374151" />
+            <rect x="284" y="133" width="32" height="16" fill="url(#lattice)" />
+            <line id="cable-l" x1="290" y1="149" x2="290" y2="152" stroke="#d1d5db" stroke-width="2" />
+            <line id="cable-r" x1="310" y1="149" x2="310" y2="152" stroke="#d1d5db" stroke-width="2" />
+            <g id="hook">
+              <rect x="278" y="152" width="44" height="5" fill="#9ca3af" />
+              <use id="box" href="#enisa-box" x="270" y="157" />
+            </g>
+          </g>
+        </g>
+
+        <g id="layer-front">
+          <rect x="0" y="440" width="640" height="60" fill="url(#quay)" />
+          <rect x="0" y="440" width="640" height="3" fill="#6b7280" />
+          <use href="#c-gray" x="40" y="410" />
+          <use href="#c-red" x="100" y="410" />
+          <use href="#c-white" x="40" y="380" />
+          <use href="#c-gray" x="150" y="410" />
+          <use href="#c-red" x="270" y="410" />
+          <rect x="640" y="440" width="560" height="60" fill="url(#sea)" />
+          <rect x="640" y="440" width="560" height="60" fill="url(#wave)" opacity="0.6" />
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/crane';
+</script>

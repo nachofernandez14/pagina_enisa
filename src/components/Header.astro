@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#trayectoria', label: 'Trayectoria' },
+  { href: '#flota', label: 'Flota' },
+  { href: '#presencia', label: 'Conexiones' },
+  { href: '#ubicacion', label: 'Ubicación' },
+];
+---
+
+<header id="header" class="fixed inset-x-0 top-4 z-50 px-4">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-white/10 bg-ink/90 py-2 pr-2 pl-2 text-white shadow-2xl backdrop-blur-md md:pl-3" aria-label="Principal">
+    <span class="rounded-full bg-white px-3 py-1.5">
+      <Logo />
+    </span>
+
+    <div class="hidden items-center gap-7 md:flex">
+      {links.map((link) => (
+        <a href={link.href} class="nav-link relative text-sm font-medium text-white/80 transition-colors hover:text-white">{link.label}</a>
+      ))}
+      <a href="#contacto" class="rounded-full bg-enisa px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-enisa-dark">
+        Contactar
+      </a>
+    </div>
+
+    <button id="menu-btn" class="mr-2 flex h-10 w-10 items-center justify-center rounded-full md:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </nav>
+
+  <div id="mobile-nav" class="mx-auto mt-2 hidden max-w-5xl rounded-3xl border border-white/10 bg-ink/95 p-6 text-white shadow-2xl backdrop-blur-md md:hidden">
+    <div class="flex flex-col gap-4">
+      {links.map((link) => (
+        <a href={link.href} class="font-medium text-white/90">{link.label}</a>
+      ))}
+      <a href="#contacto" class="mt-2 rounded-full bg-enisa px-5 py-3 text-center font-bold text-white">Contactar</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0;
+    background: var(--color-enisa);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,66 @@
+<section id="contacto" class="bg-white py-28">
+  <div class="mx-auto grid max-w-6xl gap-16 px-6 md:grid-cols-2">
+    <div>
+      <p data-reveal class="text-sm font-bold tracking-widest text-enisa uppercase">Contacto</p>
+      <h2 data-reveal class="mt-4 text-4xl font-black md:text-5xl">Contanos tu operación</h2>
+      <p data-reveal class="mt-6 text-lg text-muted">
+        Te respondemos con una propuesta para tu operación de importación o exportación.
+      </p>
+
+      <ul data-stagger class="mt-10 space-y-5 text-lg">
+        <li>
+          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Teléfono</span>
+          <a href="tel:+542616524481" class="font-medium hover:text-enisa">+54 261 652-4481</a>
+        </li>
+        <li>
+          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Administración</span>
+          <a href="mailto:administracion@enisa.com.ar" class="font-medium hover:text-enisa">administracion@enisa.com.ar</a>
+        </li>
+        <li>
+          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Importaciones</span>
+          <a href="mailto:importaciones@enisa.com.ar" class="font-medium hover:text-enisa">importaciones@enisa.com.ar</a>
+        </li>
+        <li>
+          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Exportaciones</span>
+          <a href="mailto:exportaciones@enisa.com.ar" class="font-medium hover:text-enisa">exportaciones@enisa.com.ar</a>
+        </li>
+      </ul>
+    </div>
+
+    <form data-reveal action="#" method="post" class="rounded-3xl bg-paper p-8 md:p-10">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block">
+          <span class="text-sm font-semibold">Nombre</span>
+          <input name="nombre" type="text" required class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Empresa</span>
+          <input name="empresa" type="text" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Email</span>
+          <input name="email" type="email" required class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Teléfono</span>
+          <input name="telefono" type="tel" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
+        </label>
+        <label class="block sm:col-span-2">
+          <span class="text-sm font-semibold">Tipo de operación</span>
+          <select name="operacion" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa">
+            <option>Importación</option>
+            <option>Exportación</option>
+            <option>Consulta general</option>
+          </select>
+        </label>
+        <label class="block sm:col-span-2">
+          <span class="text-sm font-semibold">Mensaje</span>
+          <textarea name="mensaje" rows="5" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa"></textarea>
+        </label>
+      </div>
+      <button type="submit" class="mt-8 w-full rounded-full bg-enisa px-7 py-4 font-bold text-white transition-colors hover:bg-enisa-dark">
+        Enviar consulta
+      </button>
+    </form>
+  </div>
+</section>

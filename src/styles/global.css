@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --color-enisa: #d10a14;
+  --color-enisa-dark: #a30010;
+  --color-ink: #1d1e20;
+  --color-muted: #5f6470;
+  --color-paper: #f4f4f5;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+body {
+  @apply bg-white text-ink font-sans;
+}
