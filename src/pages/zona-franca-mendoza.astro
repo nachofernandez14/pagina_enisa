@@ -1,0 +1,21 @@
+---
+import AdsLanding from '../components/AdsLanding.astro';
+
+const faq = [
+  { question: '¿Qué operaciones gestionan en Zona Franca?', answer: '[CONFIRMAR: tipos de operación, mercaderías y alcance del servicio en Zona Franca].' },
+  { question: '¿ENISA tiene oficina dentro de la Zona Franca?', answer: 'Sí. ENISA es el único despachante con oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca.' },
+  { question: '¿Qué información necesitan para consultar?', answer: 'Contanos la mercadería, el origen, el destino y qué operación querés realizar. El equipo te indicará qué otros datos necesita.' },
+  { question: '¿Qué documentación voy a necesitar?', answer: 'La documentación depende de la operación. [COMPLETAR: requisitos generales validados por ENISA].' },
+];
+---
+
+<AdsLanding
+  title="Operaciones en Zona Franca Mendoza | ENISA"
+  description="Consultá operaciones en Zona Franca Mendoza con ENISA, único despachante con oficinas dentro del predio y del PTM."
+  heading="Operaciones en Zona Franca Mendoza"
+  lead="Consultá tu operación con un despachante que tiene oficinas dentro de la Zona Franca y más de 30 años de trayectoria."
+  operation="una operación en Zona Franca Mendoza"
+  image="/flota-van.avif"
+  imageAlt="Vehículo de ENISA en Mendoza"
+  faq={faq}
+/>

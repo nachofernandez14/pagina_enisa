@@ -1,0 +1,21 @@
+---
+import AdsLanding from '../components/AdsLanding.astro';
+
+const faq = [
+  { question: '¿Qué datos necesitan para revisar mi exportación?', answer: 'Contanos qué mercadería querés exportar, desde dónde sale y cuál es su destino. Sumá la información de transporte si ya la tenés.' },
+  { question: '¿Puedo consultar antes de mi primera exportación?', answer: 'Sí, podés hacer una consulta previa. [CONFIRMAR: alcance del asesoramiento para primeras exportaciones].' },
+  { question: '¿Qué documentación voy a necesitar?', answer: 'Depende de la mercadería y la operación. [COMPLETAR: listado general validado por ENISA].' },
+  { question: '¿Coordinan la logística de salida?', answer: 'Coordinación logística con flota propia [CONFIRMAR: alcance y recorridos para exportaciones].' },
+];
+---
+
+<AdsLanding
+  title="Despacho de Exportación en Mendoza | ENISA"
+  description="Consultá tu exportación desde Mendoza con ENISA. +30 años y presencia en el PTM y la Zona Franca."
+  heading="Despacho de exportación en Mendoza"
+  lead="Consultá la salida de tu carga con un equipo presente en los puntos operativos de Mendoza."
+  operation="una exportación desde Mendoza"
+  image="/servicio-contenedores.avif"
+  imageAlt="Contenedores preparados en una terminal de carga"
+  faq={faq}
+/>

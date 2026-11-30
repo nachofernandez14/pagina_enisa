@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { whatsappUrl } from '../config/site';
+
+interface FaqItem { question: string; answer: string; }
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  operation: string;
+  image: string;
+  imageAlt: string;
+  faq: FaqItem[];
+  confirmService?: boolean;
+}
+
+const { title, description, heading, lead, operation, image, imageAlt, faq, confirmService = true } = Astro.props;
+const cta = whatsappUrl(operation);
+---
+
+<Layout title={title} description={description} noindex={true}>
+  <header class="ad-header">
+    <div class="container ad-header__inner">
+      <img src="/enisa-logo.avif" alt="ENISA Soluciones Aduaneras" width="154" height="67" />
+      <a class="button button--primary button--small" href={cta} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="ads_header">Consultar por WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ad-hero">
+      <div class="ad-hero__media" aria-hidden="true"><img src={image} alt="" width="768" height="550" fetchpriority="high" /></div>
+      <div class="container ad-hero__inner">
+        <div>
+          <p class="ad-hero__eyebrow">ENISA · Mendoza {confirmService && <span>[CONFIRMAR SERVICIO]</span>}</p>
+          <h1>{heading}</h1>
+          <p class="ad-hero__lead">{lead}</p>
+          <a class="button button--primary" href={cta} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="ads_hero">Hablar con un despachante <span aria-hidden="true">↗</span></a>
+          <p class="ad-hero__credential"><strong>Único despachante</strong> con oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca.</p>
+        </div>
+      </div>
+      <span class="sr-only">{imageAlt}</span>
+    </section>
+
+    <section class="ad-facts" aria-label="Razones para elegir ENISA">
+      <div class="container ad-facts__grid">
+        <div><strong>+30 años</strong><span>de trayectoria</span></div>
+        <div><strong>PTM + Zona Franca</strong><span>oficinas dentro</span></div>
+        <div><strong>Mendoza</strong><span>presencia operativa</span></div>
+      </div>
+    </section>
+
+    <section id="presencia" class="section ad-presence">
+      <div class="container ad-presence__grid">
+        <div><p class="eyebrow">Presencia real</p><h2 class="section-title">Cerca de tu carga. Desde el primer contacto.</h2></div>
+        <div class="ad-presence__copy">
+          <p>ENISA cuenta con oficinas en los puntos operativos de Mendoza y más de 30 años de trayectoria.</p>
+          <ul><li>Oficinas dentro del Puerto Terrestre Mendoza.</li><li>Oficinas dentro de la Zona Franca.</li><li>Consulta directa con el equipo por WhatsApp.</li></ul>
+          <p class="ad-presence__pending">Alcance específico de este servicio: <strong>[CONFIRMAR CON ENISA]</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper ad-proof" aria-labelledby="ad-proof-title">
+      <div class="container">
+        <p class="eyebrow">Experiencia de cliente</p>
+        <h2 id="ad-proof-title" class="sr-only">Testimonio de Mendohard S.A.</h2>
+        <blockquote>“Sus soluciones de comercio exterior han hecho nuestro proceso más sencillo y eficiente. Altamente recomendados.”</blockquote>
+        <p>Mendohard S.A. · Testimonio original</p>
+      </div>
+    </section>
+
+    <section class="section ad-faq" aria-labelledby="ad-faq-title">
+      <div class="container ad-faq__grid">
+        <div><p class="eyebrow">Preguntas frecuentes</p><h2 id="ad-faq-title" class="section-title">Antes de consultar.</h2></div>
+        <div>{faq.map((item, index) => <details open={index === 0}><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div>
+      </div>
+    </section>
+
+    <section id="contacto" class="ad-cta">
+      <div class="container">
+        <p>CONSULTA / ENISA / MENDOZA</p>
+        <h2>Contanos qué carga querés mover.</h2>
+        <p>Mercadería, origen y destino: con esos datos ya podés empezar la consulta.</p>
+        <a class="button button--primary" href={cta} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="ads_final">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+        <small>Tiempo de respuesta: [COMPLETAR]</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ad-footer"><div class="container"><span>© {new Date().getFullYear()} ENISA Soluciones Aduaneras</span><a href="/politica-de-privacidad">Privacidad</a></div></footer>
+  <a class="ad-mobile-cta" href={cta} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="ads_barra_mobile">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+</Layout>
+
+<style>
+  .ad-header { position: absolute; z-index: 5; right: 0; left: 0; padding-top: 1rem; }
+  .ad-header__inner { display: flex; align-items: center; justify-content: space-between; }
+  .ad-header img { width: 132px; height: auto; padding: .2rem .45rem; background: #fff; }
+  .ad-hero { position: relative; min-height: 720px; background: #141819; color: #fff; }
+  .ad-hero__media { position: absolute; inset: 0; }
+  .ad-hero__media::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 13 15 / .97) 10%, rgb(10 13 15 / .8) 52%, rgb(10 13 15 / .25)), linear-gradient(0deg, rgb(10 13 15 / .55), transparent); content: ''; }
+  .ad-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+  .ad-hero__inner { position: relative; display: flex; min-height: 720px; align-items: center; padding-top: 7rem; padding-bottom: 4rem; }
+  .ad-hero__inner > div { max-width: 690px; }
+  .ad-hero__eyebrow { margin: 0 0 1.4rem; color: #e2e6e7; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .ad-hero__eyebrow span { display: block; width: max-content; margin-top: .5rem; padding: .25rem .35rem; background: #fff; color: #8c0710; font-size: .58rem; }
+  h1 { margin: 0; font-size: clamp(2.8rem, 6vw, 5.25rem); font-weight: 820; letter-spacing: -.055em; line-height: 1; text-wrap: balance; }
+  .ad-hero__lead { max-width: 580px; margin: 1.5rem 0 2rem; color: #e0e4e5; font-size: 1.1rem; line-height: 1.6; }
+  .ad-hero__credential { max-width: 570px; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .3); color: #e5e8e9; font-size: .86rem; line-height: 1.55; }
+  .ad-facts { border-bottom: 1px solid var(--color-line); }
+  .ad-facts__grid { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .ad-facts__grid > div { display: flex; flex-direction: column; gap: .25rem; padding-left: 2rem; border-left: 1px solid var(--color-line); }
+  .ad-facts__grid > div:first-child { padding-left: 0; border: 0; }
+  .ad-facts strong { font-size: 1.25rem; }
+  .ad-facts span { color: var(--color-muted); font-size: .8rem; }
+  .ad-presence__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 8rem); }
+  .ad-presence__copy > p:first-child { margin: 0; color: var(--color-muted); font-size: 1.1rem; line-height: 1.7; }
+  ul { margin: 2rem 0; padding: 0; border-top: 1px solid var(--color-line); list-style: none; }
+  li { padding: 1rem 0 1rem 1.5rem; border-bottom: 1px solid var(--color-line); font-size: .9rem; }
+  li::before { margin-left: -1.5rem; margin-right: .75rem; color: var(--color-enisa); content: '■'; font-size: .55rem; }
+  .ad-presence__pending { color: #6b4a4d; font-size: .75rem; }
+  .ad-proof blockquote { max-width: 950px; margin: 1.5rem 0; font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.35; }
+  .ad-proof .container > p:last-child { color: var(--color-muted); font-size: .8rem; }
+  .ad-faq__grid { display: grid; grid-template-columns: .65fr 1.35fr; gap: clamp(3rem, 8vw, 8rem); }
+  details { border-top: 1px solid var(--color-line); }
+  details:last-child { border-bottom: 1px solid var(--color-line); }
+  summary { display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: var(--color-enisa); font-size: 1.4rem; font-weight: 400; }
+  details[open] summary span { transform: rotate(45deg); }
+  details p { margin: 0 2rem 1.5rem 0; color: var(--color-muted); font-size: .9rem; line-height: 1.7; }
+  .ad-cta { padding-block: var(--section-space); background: #171b1d; color: #fff; text-align: center; }
+  .ad-cta .container { display: flex; flex-direction: column; align-items: center; }
+  .ad-cta .container > p:first-child { color: #ff656d; font-family: ui-monospace, monospace; font-size: .65rem; letter-spacing: .1em; }
+  h2 { max-width: 720px; margin: 1rem 0; font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -.045em; line-height: 1.05; }
+  .ad-cta .container > p:nth-of-type(2) { max-width: 550px; margin: 0 0 2rem; color: #c3c9ca; line-height: 1.6; }
+  .ad-cta small { margin-top: 1rem; color: #aeb6b8; }
+  .ad-footer { padding-block: 1.5rem; background: #0e1112; color: #9fa8aa; font-size: .7rem; }
+  .ad-footer .container { display: flex; justify-content: space-between; gap: 1rem; }
+  .ad-footer a { text-decoration: underline; }
+  .ad-mobile-cta { display: none; }
+  @media (max-width: 700px) {
+    .ad-header .button { min-height: 40px; padding: .55rem .75rem; font-size: .72rem; }
+    .ad-header img { width: 105px; }
+    .ad-hero, .ad-hero__inner { min-height: 750px; }
+    .ad-hero__inner { align-items: flex-end; padding-bottom: 3.5rem; }
+    .ad-hero__media::after { background: linear-gradient(90deg, rgb(10 13 15 / .92), rgb(10 13 15 / .6)), linear-gradient(0deg, rgb(10 13 15 / .85), transparent); }
+    h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
+    .ad-hero .button { width: 100%; }
+    .ad-facts__grid { grid-template-columns: 1fr; padding-top: .5rem; padding-bottom: .5rem; }
+    .ad-facts__grid > div, .ad-facts__grid > div:first-child { padding: .75rem 0; border-top: 1px solid var(--color-line); border-left: 0; }
+    .ad-facts__grid > div:first-child { border-top: 0; }
+    .ad-presence__grid, .ad-faq__grid { grid-template-columns: 1fr; gap: 2rem; }
+    .ad-mobile-cta { position: fixed; z-index: 60; right: 0; bottom: 0; left: 0; display: flex; min-height: 68px; align-items: center; justify-content: center; gap: .6rem; padding-bottom: env(safe-area-inset-bottom); background: var(--color-enisa); color: #fff; font-size: .9rem; font-weight: 750; }
+  }
+</style>
