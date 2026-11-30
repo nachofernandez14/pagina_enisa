@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { site } from '../config/site';
+---
+
+<Layout title="Política de Privacidad | ENISA" description="Información sobre el tratamiento de datos personales en el sitio web de ENISA Soluciones Aduaneras.">
+  <header class="privacy-header"><div class="container"><Logo /><a href="/">Volver al inicio</a></div></header>
+  <main class="privacy-main">
+    <div class="container privacy-grid">
+      <aside><p class="eyebrow">Información legal</p><h1>Política de privacidad</h1><p>Última actualización: noviembre de 2026.</p></aside>
+      <div class="privacy-content">
+        <section><h2>1. Responsable y contacto</h2><p>ENISA Soluciones Aduaneras. Consultas sobre privacidad: <a href={`mailto:${site.email}`}>{site.email}</a>. Datos legales y dirección del responsable: <strong>[COMPLETAR]</strong>.</p></section>
+        <section><h2>2. Datos que recopilamos</h2><p>Cuando enviás el formulario, recopilamos nombre, teléfono, tipo de operación y el mensaje que decidas compartir. También podemos recibir parámetros de campaña (UTM y gclid) asociados a tu visita.</p></section>
+        <section><h2>3. Para qué los usamos</h2><p>Para responder consultas, revisar la operación informada, mantener la comunicación comercial solicitada y medir el resultado de las campañas. No pedimos datos aduaneros sensibles a través de este formulario.</p></section>
+        <section><h2>4. Formulario y proveedores</h2><p>Las consultas se envían al equipo de ENISA mediante el proveedor configurado para el formulario. Proveedor, ubicación de servidores y encargados de tratamiento: <strong>[COMPLETAR cuando se defina el endpoint]</strong>.</p></section>
+        <section><h2>5. Analítica y publicidad</h2><p>El sitio está preparado para utilizar Google Analytics 4 y Google Ads únicamente cuando se configuren sus identificadores. Estas herramientas pueden registrar eventos de contacto y datos de campaña. La configuración de consentimiento requerida para cada región debe validarse antes de activarlas. <strong>[COMPLETAR: configuración legal y de consentimiento aplicable]</strong>.</p></section>
+        <section><h2>6. Conservación y derechos</h2><p>Plazo de conservación de consultas y registros de campaña: <strong>[COMPLETAR]</strong>. Para solicitar acceso, corrección, actualización o eliminación de tus datos, escribí a <a href={`mailto:${site.email}`}>{site.email}</a>.</p></section>
+        <section><h2>7. Alcance de esta política</h2><p>Esta página se refiere al sitio público de ENISA y sus formularios. La política debe ser revisada por el responsable legal de ENISA antes de su publicación definitiva. <strong>[COMPLETAR: revisión legal]</strong>.</p></section>
+      </div>
+    </div>
+  </main>
+  <footer class="privacy-footer"><div class="container">© {new Date().getFullYear()} ENISA Soluciones Aduaneras · <a href={`mailto:${site.email}`}>{site.email}</a></div></footer>
+</Layout>
+
+<style>
+  .privacy-header { border-bottom: 1px solid var(--color-line); }
+  .privacy-header .container { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; padding-bottom: 1rem; }
+  .privacy-header a { font-size: .8rem; font-weight: 700; }
+  .privacy-main { padding-block: var(--section-space); }
+  .privacy-grid { display: grid; grid-template-columns: .65fr 1.35fr; align-items: start; gap: clamp(3rem, 8vw, 8rem); }
+  h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -.05em; line-height: 1; }
+  aside > p:last-child { margin-top: 1.5rem; color: var(--color-muted); font-size: .75rem; }
+  .privacy-content section { padding: 0 0 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--color-line); }
+  h2 { margin: 0 0 .8rem; font-size: 1.15rem; }
+  .privacy-content p { margin: 0; color: var(--color-muted); line-height: 1.75; }
+  .privacy-content a { color: #a50710; text-decoration: underline; overflow-wrap: anywhere; }
+  .privacy-footer { padding-block: 1.5rem; background: #171b1d; color: #c5cbcc; font-size: .75rem; }
+  @media (max-width: 700px) { .privacy-grid { grid-template-columns: 1fr; gap: 3rem; } }
+</style>

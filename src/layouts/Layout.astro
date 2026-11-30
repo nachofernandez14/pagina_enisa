@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { site } from '../config/site';
 
 interface Props {
   title: string;
@@ -9,6 +10,35 @@ interface Props {
 
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.jpg', Astro.site);
+const ga4Id = import.meta.env.PUBLIC_GA4_ID || '';
+const adsId = import.meta.env.PUBLIC_GOOGLE_ADS_ID || '';
+const measurementId = ga4Id || adsId;
+const streetAddress = import.meta.env.PUBLIC_STREET_ADDRESS || '';
+const openingHours = import.meta.env.PUBLIC_OPENING_HOURS || '';
+const googleBusinessUrl = import.meta.env.PUBLIC_GOOGLE_BUSINESS_URL || '';
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.url}/#empresa`,
+  name: site.fullName,
+  url: site.url,
+  telephone: site.phoneDisplay,
+  email: site.email,
+  logo: new URL('/enisa-logo.avif', Astro.site),
+  image: ogImage,
+  description: 'Despachante de aduana en Mendoza con más de 30 años y oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca.',
+  address: {
+    '@type': 'PostalAddress',
+    ...(streetAddress ? { streetAddress } : {}),
+    addressLocality: 'Mendoza',
+    addressRegion: 'Mendoza',
+    addressCountry: 'AR',
+  },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+  hasMap: googleBusinessUrl || site.mapsUrl,
+  ...(openingHours ? { openingHours } : {}),
+};
 ---
 
 <!doctype html>
@@ -22,16 +52,36 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.fullName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={new URL('/og-image.jpg', Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ENISA Soluciones Aduaneras en Mendoza" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    {measurementId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+        <script is:inline define:vars={{ ga4Id, adsId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          if (ga4Id) gtag('config', ga4Id);
+          if (adsId) gtag('config', adsId);
+        </script>
+      </>
+    )}
   </head>
   <body>
     <slot />
-    <script>
-      import '../scripts/motion';
-    </script>
+    <script>import '../scripts/motion';</script>
+    <script>import '../scripts/analytics';</script>
   </body>
 </html>

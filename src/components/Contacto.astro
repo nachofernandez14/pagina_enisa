@@ -1,6 +1,8 @@
 ---
 import { site, whatsappUrl } from '../config/site';
 import ContactForm from './ContactForm.astro';
+
+const googleBusinessUrl = import.meta.env.PUBLIC_GOOGLE_BUSINESS_URL || '';
 ---
 
 <section id="contacto" class="section section--dark contact" aria-labelledby="contact-title">
@@ -33,6 +35,7 @@ import ContactForm from './ContactForm.astro';
       <p>Oficinas en cada punto operativo, incluidas el Puerto Terrestre Mendoza y la Zona Franca.</p>
       <p>Dirección postal: <strong>[COMPLETAR]</strong></p>
       <a href={site.mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
+      {googleBusinessUrl && <a href={googleBusinessUrl} target="_blank" rel="noopener">Ver Google Business Profile <span aria-hidden="true">↗</span></a>}
     </div>
     <div class="contact__map">
       <iframe src="https://www.google.com/maps?q=Enisa+Soluciones+Aduaneras+Mendoza&output=embed" title="Buscar ENISA Soluciones Aduaneras en Mendoza" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
