@@ -57,6 +57,7 @@ if (route) {
   const updateRoute = () => {
     const maximum = document.documentElement.scrollHeight - window.innerHeight;
     const progress = maximum > 0 ? Math.min(Math.max(window.scrollY / maximum, 0), 1) : 0;
+    route.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.7);
     const activeIndex = Math.min(stops.length - 1, Math.floor(progress * stops.length));
 
     route.style.setProperty('--route-progress', progress.toFixed(4));

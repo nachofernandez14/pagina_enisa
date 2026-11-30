@@ -26,7 +26,8 @@ const stops = [
 </aside>
 
 <style>
-  .route-progress { --route-progress: 0; position: fixed; z-index: 30; top: 50%; right: 14px; display: none; width: 132px; color: #7b8588; pointer-events: none; transform: translateY(-50%); }
+  .route-progress { --route-progress: 0; position: fixed; z-index: 30; top: 50%; right: 14px; display: none; width: 132px; padding: .7rem .75rem; border-radius: .25rem; background: rgb(246 247 245 / .8); color: #626b6e; box-shadow: 0 8px 24px rgb(13 18 20 / .12); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity .4s ease; }
+  .route-progress.is-visible { opacity: 1; pointer-events: auto; }
   .route-progress__header, .route-progress__footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-family: ui-monospace, monospace; text-transform: uppercase; }
   .route-progress__header { padding-bottom: .7rem; border-bottom: 1px solid rgb(112 123 126 / .25); }
   .route-progress__header span { color: #626b6e; font-size: .53rem; letter-spacing: .08em; }
