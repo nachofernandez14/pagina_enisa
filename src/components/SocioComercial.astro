@@ -1,0 +1,39 @@
+<section id="socio-comercial" class="section partner" aria-labelledby="partner-title">
+  <div class="container partner__grid">
+    <div>
+      <p class="eyebrow">Socio comercial</p>
+      <h2 id="partner-title" class="section-title">Una red que amplía tu operación.</h2>
+      <p class="section-intro">
+        Global Value Partners · ENAGLOBALTRADE · METINATRADE · Consultoría Integral.
+      </p>
+      <p class="partner__note">Alianza comercial presentada por ENISA.</p>
+    </div>
+    <figure>
+      <img
+        src="/global-value-partners.avif"
+        alt="Global Value Partners, ENAGLOBALTRADE, METINATRADE y Consultoría Integral"
+        width="768"
+        height="333"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>GLOBAL VALUE PARTNERS / ENISA</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .partner { background: #f2f3f1; }
+  .partner__grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(3rem, 9vw, 9rem); }
+  .partner__note { margin: 1.5rem 0 0; color: var(--color-muted); font-size: .78rem; }
+  figure { position: relative; margin: 0; padding: 1.5rem; border: 1px solid #cdd3d1; background: #fff; }
+  figure::before, figure::after { position: absolute; top: .55rem; width: 7px; height: 7px; border: 1px solid #929b9d; border-radius: 50%; content: ''; }
+  figure::before { left: .55rem; }
+  figure::after { right: .55rem; }
+  img { width: 100%; height: auto; }
+  figcaption { margin-top: .75rem; color: #626b6e; font-family: ui-monospace, monospace; font-size: .62rem; letter-spacing: .1em; }
+  @media (max-width: 750px) {
+    .partner__grid { grid-template-columns: 1fr; gap: 2rem; }
+    figure { padding: 1rem; }
+  }
+</style>
