@@ -57,6 +57,10 @@ section[id] { scroll-margin-top: 1.5rem; }
   .button:hover { transform: none; }
 }
 
+details { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: hidden; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+
 /* El contenido nunca depende de estas animaciones para ser visible. */
 .motion-ready [data-seal]:not(.is-stamped) { opacity: 0; }
 [data-seal].is-stamped { animation: seal-drop .65s cubic-bezier(.2,.8,.25,1.25) both; }
@@ -95,5 +99,6 @@ section[id] { scroll-margin-top: 1.5rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .motion-ready [data-seal]:not(.is-stamped) { opacity: 1; }
+  details::details-content { transition: none; }
   .presence__route { stroke-dashoffset: 0; }
 }

@@ -1,4 +1,6 @@
 ---
+import Truck from '@lucide/astro/icons/truck';
+
 const stops = [
   { number: '01', label: 'PTM', detail: 'Puerto Terrestre', href: '#por-que-ptm' },
   { number: '02', label: 'Zona Franca', detail: 'Oficinas ENISA', href: '#zona-franca' },
@@ -11,7 +13,7 @@ const stops = [
   <div class="route-progress__header"><span>EN / Recorrido</span><strong>MZA</strong></div>
   <nav aria-label="Recorrido por la página">
     <div class="route-progress__track" aria-hidden="true"><i></i></div>
-    <svg class="route-progress__vehicle" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v11H3zM14 9h4l3 3v4h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+    <span class="route-progress__vehicle" aria-hidden="true"><Truck size={16} stroke-width={1.6} /></span>
     <ol>
       {stops.map((stop, index) => (
         <li class:list={[{ 'is-active': index === 0 }]} data-route-stop>
@@ -24,19 +26,20 @@ const stops = [
 </aside>
 
 <style>
-  .route-progress { --route-progress: 0; position: fixed; z-index: 30; top: 50%; right: 14px; display: none; width: 142px; padding: .85rem; border: 1px solid rgb(112 123 126 / .35); background: rgb(250 251 249 / .91); box-shadow: 0 12px 35px rgb(19 26 28 / .12); backdrop-filter: blur(12px); transform: translateY(-50%); }
+  .route-progress { --route-progress: 0; position: fixed; z-index: 30; top: 50%; right: 14px; display: none; width: 132px; color: #7b8588; pointer-events: none; transform: translateY(-50%); }
   .route-progress__header, .route-progress__footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-family: ui-monospace, monospace; text-transform: uppercase; }
-  .route-progress__header { padding-bottom: .7rem; border-bottom: 1px solid #d6dcda; }
+  .route-progress__header { padding-bottom: .7rem; border-bottom: 1px solid rgb(112 123 126 / .25); }
   .route-progress__header span { color: #626b6e; font-size: .53rem; letter-spacing: .08em; }
   .route-progress__header strong { color: #a50710; font-size: .7rem; letter-spacing: .08em; }
   nav { position: relative; padding: .85rem 0; }
   .route-progress__track { position: absolute; top: 1.15rem; bottom: 1.15rem; left: 5px; width: 1px; background: #c3cbca; }
   .route-progress__track i { display: block; width: 2px; height: 100%; background: var(--color-enisa); transform: scaleY(var(--route-progress)); transform-origin: top; }
-  .route-progress__vehicle { position: absolute; z-index: 2; top: calc(.3rem + var(--route-offset, 0%)); left: -3px; width: 17px; height: 17px; padding: 2px; background: #fff; fill: none; stroke: var(--color-enisa); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .route-progress__vehicle { position: absolute; z-index: 2; top: calc(.3rem + var(--route-offset, 0%)); left: -6px; display: flex; color: #8a9396; opacity: .7; transition: top .35s ease-out; }
+  .route-progress__vehicle svg { fill: none; }
   ol { display: grid; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
   li { position: relative; padding-left: 20px; }
   li::before { position: absolute; z-index: 1; top: .55rem; left: 2px; width: 7px; height: 7px; border: 1px solid #899496; border-radius: 50%; background: #fff; content: ''; transition: background .2s, border-color .2s; }
-  a { display: flex; gap: .5rem; color: #626b6e; }
+  a { display: flex; gap: .5rem; color: #626b6e; pointer-events: auto; }
   a > span { padding-top: .1rem; font-family: ui-monospace, monospace; font-size: .52rem; }
   a strong { font-size: .65rem; line-height: 1.2; }
   a small { display: block; margin-top: .2rem; color: #778184; font-size: .52rem; font-weight: 400; }
@@ -44,8 +47,8 @@ const stops = [
   li.is-active a { color: #a50710; }
   li.is-active a small { color: #626b6e; }
   a:hover { color: #a50710; }
-  .route-progress__footer { padding-top: .65rem; border-top: 1px solid #d6dcda; color: #778184; font-size: .5rem; }
+  .route-progress__footer { padding-top: .65rem; border-top: 1px solid rgb(112 123 126 / .25); color: #8a9396; font-size: .5rem; }
   .route-progress__footer span:first-child { color: #a50710; font-size: .75rem; font-weight: 800; }
   @media (min-width: 1280px) { .route-progress { display: block; } }
-  @media (min-width: 1550px) { .route-progress { right: 22px; width: 158px; padding: 1rem; } a strong { font-size: .7rem; } }
+  @media (min-width: 1550px) { .route-progress { right: 22px; width: 146px; } a strong { font-size: .7rem; } }
 </style>

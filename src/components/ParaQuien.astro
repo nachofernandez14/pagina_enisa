@@ -1,10 +1,13 @@
 ---
+import ArrowDownToLine from '@lucide/astro/icons/arrow-down-to-line';
+import ArrowUpFromLine from '@lucide/astro/icons/arrow-up-from-line';
+import Sprout from '@lucide/astro/icons/sprout';
 import { whatsappUrl } from '../config/site';
 
 const audiences = [
-  { number: '01', code: 'IMP / MZA', title: 'Importadores', text: 'Para gestionar el ingreso de tu mercadería y coordinar los pasos de la operación.', operation: 'una importación', icon: 'import' },
-  { number: '02', code: 'EXP / MZA', title: 'Exportadores', text: 'Para preparar el despacho de tu carga desde Mendoza hacia el exterior.', operation: 'una exportación', icon: 'export' },
-  { number: '03', code: 'NEW / MZA', title: 'Empresas que recién empiezan', text: 'Para hacer una primera consulta antes de avanzar con tu operación.', operation: 'mi primera operación de comercio exterior', icon: 'start' },
+  { number: '01', code: 'IMP / MZA', title: 'Importadores', text: 'Para gestionar el ingreso de tu mercadería y coordinar los pasos de la operación.', operation: 'una importación', Icon: ArrowDownToLine },
+  { number: '02', code: 'EXP / MZA', title: 'Exportadores', text: 'Para preparar el despacho de tu carga desde Mendoza hacia el exterior.', operation: 'una exportación', Icon: ArrowUpFromLine },
+  { number: '03', code: 'NEW / MZA', title: 'Empresas que recién empiezan', text: 'Para hacer una primera consulta antes de avanzar con tu operación.', operation: 'mi primera operación de comercio exterior', Icon: Sprout },
 ];
 ---
 
@@ -21,13 +24,7 @@ const audiences = [
           <div class="audience__meta"><span>{item.number}</span><span>{item.code}</span></div>
           <div class="audience__main">
             <div><h3>{item.title}</h3><p>{item.text}</p></div>
-            <div class="audience__icon" aria-hidden="true">
-              <svg viewBox="0 0 76 76">
-                {item.icon === 'import' && <><path d="M17 25h42v34H17zM25 25v34M34 25v34M43 25v34M52 25v34"/><path class="audience__accent" d="M38 7v24m-8-8 8 8 8-8M12 65h52"/></>}
-                {item.icon === 'export' && <><path d="M17 25h42v34H17zM25 25v34M34 25v34M43 25v34M52 25v34"/><path class="audience__accent" d="M38 31V7m-8 8 8-8 8 8M12 65h52"/></>}
-                {item.icon === 'start' && <><circle cx="17" cy="55" r="5"/><circle cx="59" cy="19" r="5"/><path d="M22 54c25 2 3-29 32-31"/><path class="audience__accent" d="m46 17 11 1-2 11M12 20h20M12 27h13"/></>}
-              </svg>
-            </div>
+            <div class="audience__icon" aria-hidden="true"><item.Icon size={34} stroke-width={1.5} /></div>
           </div>
           <a href={whatsappUrl(item.operation)} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="para_quien">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
         </article>
@@ -51,24 +48,21 @@ const audiences = [
   .audience__main { display: grid; grid-template-columns: 1fr 76px; align-items: start; gap: .75rem; }
   h3 { margin: 1.7rem 0 .8rem; font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
   p { margin: 0; color: var(--color-muted); line-height: 1.65; }
-  .audience__icon { margin-top: 1.2rem; color: #6a7578; }
-  .audience__icon svg { width: 76px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  .audience__icon .audience__accent { stroke: var(--color-enisa); }
-  .audience__item:hover .audience__icon { animation: audience-icon .45s ease-out; }
+  .audience__icon { display: flex; width: 58px; height: 58px; align-items: center; justify-content: center; margin-top: 1.2rem; border: 1px solid var(--color-line); border-radius: .25rem; background: #fff; color: var(--color-enisa); }
+  .audience__icon svg { fill: none; }
+  .audience__item:hover .audience__icon svg { animation: audience-icon .45s ease-out; }
   a { display: inline-flex; align-self: flex-start; gap: .5rem; margin-top: auto; padding-top: 1.5rem; color: #a50710; font-size: .88rem; font-weight: 750; }
   a:hover { text-decoration: underline; text-underline-offset: .25rem; }
   @keyframes audience-icon { 50% { transform: translateY(-4px) rotate(-2deg); } }
   @media (max-width: 900px) {
     .audience__main { grid-template-columns: 1fr 58px; }
-    .audience__icon svg { width: 58px; }
   }
   @media (max-width: 800px) {
     .audience__heading { display: block; }
     .audience__heading .section-intro { margin-top: 1rem; }
     .audience__grid { grid-template-columns: 1fr; margin-top: 2.5rem; }
     .audience__item { min-height: 0; }
-    .audience__main { grid-template-columns: 1fr 76px; }
-    .audience__icon svg { width: 76px; }
+    .audience__main { grid-template-columns: 1fr 58px; }
     h3 { margin-top: 1.25rem; }
     a { margin-top: 1rem; }
   }

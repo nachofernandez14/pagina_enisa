@@ -1,9 +1,14 @@
 ---
+import MessageSquareMore from '@lucide/astro/icons/message-square-more';
+import FileCheck from '@lucide/astro/icons/file-check';
+import Truck from '@lucide/astro/icons/truck';
+import PackageCheck from '@lucide/astro/icons/package-check';
+
 const steps = [
-  { number: '01', label: 'Contacto', title: 'Contanos tu operación', text: 'Tipo de mercadería, origen, destino y si querés importar o exportar.', scene: 'talk' },
-  { number: '02', label: 'Revisión', title: 'Revisamos la información', text: 'Analizamos los datos disponibles y te indicamos qué necesitamos para avanzar.', scene: 'docs' },
-  { number: '03', label: 'Despacho', title: 'Coordinamos el despacho', text: 'Gestionamos la operatoria aduanera y los pasos necesarios para tu carga.', scene: 'truck' },
-  { number: '04', label: 'Cierre', title: 'Te acompañamos al cierre', text: 'Coordinamos los próximos pasos y te mantenemos al tanto de la operación.', scene: 'close' },
+  { number: '01', label: 'Contacto', title: 'Contanos tu operación', text: 'Tipo de mercadería, origen, destino y si querés importar o exportar.', scene: 'talk', Icon: MessageSquareMore },
+  { number: '02', label: 'Revisión', title: 'Revisamos la información', text: 'Analizamos los datos disponibles y te indicamos qué necesitamos para avanzar.', scene: 'docs', Icon: FileCheck },
+  { number: '03', label: 'Despacho', title: 'Coordinamos el despacho', text: 'Gestionamos la operatoria aduanera y los pasos necesarios para tu carga.', scene: 'truck', Icon: Truck },
+  { number: '04', label: 'Cierre', title: 'Te acompañamos al cierre', text: 'Coordinamos los próximos pasos y te mantenemos al tanto de la operación.', scene: 'close', Icon: PackageCheck },
 ];
 ---
 
@@ -18,41 +23,8 @@ const steps = [
         <li class="process__step" data-process-step>
           <span class="process__number">{step.number}<small>{step.label}</small></span>
           <div class="process__copy"><h3>{step.title}</h3><p>{step.text}</p></div>
-          <div class={`process__scene process__scene--${step.scene}`} aria-hidden="true">
-            {step.scene === 'talk' && (
-              <svg viewBox="0 0 120 72">
-                <g class="process__bubble process__bubble--one"><path d="M39 7h30v17H51l-7 5v-5h-5Z"/><path d="M46 13h16M46 18h11"/></g>
-                <g class="process__bubble process__bubble--two"><path d="M63 29h29v16H73l-5 4v-4h-5Z"/><path d="M70 35h15M70 40h9"/></g>
-                <g class="process__person process__person--left"><circle cx="22" cy="35" r="6"/><path d="M10 64c0-12 5-19 12-19s12 7 12 19M28 33l4-2"/></g>
-                <g class="process__person process__person--right"><circle cx="99" cy="48" r="6"/><path d="M87 70c0-10 5-16 12-16s12 6 12 16M93 46l-4-2"/></g>
-              </svg>
-            )}
-            {step.scene === 'docs' && (
-              <svg viewBox="0 0 120 72">
-                <path d="M51 9h37v48H51z"/>
-                <g class="process__paper"><path d="M41 15h38v47H41z"/><path d="M49 25h21M49 32h17M49 39h20M49 46h13"/></g>
-                <g class="process__hand"><path d="M4 50c13-2 23-8 32-16l12 5-7 9 14-3 5 6-25 15H4Z"/><path d="M36 34l7-5 10 4-5 6"/></g>
-                <g class="process__check"><circle cx="96" cy="19" r="11"/><path d="m90 19 4 4 8-9"/></g>
-              </svg>
-            )}
-            {step.scene === 'truck' && (
-              <svg viewBox="0 0 120 72">
-                <path class="process__road" d="M2 63h116"/>
-                <g class="process__truck"><path d="M12 23h57v31H12z"/><path d="M69 34h17l13 11v9H69Z"/><path d="M79 39h7l7 6H79Z"/><path d="M20 28v21M29 28v21M38 28v21M47 28v21M56 28v21"/>
-                  <g class="process__wheel"><circle cx="29" cy="55" r="7"/><path d="M29 49v12M23 55h12"/></g>
-                  <g class="process__wheel"><circle cx="82" cy="55" r="7"/><path d="M82 49v12M76 55h12"/></g>
-                </g>
-                <path class="process__motion-line" d="M3 31h12M0 40h15M5 49h10"/>
-              </svg>
-            )}
-            {step.scene === 'close' && (
-              <svg viewBox="0 0 120 72">
-                <path d="M25 8h70v57H25zM20 65h80"/>
-                <g class="process__door process__door--left"><path d="M26 9h34v55H26z"/><path d="M34 15v43M43 15v43M52 15v43M56 36h3"/></g>
-                <g class="process__door process__door--right"><path d="M60 9h34v55H60z"/><path d="M68 15v43M77 15v43M86 15v43M61 36h3"/></g>
-                <g class="process__check process__close-check"><circle cx="97" cy="17" r="12"/><path d="m90 17 5 5 9-10"/></g>
-              </svg>
-            )}
+          <div class={`process__tile process__tile--${step.scene}`} aria-hidden="true">
+            <step.Icon size={26} stroke-width={1.6} />
           </div>
         </li>
       ))}
@@ -65,63 +37,40 @@ const steps = [
   .process__heading > p { margin: 0 0 .4rem; color: var(--color-muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .process__heading > p span { margin-left: .5rem; color: var(--color-enisa); }
   .process__list { margin: 3rem 0 0; padding: 0; border-top: 1px solid var(--color-line); list-style: none; }
-  .process__step { display: grid; grid-template-columns: 100px 1fr 116px; align-items: center; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--color-line); transition: background-color .25s, padding .25s; }
+  .process__step { display: grid; grid-template-columns: 100px 1fr 72px; align-items: center; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--color-line); transition: background-color .25s; }
   .process__step.is-active { background: linear-gradient(90deg, rgb(209 10 20 / .035), transparent 70%); }
   .process__number { display: flex; flex-direction: column; gap: .45rem; color: #a50710; font-family: ui-monospace, monospace; font-size: .8rem; }
   .process__number small { color: #626b6e; font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .process__copy { display: grid; grid-template-columns: minmax(230px, .8fr) 1fr; align-items: center; gap: 2rem; }
   h3 { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
   p { margin: 0; color: var(--color-muted); line-height: 1.6; }
-  .process__scene { width: 116px; height: 72px; color: #5d696c; }
-  .process__scene svg { width: 100%; height: 100%; overflow: hidden; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .process__bubble, .process__check { stroke: var(--color-enisa); }
-  .process__bubble--two { color: #8c9698; }
-  .process__paper { fill: #fff; }
-  .process__hand { color: #8a9496; }
-  .process__check { fill: #fff; }
-  .process__road { stroke: #9da5a7; stroke-dasharray: 7 6; }
-  .process__truck { color: #4e5a5d; }
-  .process__motion-line { stroke: var(--color-enisa); }
-  .process__door { fill: #f2f3f1; }
-  .process__door--left { transform: translateX(13px); }
-  .process__door--right { transform: translateX(-13px); }
-  .process__step.is-active .process__person--left { animation: person-talk 2.4s ease-in-out infinite; }
-  .process__step.is-active .process__person--right { animation: person-talk 2.4s .5s ease-in-out infinite reverse; }
-  .process__step.is-active .process__bubble--one { animation: bubble-talk 2.4s ease-in-out infinite; }
-  .process__step.is-active .process__bubble--two { animation: bubble-talk 2.4s 1.2s ease-in-out infinite; }
-  .process__step.is-active .process__paper { animation: paper-take 3.2s ease-in-out infinite; transform-origin: center; }
-  .process__step.is-active .process__hand { animation: hand-take 3.2s ease-in-out infinite; }
-  .process__step.is-active .process__scene--docs .process__check { animation: check-pop 3.2s ease-in-out infinite; transform-origin: 96px 19px; }
-  .process__step.is-active .process__truck { animation: truck-drive 3.6s ease-in-out infinite; }
-  .process__step.is-active .process__wheel { animation: wheel-turn .7s linear infinite; transform-box: fill-box; transform-origin: center; }
-  .process__step.is-active .process__motion-line { animation: motion-line 1.1s ease-in-out infinite; }
-  .process__step.is-active .process__door--left { animation: door-left-close 3.6s ease-in-out infinite; }
-  .process__step.is-active .process__door--right { animation: door-right-close 3.6s ease-in-out infinite; }
-  .process__step.is-active .process__close-check { animation: close-check 3.6s ease-in-out infinite; transform-origin: 97px 17px; }
-  @keyframes person-talk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-  @keyframes bubble-talk { 0%,20%,100% { opacity: .25; transform: translateY(2px); } 35%,70% { opacity: 1; transform: translateY(0); } }
-  @keyframes paper-take { 0%,15%,100% { transform: translate(0,0) rotate(0); } 45%,75% { transform: translate(4px,-4px) rotate(-3deg); } }
-  @keyframes hand-take { 0%,15%,100% { transform: translateX(-5px); } 45%,75% { transform: translateX(3px); } }
-  @keyframes check-pop { 0%,45% { opacity: .2; transform: scale(.7); } 60%,90% { opacity: 1; transform: scale(1); } 100% { opacity: .2; } }
-  @keyframes truck-drive { 0%,10% { transform: translateX(-10px); } 65%,85% { transform: translateX(17px); } 100% { transform: translateX(-10px); } }
-  @keyframes wheel-turn { to { transform: rotate(360deg); } }
-  @keyframes motion-line { 0%,100% { opacity: .2; transform: translateX(5px); } 50% { opacity: 1; transform: translateX(-3px); } }
-  @keyframes door-left-close { 0%,20%,100% { transform: translateX(0); } 55%,85% { transform: translateX(13px); } }
-  @keyframes door-right-close { 0%,20%,100% { transform: translateX(0); } 55%,85% { transform: translateX(-13px); } }
-  @keyframes close-check { 0%,48%,100% { opacity: .15; transform: scale(.65) rotate(-12deg); } 62%,85% { opacity: 1; transform: scale(1) rotate(0); } }
+  .process__tile { display: flex; width: 72px; height: 72px; align-items: center; justify-content: center; border: 1px solid var(--color-line); border-radius: .25rem; background: #fff; color: #5d696c; transition: border-color .25s, color .25s, transform .25s; }
+  .process__tile svg { fill: none; }
+  .process__step.is-active .process__tile { border-color: var(--color-enisa); color: var(--color-enisa); }
+  .process__step.is-active .process__tile--talk { animation: tile-bob 2.6s ease-in-out infinite; }
+  .process__step.is-active .process__tile--docs { animation: tile-pulse 2.6s ease-in-out infinite; }
+  .process__step.is-active .process__tile--truck svg { animation: truck-roll 2.8s ease-in-out infinite; }
+  .process__step.is-active .process__tile--close { animation: tile-pulse 2.6s ease-in-out infinite; }
+  @keyframes tile-bob { 50% { transform: translateY(-3px); } }
+  @keyframes tile-pulse { 50% { transform: scale(1.05); } }
+  @keyframes truck-roll { 0%,100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
   @media (max-width: 700px) {
     .process__heading { display: block; }
     .process__heading > p { margin-top: 1rem; }
     .process__list { margin-top: 2rem; }
-    .process__step { grid-template-columns: 34px 1fr 76px; gap: .75rem; padding: 1.25rem 0; }
+    .process__step { grid-template-columns: 34px 1fr 52px; gap: .75rem; padding: 1.25rem 0; }
     .process__copy { display: block; }
     .process__number small { display: none; }
-    .process__scene { width: 76px; height: 58px; }
+    .process__tile { width: 52px; height: 52px; }
+    .process__tile svg { width: 20px; height: 20px; }
     h3 { font-size: 1.08rem; }
     p { margin-top: .45rem; font-size: .87rem; line-height: 1.55; }
   }
   @media (max-width: 390px) {
-    .process__step { grid-template-columns: 27px 1fr 62px; gap: .55rem; }
-    .process__scene { width: 62px; }
+    .process__step { grid-template-columns: 27px 1fr 44px; gap: .55rem; }
+    .process__tile { width: 44px; height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .process__step.is-active .process__tile svg, .process__step.is-active .process__tile { animation: none; }
   }
 </style>
