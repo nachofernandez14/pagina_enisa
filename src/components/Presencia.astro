@@ -1,22 +1,60 @@
-<section id="presencia" class="relative overflow-hidden bg-ink py-28 text-white">
-  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+<section id="presencia" class="section section--dark presence" aria-labelledby="presence-title">
+  <div class="container presence__grid">
     <div>
-      <p data-reveal class="text-sm font-bold tracking-widest text-enisa uppercase">Conexiones</p>
-      <h2 data-reveal class="mt-4 text-4xl leading-tight font-black md:text-5xl">
-        Desde Mendoza, conectados con el mundo
-      </h2>
-      <p data-reveal class="mt-6 text-lg text-white/75">
-        Gestionamos operaciones de importación y exportación que cruzan la cordillera y llegan a los principales puertos del mundo.
-      </p>
-      <p data-reveal class="mt-6 text-xs tracking-widest text-white/40 uppercase">Rutas ilustrativas</p>
+      <p class="eyebrow">Mapa de conexiones</p>
+      <h2 id="presence-title" class="section-title">De Mendoza, hacia el mundo.</h2>
+      <p class="section-intro">Rutas terrestres, puntos aduaneros y puertos conectados en una misma operación.</p>
+      <div class="presence__legend">
+        <span><i></i> Origen ENISA</span><span><i></i> Recorrido ilustrativo</span>
+      </div>
+      <p class="presence__pending">[COMPLETAR: rutas, puertos y destinos reales que ENISA quiera comunicar.]</p>
     </div>
 
-    <div data-reveal class="mx-auto w-full max-w-[520px]">
-      <canvas id="globe" class="aspect-square w-full" aria-label="Globo terráqueo con rutas desde Mendoza"></canvas>
+    <div class="presence__map">
+      <svg viewBox="0 0 640 420" role="img" aria-labelledby="route-title route-desc">
+        <title id="route-title">Recorrido ilustrativo desde Mendoza hacia un puerto</title>
+        <desc id="route-desc">Una ruta conecta Mendoza, el Puerto Terrestre, la cordillera y un puerto por completar.</desc>
+        <defs>
+          <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".055" /></pattern>
+        </defs>
+        <rect width="640" height="420" fill="url(#map-grid)" />
+        <g class="presence__contours" fill="none" stroke="#737d80" stroke-opacity=".25">
+          <path d="M-20 345C90 280 95 360 180 300S265 350 320 275 410 240 460 155 575 120 680 35" />
+          <path d="M-20 375C90 310 110 390 195 330S275 375 340 305 425 270 480 185 590 150 680 65" />
+          <path d="M-20 315C70 250 80 330 165 270S250 320 300 245 390 210 440 125 555 90 660 5" />
+        </g>
+        <path class="presence__route-base" d="M68 235C125 230 125 145 192 158S270 300 332 262 400 125 468 160 520 128 570 98" fill="none" />
+        <path class="presence__route" pathLength="1" d="M68 235C125 230 125 145 192 158S270 300 332 262 400 125 468 160 520 128 570 98" fill="none" />
+        <g class="presence__node" transform="translate(68 235)"><circle r="9" /><circle r="18" /><text x="0" y="42">MENDOZA</text></g>
+        <g class="presence__node" transform="translate(192 158)"><circle r="7" /><text x="0" y="-24">PTM</text></g>
+        <g class="presence__node" transform="translate(332 262)"><circle r="7" /><text x="0" y="40">CORDILLERA</text></g>
+        <g class="presence__node presence__node--end" transform="translate(570 98)"><circle r="9" /><circle r="18" /><text x="-8" y="-30">PUERTO [COMPLETAR]</text></g>
+        <text class="presence__code" x="24" y="30">EN / CONNECTION MAP / AR-MZA</text>
+        <text class="presence__code" x="24" y="398">RUTA ESQUEMÁTICA · SIN ESCALA</text>
+      </svg>
     </div>
   </div>
 </section>
 
-<script>
-  import '../scripts/globe';
-</script>
+<style>
+  .presence { overflow: hidden; }
+  .presence__grid { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; gap: clamp(3rem, 6vw, 6rem); }
+  .presence__legend { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; color: #d4d9da; font-size: .7rem; }
+  .presence__legend span { display: flex; align-items: center; gap: .5rem; }
+  .presence__legend i { width: 8px; height: 8px; border-radius: 50%; background: #ef303b; }
+  .presence__legend span:last-child i { width: 20px; height: 2px; border-radius: 0; }
+  .presence__pending { max-width: 360px; margin: 1rem 0 0; color: #aeb6b8; font-size: .72rem; line-height: 1.5; }
+  .presence__map { border: 1px solid #434a4c; background: #1c2123; }
+  svg { width: 100%; height: auto; }
+  .presence__route-base { stroke: #697376; stroke-width: 2; stroke-dasharray: 4 8; }
+  .presence__route { stroke: #ef303b; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .presence__node circle { fill: #ef303b; stroke: #1c2123; stroke-width: 3; }
+  .presence__node circle + circle { fill: none; stroke: #ef303b; stroke-opacity: .35; stroke-width: 1; }
+  .presence__node text { fill: #f4f5f5; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-anchor: middle; }
+  .presence__node--end text { font-size: 9px; }
+  .presence__code { fill: #8f999b; font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: 1.4px; }
+  @media (max-width: 800px) {
+    .presence__grid { grid-template-columns: 1fr; }
+    .presence__map { margin-inline: calc(var(--gutter) * -.35); }
+  }
+</style>

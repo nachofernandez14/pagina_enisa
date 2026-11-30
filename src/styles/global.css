@@ -57,7 +57,43 @@ section[id] { scroll-margin-top: 1.5rem; }
   .button:hover { transform: none; }
 }
 
+/* El contenido nunca depende de estas animaciones para ser visible. */
+.motion-ready [data-seal]:not(.is-stamped) { opacity: 0; }
+[data-seal].is-stamped { animation: seal-drop .65s cubic-bezier(.2,.8,.25,1.25) both; }
+@keyframes seal-drop {
+  0% { opacity: 0; transform: translateY(-80px) rotate(-22deg) scale(1.08); }
+  72% { opacity: 1; transform: translateY(7px) rotate(-7deg) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) rotate(-9deg) scale(1); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > .section > .container {
+      animation: section-gate linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+    .presence__route {
+      animation: route-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 55%;
+    }
+    .route-progress__track i {
+      animation: route-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes section-gate {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0); }
+}
+@keyframes route-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes route-progress { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .motion-ready [data-seal]:not(.is-stamped) { opacity: 1; }
+  .presence__route { stroke-dashoffset: 0; }
 }
