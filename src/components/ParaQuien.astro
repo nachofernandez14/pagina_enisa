@@ -2,24 +2,9 @@
 import { whatsappUrl } from '../config/site';
 
 const audiences = [
-  {
-    number: '01',
-    title: 'Importadores',
-    text: 'Para gestionar el ingreso de tu mercadería y coordinar los pasos de la operación.',
-    operation: 'una importación',
-  },
-  {
-    number: '02',
-    title: 'Exportadores',
-    text: 'Para preparar el despacho de tu carga desde Mendoza hacia el exterior.',
-    operation: 'una exportación',
-  },
-  {
-    number: '03',
-    title: 'Empresas que recién empiezan',
-    text: 'Para hacer una primera consulta antes de avanzar con tu operación.',
-    operation: 'mi primera operación de comercio exterior',
-  },
+  { number: '01', code: 'IMP / MZA', title: 'Importadores', text: 'Para gestionar el ingreso de tu mercadería y coordinar los pasos de la operación.', operation: 'una importación', icon: 'import' },
+  { number: '02', code: 'EXP / MZA', title: 'Exportadores', text: 'Para preparar el despacho de tu carga desde Mendoza hacia el exterior.', operation: 'una exportación', icon: 'export' },
+  { number: '03', code: 'NEW / MZA', title: 'Empresas que recién empiezan', text: 'Para hacer una primera consulta antes de avanzar con tu operación.', operation: 'mi primera operación de comercio exterior', icon: 'start' },
 ];
 ---
 
@@ -33,12 +18,18 @@ const audiences = [
     <div class="audience__grid">
       {audiences.map((item) => (
         <article class="audience__item">
-          <span class="audience__number" aria-hidden="true">{item.number}</span>
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-          <a href={whatsappUrl(item.operation)} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="para_quien">
-            Consultar por WhatsApp <span aria-hidden="true">↗</span>
-          </a>
+          <div class="audience__meta"><span>{item.number}</span><span>{item.code}</span></div>
+          <div class="audience__main">
+            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            <div class="audience__icon" aria-hidden="true">
+              <svg viewBox="0 0 76 76">
+                {item.icon === 'import' && <><path d="M17 25h42v34H17zM25 25v34M34 25v34M43 25v34M52 25v34"/><path class="audience__accent" d="M38 7v24m-8-8 8 8 8-8M12 65h52"/></>}
+                {item.icon === 'export' && <><path d="M17 25h42v34H17zM25 25v34M34 25v34M43 25v34M52 25v34"/><path class="audience__accent" d="M38 31V7m-8 8 8-8 8 8M12 65h52"/></>}
+                {item.icon === 'start' && <><circle cx="17" cy="55" r="5"/><circle cx="59" cy="19" r="5"/><path d="M22 54c25 2 3-29 32-31"/><path class="audience__accent" d="m46 17 11 1-2 11M12 20h20M12 27h13"/></>}
+              </svg>
+            </div>
+          </div>
+          <a href={whatsappUrl(item.operation)} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="para_quien">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
         </article>
       ))}
     </div>
@@ -48,21 +39,37 @@ const audiences = [
 <style>
   .audience__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
   .audience__heading .section-intro { max-width: 350px; margin: 0; }
-  .audience__grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
-  .audience__item { position: relative; padding: 2.25rem 2rem 2.25rem 0; }
-  .audience__item + .audience__item { padding-left: 2rem; border-left: 1px solid var(--color-line); }
-  .audience__number { color: #626b6e; font-family: ui-monospace, monospace; font-size: .75rem; letter-spacing: .12em; }
-  h3 { margin: 2.5rem 0 .8rem; font-size: 1.45rem; letter-spacing: -.025em; }
-  p { min-height: 4.8rem; margin: 0; color: var(--color-muted); line-height: 1.65; }
-  a { display: inline-flex; gap: .5rem; margin-top: 1.5rem; color: #a50710; font-size: .88rem; font-weight: 750; }
+  .audience__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.5rem; }
+  .audience__item { position: relative; display: flex; min-height: 320px; flex-direction: column; padding: 1.35rem; border: 1px solid #cfd5d3; background: #f5f6f3; transition: border-color .25s, transform .25s, box-shadow .25s; }
+  .audience__item:nth-child(2) { background: #fff; }
+  .audience__item::before, .audience__item::after { position: absolute; top: 7px; width: 7px; height: 7px; border: 1px solid #929b9d; border-radius: 50%; content: ''; }
+  .audience__item::before { left: 7px; }
+  .audience__item::after { right: 7px; }
+  .audience__item:hover { border-color: #697376; box-shadow: 6px 6px 0 #e3e6e4; transform: translateY(-3px); }
+  .audience__meta { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem .15rem 1rem; border-bottom: 1px solid #d3d8d6; color: #626b6e; font-family: ui-monospace, monospace; font-size: .65rem; letter-spacing: .1em; }
+  .audience__meta span:last-child { color: #a50710; }
+  .audience__main { display: grid; grid-template-columns: 1fr 76px; align-items: start; gap: .75rem; }
+  h3 { margin: 1.7rem 0 .8rem; font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
+  p { margin: 0; color: var(--color-muted); line-height: 1.65; }
+  .audience__icon { margin-top: 1.2rem; color: #6a7578; }
+  .audience__icon svg { width: 76px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .audience__icon .audience__accent { stroke: var(--color-enisa); }
+  .audience__item:hover .audience__icon { animation: audience-icon .45s ease-out; }
+  a { display: inline-flex; align-self: flex-start; gap: .5rem; margin-top: auto; padding-top: 1.5rem; color: #a50710; font-size: .88rem; font-weight: 750; }
   a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+  @keyframes audience-icon { 50% { transform: translateY(-4px) rotate(-2deg); } }
+  @media (max-width: 900px) {
+    .audience__main { grid-template-columns: 1fr 58px; }
+    .audience__icon svg { width: 58px; }
+  }
   @media (max-width: 800px) {
     .audience__heading { display: block; }
     .audience__heading .section-intro { margin-top: 1rem; }
     .audience__grid { grid-template-columns: 1fr; margin-top: 2.5rem; }
-    .audience__item, .audience__item + .audience__item { padding: 1.75rem 0; border-left: 0; }
-    .audience__item + .audience__item { border-top: 1px solid var(--color-line); }
-    h3 { margin-top: 1rem; }
-    p { min-height: 0; }
+    .audience__item { min-height: 0; }
+    .audience__main { grid-template-columns: 1fr 76px; }
+    .audience__icon svg { width: 76px; }
+    h3 { margin-top: 1.25rem; }
+    a { margin-top: 1rem; }
   }
 </style>

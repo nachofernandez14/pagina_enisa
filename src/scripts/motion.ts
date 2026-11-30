@@ -37,3 +37,42 @@ if (!reduceMotion && 'IntersectionObserver' in window && seals.length) {
   }, { threshold: 0.55 });
   seals.forEach((seal) => observer.observe(seal));
 }
+
+const processSteps = document.querySelectorAll<HTMLElement>('[data-process-step]');
+if (!reduceMotion && 'IntersectionObserver' in window && processSteps.length) {
+  const processObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-active', entry.isIntersecting);
+    });
+  }, { threshold: 0.45, rootMargin: '-8% 0px -8% 0px' });
+  processSteps.forEach((step) => processObserver.observe(step));
+}
+
+const route = document.querySelector<HTMLElement>('[data-route-progress]');
+if (route) {
+  const stops = Array.from(route.querySelectorAll<HTMLElement>('[data-route-stop]'));
+  const current = route.querySelector<HTMLElement>('[data-route-current]');
+  let scheduled = false;
+
+  const updateRoute = () => {
+    const maximum = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maximum > 0 ? Math.min(Math.max(window.scrollY / maximum, 0), 1) : 0;
+    const activeIndex = Math.min(stops.length - 1, Math.floor(progress * stops.length));
+
+    route.style.setProperty('--route-progress', progress.toFixed(4));
+    route.style.setProperty('--route-offset', `${(progress * 88).toFixed(2)}%`);
+    stops.forEach((stop, index) => stop.classList.toggle('is-active', index === activeIndex));
+    if (current) current.textContent = String(activeIndex + 1).padStart(2, '0');
+    scheduled = false;
+  };
+
+  const requestUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateRoute);
+  };
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  updateRoute();
+}
