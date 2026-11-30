@@ -1,0 +1,83 @@
+<section id="por-que-ptm" class="section section--dark ptm" aria-labelledby="ptm-title">
+  <div class="container ptm__grid">
+    <div>
+      <p class="eyebrow">Dentro del PTM</p>
+      <h2 id="ptm-title" class="section-title">Tu despachante está donde está tu carga.</h2>
+      <p class="section-intro">Oficinas propias dentro del Puerto Terrestre Mendoza y la Zona Franca.</p>
+
+      <div class="ptm__benefits">
+        <article>
+          <span>01 / Coordinación</span>
+          <h3>En el mismo punto operativo</h3>
+          <p>[COMPLETAR CON EL CLIENTE: beneficio operativo concreto y validado.]</p>
+        </article>
+        <article>
+          <span>02 / Seguimiento</span>
+          <h3>Presencia durante la operación</h3>
+          <p>[COMPLETAR CON EL CLIENTE: cómo mejora el seguimiento para el cliente.]</p>
+        </article>
+        <article>
+          <span>03 / Novedades</span>
+          <h3>Un equipo que ya está allí</h3>
+          <p>[COMPLETAR CON EL CLIENTE: beneficio real ante una novedad, sin prometer tiempos.]</p>
+        </article>
+      </div>
+      <p class="ptm__license">Matrícula / habilitación del despachante: <strong>[COMPLETAR]</strong></p>
+    </div>
+
+    <div class="ptm__visual" aria-label="Más de 30 años de trayectoria y presencia en dos puntos operativos">
+      <div class="ptm__plate">
+        <div class="ptm__plate-top"><span>ENISA / MENDOZA</span><span>AR · 32°53′S</span></div>
+        <div class="ptm__locations">
+          <div><span>01</span><strong>PTM</strong><small>Puerto Terrestre Mendoza</small></div>
+          <div><span>02</span><strong>ZF</strong><small>Zona Franca</small></div>
+        </div>
+        <p>OFICINAS ENISA<br />DENTRO DE CADA PUNTO</p>
+      </div>
+      <div class="years-seal" data-seal>
+        <span>Trayectoria</span>
+        <strong>+30</strong>
+        <span>años · Mendoza</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ptm { overflow: hidden; }
+  .ptm__grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(3rem, 7vw, 7rem); }
+  .ptm__benefits { margin-top: 3rem; border-top: 1px solid #454a4c; }
+  .ptm__benefits article { display: grid; grid-template-columns: 120px 1fr; gap: .3rem 1.5rem; padding: 1.4rem 0; border-bottom: 1px solid #454a4c; }
+  .ptm__benefits span { grid-row: span 2; color: #aeb5b7; font-family: ui-monospace, monospace; font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
+  .ptm__benefits h3 { margin: 0; font-size: 1.05rem; }
+  .ptm__benefits p { margin: 0; color: #bfc5c6; font-size: .83rem; line-height: 1.55; }
+  .ptm__license { margin: 1.5rem 0 0; color: #c8cdce; font-size: .8rem; }
+  .ptm__visual { position: relative; padding: 2rem 1rem 3rem; }
+  .ptm__plate { position: relative; padding: 1.25rem; border: 1px solid #646b6e; background: #23282a; box-shadow: 16px 16px 0 #0d0f10; }
+  .ptm__plate::before, .ptm__plate::after { position: absolute; top: .55rem; width: 7px; height: 7px; border: 1px solid #7e8688; border-radius: 50%; content: ''; }
+  .ptm__plate::before { left: .55rem; }
+  .ptm__plate::after { right: .55rem; }
+  .ptm__plate-top { display: flex; justify-content: space-between; padding: .4rem 0 1rem; color: #aeb5b7; font-family: ui-monospace, monospace; font-size: .6rem; letter-spacing: .09em; }
+  .ptm__locations { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #596164; }
+  .ptm__locations > div { display: flex; min-height: 220px; flex-direction: column; justify-content: flex-end; padding: 1.25rem; background: repeating-linear-gradient(90deg, transparent 0 18px, rgb(255 255 255 / .025) 18px 20px); }
+  .ptm__locations > div + div { border-left: 1px solid #596164; }
+  .ptm__locations span { margin-bottom: auto; color: #ff656d; font-family: ui-monospace, monospace; font-size: .7rem; }
+  .ptm__locations strong { font-size: clamp(3rem, 6vw, 5rem); letter-spacing: -.06em; line-height: 1; }
+  .ptm__locations small { margin-top: .6rem; color: #c5cbcc; font-size: .7rem; }
+  .ptm__plate > p { margin: 1.25rem 0 .3rem; color: #d7dbdc; font-size: .75rem; font-weight: 700; letter-spacing: .12em; line-height: 1.6; }
+  .years-seal { position: absolute; right: -1rem; bottom: 0; display: flex; width: 154px; height: 154px; flex-direction: column; align-items: center; justify-content: center; border: 3px double #ef303b; border-radius: 50%; background: #171b1d; color: #ff5b64; text-align: center; text-transform: uppercase; transform: rotate(-9deg); }
+  .years-seal::before { position: absolute; inset: 7px; border: 1px dashed #ef303b; border-radius: inherit; content: ''; }
+  .years-seal strong { font-size: 3.1rem; letter-spacing: -.07em; line-height: 1; }
+  .years-seal span { z-index: 1; font-size: .6rem; font-weight: 800; letter-spacing: .12em; }
+  @media (max-width: 850px) {
+    .ptm__grid { grid-template-columns: 1fr; }
+    .ptm__visual { max-width: 560px; width: 100%; margin-inline: auto; }
+  }
+  @media (max-width: 520px) {
+    .ptm__benefits article { grid-template-columns: 1fr; }
+    .ptm__benefits span { grid-row: auto; }
+    .ptm__locations > div { min-height: 175px; padding: .9rem; }
+    .years-seal { right: -.25rem; width: 128px; height: 128px; }
+    .years-seal strong { font-size: 2.6rem; }
+  }
+</style>

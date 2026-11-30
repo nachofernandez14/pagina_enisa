@@ -1,28 +1,41 @@
-<section id="flota" class="bg-white py-28">
-  <div class="mx-auto max-w-6xl px-6">
-    <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-      <div>
-        <p data-reveal class="text-sm font-bold tracking-widest text-enisa uppercase">Presencia real</p>
-        <h2 data-reveal class="mt-4 text-4xl font-black md:text-5xl">Flota propia en Mendoza</h2>
-      </div>
-      <p data-reveal class="max-w-md text-muted">
-        Vehículos con el logo de Enisa recorriendo la provincia y llegando a cada punto operativo.
-      </p>
+<section id="flota" class="section fleet" aria-labelledby="fleet-title">
+  <div class="container">
+    <div class="fleet__heading">
+      <div><p class="eyebrow">Flota y presencia</p><h2 id="fleet-title" class="section-title">No es stock. Es ENISA.</h2></div>
+      <p class="section-intro">Vehículos propios y operaciones reales en Mendoza.</p>
     </div>
-
-    <div data-stagger class="mt-14 grid gap-6 md:grid-cols-2">
-      <figure class="overflow-hidden rounded-3xl md:col-span-2">
-        <img src="/gestion-aduanera-pickup.avif" alt="Pickup blanca con el logo de Enisa" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-105" />
-        <figcaption class="sr-only">Pickup de Enisa</figcaption>
+    <div class="fleet__grid">
+      <figure class="fleet__large">
+        <img src="/flota-van.avif" alt="Furgón de ENISA sobre una ruta de Mendoza, con la cordillera de fondo" width="768" height="550" loading="lazy" decoding="async" />
+        <figcaption><span>01 / Ruta</span> Flota propia ENISA</figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-3xl">
-        <img src="/cumplimiento-normativo-volvo.avif" alt="Flota de camiones Volvo al atardecer" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" />
-        <figcaption class="sr-only">Camiones Volvo</figcaption>
+      <figure>
+        <img src="/cumplimiento-normativo-volvo.avif" alt="Camiones de la flota de ENISA en un predio logístico" width="768" height="550" loading="lazy" decoding="async" />
+        <figcaption><span>02 / Flota</span> Presencia operativa</figcaption>
       </figure>
-      <figure class="overflow-hidden rounded-3xl">
-        <img src="/consultoria-especializada-tranvia.avif" alt="Tranvía Línea Verde de Mendoza" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" />
-        <figcaption class="sr-only">Mendoza</figcaption>
+      <figure>
+        <img src="/servicio-logistica.avif" alt="Camión con contenedor y equipo de elevación en un predio logístico" width="768" height="538" loading="lazy" decoding="async" />
+        <figcaption><span>03 / Carga</span> Coordinación logística</figcaption>
       </figure>
     </div>
   </div>
 </section>
+
+<style>
+  .fleet__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .fleet__heading .section-intro { max-width: 330px; margin: 0; }
+  .fleet__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; margin-top: 3rem; }
+  figure { position: relative; min-height: 280px; margin: 0; overflow: hidden; background: #dce0df; }
+  .fleet__large { grid-row: span 2; min-height: 580px; }
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  figure:hover img { transform: scale(1.025); }
+  figcaption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: rgb(17 20 22 / .9); color: #fff; font-size: .8rem; font-weight: 650; }
+  figcaption span { color: #d3d7d8; font-family: ui-monospace, monospace; font-size: .65rem; letter-spacing: .07em; text-transform: uppercase; }
+  @media (max-width: 700px) {
+    .fleet__heading { display: block; }
+    .fleet__heading .section-intro { margin-top: 1rem; }
+    .fleet__grid { grid-template-columns: 1fr; margin-top: 2rem; }
+    figure, .fleet__large { grid-row: auto; min-height: 0; aspect-ratio: 4 / 3; }
+    figcaption { padding: .85rem; }
+  }
+</style>

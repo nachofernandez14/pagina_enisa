@@ -1,0 +1,68 @@
+---
+import { whatsappUrl } from '../config/site';
+
+const audiences = [
+  {
+    number: '01',
+    title: 'Importadores',
+    text: 'Para gestionar el ingreso de tu mercadería y coordinar los pasos de la operación.',
+    operation: 'una importación',
+  },
+  {
+    number: '02',
+    title: 'Exportadores',
+    text: 'Para preparar el despacho de tu carga desde Mendoza hacia el exterior.',
+    operation: 'una exportación',
+  },
+  {
+    number: '03',
+    title: 'Empresas que recién empiezan',
+    text: 'Para hacer una primera consulta antes de avanzar con tu operación.',
+    operation: 'mi primera operación de comercio exterior',
+  },
+];
+---
+
+<section id="para-quien" class="section audience" aria-labelledby="audience-title">
+  <div class="container">
+    <p class="eyebrow">Para quién es</p>
+    <div class="audience__heading">
+      <h2 id="audience-title" class="section-title">Tu operación no es una más.</h2>
+      <p class="section-intro">Un contacto directo para cada etapa de tu comercio exterior.</p>
+    </div>
+    <div class="audience__grid">
+      {audiences.map((item) => (
+        <article class="audience__item">
+          <span class="audience__number" aria-hidden="true">{item.number}</span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          <a href={whatsappUrl(item.operation)} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="para_quien">
+            Consultar por WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .audience__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .audience__heading .section-intro { max-width: 350px; margin: 0; }
+  .audience__grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+  .audience__item { position: relative; padding: 2.25rem 2rem 2.25rem 0; }
+  .audience__item + .audience__item { padding-left: 2rem; border-left: 1px solid var(--color-line); }
+  .audience__number { color: #a3aaac; font-family: ui-monospace, monospace; font-size: .75rem; letter-spacing: .12em; }
+  h3 { margin: 2.5rem 0 .8rem; font-size: 1.45rem; letter-spacing: -.025em; }
+  p { min-height: 4.8rem; margin: 0; color: var(--color-muted); line-height: 1.65; }
+  a { display: inline-flex; gap: .5rem; margin-top: 1.5rem; color: #a50710; font-size: .88rem; font-weight: 750; }
+  a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+  @media (max-width: 800px) {
+    .audience__heading { display: block; }
+    .audience__heading .section-intro { margin-top: 1rem; }
+    .audience__grid { grid-template-columns: 1fr; margin-top: 2.5rem; }
+    .audience__item, .audience__item + .audience__item { padding: 1.75rem 0; border-left: 0; }
+    .audience__item + .audience__item { border-top: 1px solid var(--color-line); }
+    h3 { margin-top: 1rem; }
+    p { min-height: 0; }
+  }
+</style>

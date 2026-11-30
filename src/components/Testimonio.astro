@@ -1,18 +1,35 @@
-<section class="bg-ink py-24 text-white">
-  <div class="mx-auto max-w-4xl px-6 text-center">
-    <div data-reveal class="text-2xl text-enisa tracking-widest" aria-label="5 estrellas">★★★★★</div>
-    <blockquote data-reveal class="mt-8 text-2xl leading-relaxed font-medium md:text-3xl">
-      "Gracias a Enisa por su excepcional servicio aduanero. Sus soluciones de comercio exterior han hecho nuestro proceso más sencillo y eficiente. Altamente recomendados."
+<section id="testimonios" class="section testimonial" aria-labelledby="testimonial-title">
+  <div class="container testimonial__grid">
+    <div class="testimonial__meta">
+      <p class="eyebrow">Experiencia de cliente</p>
+      <h2 id="testimonial-title">Mendohard S.A.</h2>
+      <p>[COMPLETAR: nombre y apellido]</p>
+      <p>[COMPLETAR: cargo]</p>
+      <div class="testimonial__result"><span>Resultado destacado</span><strong>Un proceso más sencillo y eficiente</strong></div>
+    </div>
+    <blockquote>
+      <span class="testimonial__mark" aria-hidden="true">“</span>
+      <p>Gracias a ENISA por su excepcional servicio aduanero. Sus soluciones de comercio exterior han hecho nuestro proceso más sencillo y eficiente. Altamente recomendados.</p>
+      <footer>Testimonio original de Mendohard S.A.</footer>
     </blockquote>
-    <p data-reveal class="mt-8 font-bold">Mendohard S.A.</p>
   </div>
 </section>
 
-<section class="bg-paper py-20">
-  <div class="mx-auto max-w-4xl px-6 text-center">
-    <p data-reveal class="text-sm font-bold tracking-widest text-enisa uppercase">Socio comercial</p>
-    <div data-reveal class="mx-auto mt-8 inline-block rounded-3xl bg-white p-8 shadow-sm">
-      <img src="/global-value-partners.avif" alt="Global Value Partners, ENAGLOBALTRADE y METINATRADE, Consultoría Integral" loading="lazy" class="mx-auto h-auto w-full max-w-md" />
-    </div>
-  </div>
-</section>
+<style>
+  .testimonial { background: #fff; }
+  .testimonial__grid { display: grid; grid-template-columns: .65fr 1.35fr; gap: clamp(3rem, 8vw, 8rem); }
+  .testimonial__meta h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+  .testimonial__meta > p:not(.eyebrow) { margin: .25rem 0; color: var(--color-muted); font-size: .83rem; }
+  .testimonial__result { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--color-line); }
+  .testimonial__result span { display: block; margin-bottom: .45rem; color: var(--color-muted); font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .testimonial__result strong { font-size: .95rem; line-height: 1.5; }
+  blockquote { position: relative; margin: 0; padding-left: 3rem; border-left: 2px solid var(--color-enisa); }
+  .testimonial__mark { position: absolute; top: -2.5rem; left: 2rem; color: #e7e9e8; font-family: Georgia, serif; font-size: 7rem; line-height: 1; }
+  blockquote p { position: relative; margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.35; }
+  blockquote footer { margin-top: 2rem; color: var(--color-muted); font-size: .75rem; }
+  @media (max-width: 750px) {
+    .testimonial__grid { grid-template-columns: 1fr; gap: 3rem; }
+    blockquote { padding-left: 1.5rem; }
+    .testimonial__mark { left: 1rem; }
+  }
+</style>

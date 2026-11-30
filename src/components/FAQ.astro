@@ -1,0 +1,54 @@
+---
+interface Props {
+  items?: { question: string; answer: string }[];
+  title?: string;
+}
+
+const defaultItems = [
+  { question: '¿Qué necesito para hacer una primera consulta?', answer: 'Contanos qué mercadería querés mover, desde dónde y hacia dónde, y si se trata de una importación o exportación. Si todavía no tenés todos los datos, podés consultarnos igual.' },
+  { question: '¿Dónde tienen oficinas?', answer: 'ENISA tiene oficinas en los puntos operativos de Mendoza, incluidas oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca.' },
+  { question: '¿Trabajan con empresas que recién empiezan?', answer: 'Podés consultarnos antes de avanzar con tu primera operación. [CONFIRMAR: alcance del asesoramiento inicial y requisitos de admisión.]' },
+  { question: '¿Cuánto tarda un despacho?', answer: 'El plazo depende de la operación y de sus requisitos. [COMPLETAR: explicación validada y, si corresponde, rangos de tiempo reales.]' },
+  { question: '¿Qué documentación voy a necesitar?', answer: 'La documentación varía según la mercadería y el tipo de operación. El equipo te indicará qué necesita en tu caso. [COMPLETAR: listado general validado por ENISA.]' },
+  { question: '¿Coordinan el transporte de la carga?', answer: 'Coordinación logística con flota propia [CONFIRMAR: alcance, recorridos y tipos de transporte disponibles].' },
+  { question: '¿Gestionan operaciones en Zona Franca?', answer: 'Operaciones en Zona Franca [CONFIRMAR: tipos de operación y alcance del servicio]. ENISA cuenta con oficinas dentro de la Zona Franca.' },
+  { question: '¿Cómo pido una cotización?', answer: 'Podés escribir por WhatsApp, llamar al +54 261 652-4481 o completar el formulario. Tiempo de respuesta: [COMPLETAR].' },
+];
+
+const { items = defaultItems, title = 'Antes de mover tu carga.' } = Astro.props;
+---
+
+<section id="preguntas" class="section section--paper faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <div>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 id="faq-title" class="section-title">{title}</h2>
+      <p class="section-intro">Si tu duda es específica, contanos la operación y la revisamos.</p>
+    </div>
+    <div class="faq__list">
+      {items.map((item, index) => (
+        <details open={index === 0}>
+          <summary><span>{item.question}</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid { display: grid; grid-template-columns: .72fr 1.28fr; align-items: start; gap: clamp(3rem, 8vw, 8rem); }
+  .faq__list { border-top: 1px solid #cbd0cf; }
+  details { border-bottom: 1px solid #cbd0cf; }
+  summary { display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 0; font-size: 1rem; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .faq__icon { position: relative; flex: 0 0 20px; width: 20px; height: 20px; }
+  .faq__icon::before, .faq__icon::after { position: absolute; top: 9px; left: 2px; width: 16px; height: 2px; background: var(--color-enisa); content: ''; transition: transform .2s; }
+  .faq__icon::after { transform: rotate(90deg); }
+  details[open] .faq__icon::after { transform: rotate(0); }
+  details p { margin: -.25rem 2.5rem 1.4rem 0; color: var(--color-muted); font-size: .93rem; line-height: 1.7; }
+  @media (max-width: 800px) {
+    .faq__grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    summary { min-height: 64px; }
+  }
+</style>

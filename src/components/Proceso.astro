@@ -1,0 +1,43 @@
+---
+const steps = [
+  { number: '01', title: 'Contanos tu operación', text: 'Tipo de mercadería, origen, destino y si querés importar o exportar.' },
+  { number: '02', title: 'Revisamos la información', text: 'Analizamos los datos disponibles y te indicamos qué necesitamos para avanzar.' },
+  { number: '03', title: 'Coordinamos el despacho', text: 'Gestionamos la operatoria aduanera y los pasos necesarios para tu carga.' },
+  { number: '04', title: 'Te acompañamos al cierre', text: 'Coordinamos los próximos pasos y te mantenemos al tanto de la operación.' },
+];
+---
+
+<section id="proceso" class="section process" aria-labelledby="process-title">
+  <div class="container">
+    <p class="eyebrow">Cómo trabajamos</p>
+    <h2 id="process-title" class="section-title">Cuatro pasos. Un mismo equipo.</h2>
+    <ol class="process__list">
+      {steps.map((step) => (
+        <li>
+          <span>{step.number}</span>
+          <div><h3>{step.title}</h3><p>{step.text}</p></div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8" /></svg>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__list { margin: 3.5rem 0 0; padding: 0; border-top: 1px solid var(--color-line); list-style: none; }
+  li { display: grid; grid-template-columns: 90px 1fr 32px; align-items: center; gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--color-line); }
+  li > span { color: #b20811; font-family: ui-monospace, monospace; font-size: .8rem; }
+  li > div { display: grid; grid-template-columns: minmax(230px, .8fr) 1fr; align-items: center; gap: 2rem; }
+  h3 { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
+  p { margin: 0; color: var(--color-muted); line-height: 1.6; }
+  svg { width: 30px; fill: none; stroke: #8d9699; stroke-width: 1.4; transition: transform .2s, stroke .2s; }
+  li:hover svg { stroke: var(--color-enisa); transform: translateX(4px); }
+  @media (max-width: 700px) {
+    .process__list { margin-top: 2.25rem; }
+    li { grid-template-columns: 38px 1fr; gap: 1rem; padding: 1.4rem 0; }
+    li > div { display: block; }
+    li > svg { display: none; }
+    h3 { font-size: 1.12rem; }
+    p { margin-top: .45rem; font-size: .92rem; }
+  }
+</style>
