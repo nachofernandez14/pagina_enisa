@@ -1,0 +1,87 @@
+---
+interface Props {
+  idPrefix?: string;
+  defaultOperation?: string;
+  source?: string;
+}
+
+const { idPrefix = 'contact', defaultOperation = '', source = 'home' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const attributionFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+---
+
+<form class="contact-form" method="post" action={endpoint || undefined} data-contact-form data-endpoint={endpoint} data-source={source}>
+  <div class="contact-form__row">
+    <div class="contact-form__field">
+      <label for={`${idPrefix}-name`}>Nombre <span aria-hidden="true">*</span></label>
+      <input id={`${idPrefix}-name`} name="nombre" type="text" autocomplete="name" minlength="2" required aria-describedby={`${idPrefix}-name-error`} />
+      <p id={`${idPrefix}-name-error`} class="contact-form__error" data-error-for="nombre" hidden></p>
+    </div>
+    <div class="contact-form__field">
+      <label for={`${idPrefix}-phone`}>Teléfono <span aria-hidden="true">*</span></label>
+      <input id={`${idPrefix}-phone`} name="telefono" type="tel" autocomplete="tel" inputmode="tel" minlength="6" required aria-describedby={`${idPrefix}-phone-error`} />
+      <p id={`${idPrefix}-phone-error`} class="contact-form__error" data-error-for="telefono" hidden></p>
+    </div>
+  </div>
+  <div class="contact-form__field">
+    <label for={`${idPrefix}-operation`}>Tipo de operación <span aria-hidden="true">*</span></label>
+    <select id={`${idPrefix}-operation`} name="operacion" required aria-describedby={`${idPrefix}-operation-error`}>
+      <option value="" selected={defaultOperation === ''} disabled>Elegí una opción</option>
+      <option value="Importación" selected={defaultOperation === 'Importación'}>Importación</option>
+      <option value="Exportación" selected={defaultOperation === 'Exportación'}>Exportación</option>
+      <option value="Zona Franca" selected={defaultOperation === 'Zona Franca'}>Zona Franca</option>
+      <option value="Gestión en el PTM" selected={defaultOperation === 'Gestión en el PTM'}>Gestión en el PTM</option>
+      <option value="Asesoramiento previo">Asesoramiento previo</option>
+      <option value="Coordinación logística">Coordinación logística</option>
+      <option value="Otra consulta">Otra consulta</option>
+    </select>
+    <p id={`${idPrefix}-operation-error`} class="contact-form__error" data-error-for="operacion" hidden></p>
+  </div>
+  <div class="contact-form__field">
+    <label for={`${idPrefix}-message`}>Mensaje <span>(opcional)</span></label>
+    <textarea id={`${idPrefix}-message`} name="mensaje" rows="3" placeholder="Mercadería, origen y destino, si ya los tenés."></textarea>
+  </div>
+
+  {attributionFields.map((name) => <input type="hidden" name={name} value="" data-attribution />)}
+  <input type="hidden" name="pagina" value={source} />
+  <div class="contact-form__trap" aria-hidden="true"><label>No completar<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+
+  <button class="button button--primary contact-form__submit" type="submit">
+    <span data-submit-label>Enviar consulta</span><span aria-hidden="true">→</span>
+  </button>
+  <p class="contact-form__trust">Tu consulta va directo al equipo de ENISA. Tiempo de respuesta: <strong>[COMPLETAR]</strong>.</p>
+  <p class="contact-form__privacy">Al enviar, aceptás la <a href="/politica-de-privacidad">política de privacidad</a>.</p>
+  <div class="contact-form__status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+</form>
+
+<script>
+  import '../scripts/form';
+</script>
+
+<style>
+  .contact-form { color: var(--color-ink); }
+  .contact-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-form__field { margin-bottom: 1rem; }
+  label { display: block; margin-bottom: .45rem; font-size: .78rem; font-weight: 750; }
+  label > span:not([aria-hidden]) { color: var(--color-muted); font-weight: 400; }
+  input:not([type="hidden"]), select, textarea { width: 100%; min-height: 48px; padding: .75rem .85rem; border: 1px solid #bfc6c5; border-radius: .2rem; background: #fff; color: var(--color-ink); }
+  textarea { min-height: 92px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: #8b0b12; outline-color: #d10a14; }
+  [aria-invalid="true"] { border-color: #b00020 !important; }
+  .contact-form__error { margin: .35rem 0 0; color: #a0001c; font-size: .75rem; }
+  .contact-form__submit { width: 100%; margin-top: .25rem; }
+  .contact-form__submit:disabled { cursor: wait; opacity: .7; }
+  .contact-form__trust { margin: 1rem 0 0; color: #4e585c; font-size: .76rem; line-height: 1.5; text-align: center; }
+  .contact-form__privacy { margin: .4rem 0 0; color: #626b6e; font-size: .7rem; text-align: center; }
+  .contact-form__privacy a { text-decoration: underline; text-underline-offset: 2px; }
+  .contact-form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .contact-form__status { margin-top: 1.25rem; padding: 1rem; border: 1px solid; font-size: .86rem; line-height: 1.55; }
+  .contact-form__status.is-error { border-color: #d5979d; background: #fff2f3; color: #83001b; }
+  .contact-form__status.is-success { position: relative; padding: 1.5rem; border-color: #719079; background: #f1f8f2; color: #173e20; text-align: center; }
+  .contact-form__status a { font-weight: 750; text-decoration: underline; }
+  .contact-form__seal { display: inline-flex; width: 146px; height: 92px; flex-direction: column; align-items: center; justify-content: center; margin-bottom: .75rem; border: 3px double #b80c16; color: #a70711; transform: rotate(-4deg); animation: dispatched-stamp .35s ease-out both; }
+  .contact-form__seal img { width: 58px; height: auto; }
+  .contact-form__seal strong { margin-top: .3rem; font-size: .85rem; letter-spacing: .1em; }
+  @keyframes dispatched-stamp { from { opacity: 0; transform: translateY(-20px) rotate(-10deg) scale(1.2); } to { opacity: 1; transform: rotate(-4deg); } }
+  @media (max-width: 480px) { .contact-form__row { grid-template-columns: 1fr; gap: 0; } }
+</style>

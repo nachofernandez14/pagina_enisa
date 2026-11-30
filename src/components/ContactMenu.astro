@@ -1,0 +1,43 @@
+---
+import { site, whatsappUrl } from '../config/site';
+
+interface Props { id: string; }
+const { id } = Astro.props;
+---
+
+<div class="contact-menu" data-contact-menu>
+  <button class="contact-menu__button" type="button" aria-expanded="false" aria-controls={`${id}-options`} data-contact-trigger>
+    <span class="contact-menu__door contact-menu__door--left" aria-hidden="true"></span>
+    <span class="contact-menu__door contact-menu__door--right" aria-hidden="true"></span>
+    <span class="contact-menu__label">Contactar</span>
+  </button>
+  <div id={`${id}-options`} class="contact-menu__options" hidden>
+    <p>Elegí cómo hablar con ENISA</p>
+    <a href={whatsappUrl()} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="menu_contacto">WhatsApp <span aria-hidden="true">↗</span></a>
+    <a href={site.phoneHref} data-track="click_telefono" data-location="menu_contacto">Llamar <span aria-hidden="true">↗</span></a>
+    <a href="#contacto" data-contact-form-link>Formulario <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+
+<script>
+  import '../scripts/contact-menu';
+</script>
+
+<style>
+  .contact-menu { position: relative; }
+  .contact-menu__button { position: relative; isolation: isolate; min-width: 112px; min-height: 42px; overflow: hidden; padding: .65rem 1.1rem; border: 1px solid #ef303b; border-radius: .25rem; background: #171b1d; color: #fff; font-size: .84rem; font-weight: 750; cursor: pointer; }
+  .contact-menu__door { position: absolute; z-index: -1; top: 0; bottom: 0; width: 51%; background: var(--color-enisa); transition: transform .35s cubic-bezier(.7,0,.2,1); }
+  .contact-menu__door--left { left: 0; border-right: 1px solid rgb(0 0 0 / .25); }
+  .contact-menu__door--right { right: 0; }
+  .contact-menu__button[aria-expanded="true"] .contact-menu__door--left { transform: translateX(-102%); }
+  .contact-menu__button[aria-expanded="true"] .contact-menu__door--right { transform: translateX(102%); }
+  .contact-menu__label { position: relative; }
+  .contact-menu__options { position: absolute; top: calc(100% + .65rem); right: 0; width: 245px; padding: .6rem; border: 1px solid #41484a; background: #171b1d; box-shadow: 0 18px 45px rgb(0 0 0 / .25); }
+  .contact-menu__options p { margin: .35rem .55rem .65rem; color: #aeb6b8; font-size: .66rem; letter-spacing: .04em; }
+  .contact-menu__options a { display: flex; align-items: center; justify-content: space-between; padding: .75rem .55rem; border-top: 1px solid #353b3d; color: #fff; font-size: .86rem; font-weight: 700; }
+  .contact-menu__options a:hover { color: #ff656d; }
+  @media (max-width: 850px) {
+    .contact-menu__button { width: 100%; min-height: 50px; }
+    .contact-menu__options { position: static; width: 100%; margin-top: .5rem; box-shadow: none; }
+  }
+</style>

@@ -1,13 +1,36 @@
-<footer class="bg-enisa-dark text-white">
-  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 md:flex-row md:items-center md:justify-between">
-    <div>
-      <div class="inline-block rounded-2xl bg-white px-4 py-2">
-        <img src="/enisa-logo.avif" alt="Enisa Soluciones Aduaneras" class="h-10 w-auto" />
-      </div>
-      <p class="mt-3 text-sm text-white/75">Soluciones efectivas para tu comercio exterior confiable.</p>
-    </div>
-    <p class="text-sm text-white/75">
-      © {new Date().getFullYear()} Enisa Soluciones Aduaneras. Todos los derechos reservados.
-    </p>
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div><span class="site-footer__logo"><Logo /></span><p>Despachante de aduana · Mendoza<br />+30 años junto a tu operación.</p></div>
+    <nav aria-label="Enlaces del pie">
+      <a href="/#servicios">Servicios</a>
+      <a href="/#proceso">Cómo trabajamos</a>
+      <a href="/#preguntas">Preguntas frecuentes</a>
+      <a href="/politica-de-privacidad">Privacidad</a>
+    </nav>
+    <div class="site-footer__contact"><span>Consultas</span><a href={site.phoneHref} data-track="click_telefono" data-location="footer">{site.phoneDisplay}</a><a href={`mailto:${site.email}`}>{site.email}</a></div>
   </div>
+  <div class="container site-footer__bottom"><p>© {new Date().getFullYear()} ENISA Soluciones Aduaneras.</p><p>PTM · Zona Franca · Mendoza</p></div>
 </footer>
+
+<style>
+  .site-footer { background: #0e1112; color: #fff; }
+  .site-footer__top { display: grid; grid-template-columns: 1fr .8fr 1fr; gap: 3rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .site-footer__logo { display: inline-flex; padding: .25rem .6rem; background: #fff; }
+  .site-footer__top p { margin: 1rem 0 0; color: #aeb6b8; font-size: .8rem; line-height: 1.6; }
+  nav { display: grid; align-content: start; gap: .8rem; }
+  nav a, .site-footer__contact a { color: #d7dbdc; font-size: .82rem; }
+  nav a:hover, .site-footer__contact a:hover { color: #ff656d; }
+  .site-footer__contact { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; }
+  .site-footer__contact span { color: #8e989a; font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }
+  .site-footer__bottom { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-top: 1px solid #33393b; }
+  .site-footer__bottom p { margin: 0; color: #8f989a; font-size: .68rem; }
+  @media (max-width: 700px) {
+    .site-footer__top { grid-template-columns: 1fr; gap: 2rem; }
+    .site-footer__bottom { flex-direction: column; }
+  }
+</style>

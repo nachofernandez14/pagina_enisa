@@ -1,66 +1,71 @@
-<section id="contacto" class="bg-white py-28">
-  <div class="mx-auto grid max-w-6xl gap-16 px-6 md:grid-cols-2">
-    <div>
-      <p data-reveal class="text-sm font-bold tracking-widest text-enisa uppercase">Contacto</p>
-      <h2 data-reveal class="mt-4 text-4xl font-black md:text-5xl">Contanos tu operación</h2>
-      <p data-reveal class="mt-6 text-lg text-muted">
-        Te respondemos con una propuesta para tu operación de importación o exportación.
-      </p>
+---
+import { site, whatsappUrl } from '../config/site';
+import ContactForm from './ContactForm.astro';
+---
 
-      <ul data-stagger class="mt-10 space-y-5 text-lg">
-        <li>
-          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Teléfono</span>
-          <a href="tel:+542616524481" class="font-medium hover:text-enisa">+54 261 652-4481</a>
-        </li>
-        <li>
-          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Administración</span>
-          <a href="mailto:administracion@enisa.com.ar" class="font-medium hover:text-enisa">administracion@enisa.com.ar</a>
-        </li>
-        <li>
-          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Importaciones</span>
-          <a href="mailto:importaciones@enisa.com.ar" class="font-medium hover:text-enisa">importaciones@enisa.com.ar</a>
-        </li>
-        <li>
-          <span class="block text-xs font-bold tracking-widest text-muted uppercase">Exportaciones</span>
-          <a href="mailto:exportaciones@enisa.com.ar" class="font-medium hover:text-enisa">exportaciones@enisa.com.ar</a>
-        </li>
-      </ul>
-    </div>
-
-    <form data-reveal action="#" method="post" class="rounded-3xl bg-paper p-8 md:p-10">
-      <div class="grid gap-5 sm:grid-cols-2">
-        <label class="block">
-          <span class="text-sm font-semibold">Nombre</span>
-          <input name="nombre" type="text" required class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
-        </label>
-        <label class="block">
-          <span class="text-sm font-semibold">Empresa</span>
-          <input name="empresa" type="text" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
-        </label>
-        <label class="block">
-          <span class="text-sm font-semibold">Email</span>
-          <input name="email" type="email" required class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
-        </label>
-        <label class="block">
-          <span class="text-sm font-semibold">Teléfono</span>
-          <input name="telefono" type="tel" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa" />
-        </label>
-        <label class="block sm:col-span-2">
-          <span class="text-sm font-semibold">Tipo de operación</span>
-          <select name="operacion" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa">
-            <option>Importación</option>
-            <option>Exportación</option>
-            <option>Consulta general</option>
-          </select>
-        </label>
-        <label class="block sm:col-span-2">
-          <span class="text-sm font-semibold">Mensaje</span>
-          <textarea name="mensaje" rows="5" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-enisa"></textarea>
-        </label>
+<section id="contacto" class="section section--dark contact" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <p class="eyebrow">Contacto</p>
+      <h2 id="contact-title" class="section-title">Hablemos de tu carga.</h2>
+      <p class="section-intro">Contanos lo esencial. El equipo de ENISA revisa tu consulta y te indica el próximo paso.</p>
+      <div class="contact__actions">
+        <a class="button button--primary" href={whatsappUrl()} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="contacto">Escribir por WhatsApp</a>
+        <a class="button button--ghost" href={site.phoneHref} data-track="click_telefono" data-location="contacto">{site.phoneDisplay}</a>
       </div>
-      <button type="submit" class="mt-8 w-full rounded-full bg-enisa px-7 py-4 font-bold text-white transition-colors hover:bg-enisa-dark">
-        Enviar consulta
-      </button>
-    </form>
+      <ul class="contact__emails">
+        <li><span>Administración</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><span>Importaciones</span><a href={`mailto:${site.importEmail}`}>{site.importEmail}</a></li>
+        <li><span>Exportaciones</span><a href={`mailto:${site.exportEmail}`}>{site.exportEmail}</a></li>
+      </ul>
+      <p class="contact__hours">Horarios de atención: <strong>[COMPLETAR]</strong><br>Tiempo de respuesta: <strong>[COMPLETAR]</strong></p>
+    </div>
+    <div class="contact__form-wrap">
+      <p>CONSULTA / <span>ENISA</span></p>
+      <ContactForm />
+    </div>
+  </div>
+
+  <div id="ubicacion" class="container contact__location">
+    <div class="contact__address">
+      <p class="eyebrow">Dónde estamos</p>
+      <h3>Mendoza, Argentina.</h3>
+      <p>Oficinas en cada punto operativo, incluidas el Puerto Terrestre Mendoza y la Zona Franca.</p>
+      <p>Dirección postal: <strong>[COMPLETAR]</strong></p>
+      <a href={site.mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="contact__map">
+      <iframe src="https://www.google.com/maps?q=Enisa+Soluciones+Aduaneras+Mendoza&output=embed" title="Buscar ENISA Soluciones Aduaneras en Mendoza" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
   </div>
 </section>
+
+<style>
+  .contact { padding-bottom: 0; }
+  .contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 8rem); }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .contact__emails { margin: 2.5rem 0 0; padding: 0; border-top: 1px solid #42494b; list-style: none; }
+  .contact__emails li { padding: 1rem 0; border-bottom: 1px solid #42494b; }
+  .contact__emails span { display: block; margin-bottom: .25rem; color: #aeb6b8; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+  .contact__emails a { color: #f1f3f3; font-size: .9rem; overflow-wrap: anywhere; }
+  .contact__emails a:hover { color: #ff656d; }
+  .contact__hours { margin: 1.5rem 0 0; color: #c2c8c9; font-size: .76rem; line-height: 1.7; }
+  .contact__form-wrap { align-self: start; padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; }
+  .contact__form-wrap > p { margin: 0 0 1.5rem; padding-bottom: .8rem; border-bottom: 1px solid var(--color-line); color: #6c7477; font-family: ui-monospace, monospace; font-size: .67rem; letter-spacing: .09em; }
+  .contact__form-wrap > p span { color: #ae0710; }
+  .contact__location { display: grid; grid-template-columns: .65fr 1.35fr; gap: 3rem; margin-top: var(--section-space); padding-bottom: var(--section-space); }
+  .contact__address h3 { margin: 0 0 1rem; font-size: 1.7rem; }
+  .contact__address > p:not(.eyebrow) { color: #bfc5c6; font-size: .86rem; line-height: 1.65; }
+  .contact__address > a { display: inline-flex; gap: .5rem; margin-top: 1rem; color: #ff656d; font-size: .85rem; font-weight: 750; }
+  .contact__map { min-height: 330px; background: #d9dddc; }
+  iframe { width: 100%; height: 100%; min-height: 330px; border: 0; filter: grayscale(1) contrast(.9); }
+  @media (max-width: 800px) {
+    .contact__grid, .contact__location { grid-template-columns: 1fr; }
+    .contact__form-wrap { margin-inline: calc(var(--gutter) * -.25); }
+    .contact__location { gap: 2rem; }
+  }
+  @media (max-width: 480px) {
+    .contact__actions { flex-direction: column; }
+    .contact__actions .button { width: 100%; }
+  }
+</style>

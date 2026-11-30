@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import ContactMenu from './ContactMenu.astro';
 
 const links = [
   { href: '#servicios', label: 'Servicios' },
@@ -14,7 +15,7 @@ const links = [
     <span class="site-header__logo"><Logo /></span>
     <div class="site-header__desktop">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
-      <a class="button button--primary button--small" href="#contacto">Contactar</a>
+      <ContactMenu id="desktop-contact" />
     </div>
     <button id="menu-btn" class="site-header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span><span></span>
@@ -23,7 +24,7 @@ const links = [
   <div id="mobile-nav" class="site-header__mobile" hidden>
     <nav class="container" aria-label="Navegación móvil">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
-      <a class="button button--primary" href="#contacto">Contactar</a>
+      <ContactMenu id="mobile-contact" />
     </nav>
   </div>
 </header>
