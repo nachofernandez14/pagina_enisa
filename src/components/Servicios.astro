@@ -97,26 +97,6 @@ const services = [
   </div>
 </section>
 
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-service-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const card = button.closest<HTMLElement>('[data-service-card]');
-      const open = card?.classList.toggle('is-open') ?? false;
-      button.setAttribute('aria-expanded', String(open));
-      const label = button.querySelector<HTMLElement>('[data-service-label]');
-      if (label) label.textContent = open ? 'Cerrar detalle' : 'Ver detalle';
-    });
-
-    button.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      button.closest<HTMLElement>('[data-service-card]')?.classList.remove('is-open');
-      button.setAttribute('aria-expanded', 'false');
-      const label = button.querySelector<HTMLElement>('[data-service-label]');
-      if (label) label.textContent = 'Ver detalle';
-    });
-  });
-</script>
-
 <style>
   .services__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
   .services__heading .section-intro { max-width: 390px; margin: 0; }
