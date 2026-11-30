@@ -3,6 +3,17 @@ import { whatsappUrl } from '../config/site';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero__photos" aria-hidden="true">
+    <figure>
+      <img src="/zona-franca.webp" alt="" width="1280" height="712" loading="lazy" decoding="async" />
+      <figcaption><span>02</span> Zona Franca Mendoza</figcaption>
+    </figure>
+    <figure>
+      <img src="/puerto-terrestre.jpg" alt="" width="800" height="443" loading="lazy" decoding="async" />
+      <figcaption><span>01</span> Puerto Terrestre Mendoza</figcaption>
+    </figure>
+  </div>
+
   <div class="container hero__inner">
     <div class="hero__content">
       <p class="hero__eyebrow"><span aria-hidden="true"></span> Despachante de aduana · Mendoza</p>
@@ -31,10 +42,6 @@ import { whatsappUrl } from '../config/site';
       </div>
     </div>
 
-    <div class="hero__globe" aria-hidden="true">
-      <canvas data-hero-globe></canvas>
-      <p class="hero__globe-tag"><span>MZA</span> Origen · envíos a Chile, China, Brasil, Europa y EE. UU. <em>[CONFIRMAR destinos]</em></p>
-    </div>
   </div>
 </section>
 
@@ -52,12 +59,19 @@ import { whatsappUrl } from '../config/site';
     min-height: min(880px, 100svh);
     overflow: hidden;
     background:
-      radial-gradient(circle at 72% 45%, rgb(209 10 20 / .14), transparent 45%),
+      linear-gradient(
+        90deg,
+        rgb(209 10 20 / .14) 0%,
+        transparent 38%,
+        #0f1318 54%,
+        #0f1318 100%
+      ),
       linear-gradient(180deg, #161b24 0%, #0c1016 100%);
     color: #fff;
   }
   .hero__inner {
     position: relative;
+    z-index: 1;
     display: grid;
     min-height: min(880px, 100svh);
     grid-template-columns: 1fr;
@@ -113,32 +127,51 @@ import { whatsappUrl } from '../config/site';
   .hero__credential svg { flex: 0 0 1.4rem; width: 1.4rem; fill: none; stroke: #ff4b54; stroke-width: 1.7; }
   .hero__credential p { margin: 0; }
 
-  .hero__globe {
+  .hero__photos { display: none; }
+  .hero__photos figure { position: relative; height: 100%; margin: 0; overflow: hidden; background: #20262a; }
+  .hero__photos img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__photos figcaption {
     position: absolute;
-    top: 50%;
-    right: -14%;
-    width: min(760px, 62vw);
-    aspect-ratio: 1;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-  .hero__globe canvas { width: 100%; height: 100%; }
-  .hero__globe-tag {
-    position: absolute;
-    left: -2%;
-    bottom: -6%;
-    margin: 0;
-    color: #c8ced0;
+    top: 1.1rem;
+    left: 1.25rem;
+    display: flex;
+    gap: .6rem;
+    padding: .35rem .55rem;
+    background: rgb(10 13 16 / .75);
+    color: #fff;
     font-family: ui-monospace, monospace;
     font-size: .62rem;
+    font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
-  .hero__globe-tag span { color: #ff6b72; font-weight: 700; }
-  .hero__globe-tag em { color: #8e989a; font-style: normal; }
+  .hero__photos figcaption span { color: #ff6b72; }
 
-  @media (max-width: 980px) {
-    .hero__globe { display: none; }
+  @media (min-width: 980px) {
+    .hero__photos {
+      position: absolute;
+      top: 5rem;
+      right: 0;
+      bottom: 0;
+      left: 54%;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+    }
+    .hero__photos::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        #0f1318 0%,
+        rgb(15 19 24 / .94) 12%,
+        rgb(15 19 24 / .78) 28%,
+        rgb(15 19 24 / .48) 48%,
+        rgb(15 19 24 / .15) 70%,
+        rgb(15 19 24 / 0) 90%
+      );
+      content: '';
+    }
   }
   @media (max-width: 700px) {
     .hero, .hero__inner { min-height: 790px; }

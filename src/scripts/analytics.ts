@@ -1,7 +1,6 @@
 import './motion';
 import './contact-menu';
 import './services';
-import './hero-globe';
 import { trackEvent, type ConversionEvent } from './track';
 
 const conversionEvents: ConversionEvent[] = ['click_whatsapp', 'click_telefono', 'envio_formulario'];

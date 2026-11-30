@@ -36,8 +36,9 @@ const steps = [
   .process__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
   .process__heading > p { margin: 0 0 .4rem; color: var(--color-muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .process__heading > p span { margin-left: .5rem; color: var(--color-enisa); }
-  .process__list { margin: 3rem 0 0; padding: 0; border-top: 1px solid var(--color-line); list-style: none; }
-  .process__step { display: grid; grid-template-columns: 100px 1fr 72px; align-items: center; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--color-line); transition: background-color .25s; }
+  .process__list { margin: 3rem 0 0; padding: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: .5rem; list-style: none; }
+  .process__step { display: grid; grid-template-columns: 100px 1fr 72px; align-items: center; gap: 1.5rem; padding: 1.25rem 1rem; border-bottom: 1px solid var(--color-line); transition: background-color .25s; }
+  .process__step:last-child { border-bottom: 0; }
   .process__step.is-active { background: linear-gradient(90deg, rgb(209 10 20 / .035), transparent 70%); }
   .process__number { display: flex; flex-direction: column; gap: .45rem; color: #a50710; font-family: ui-monospace, monospace; font-size: .8rem; }
   .process__number small { color: #626b6e; font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -58,7 +59,7 @@ const steps = [
     .process__heading { display: block; }
     .process__heading > p { margin-top: 1rem; }
     .process__list { margin-top: 2rem; }
-    .process__step { grid-template-columns: 34px 1fr 52px; gap: .75rem; padding: 1.25rem 0; }
+    .process__step { grid-template-columns: 34px 1fr 52px; gap: .75rem; padding: 1.25rem 1rem; }
     .process__copy { display: block; }
     .process__number small { display: none; }
     .process__tile { width: 52px; height: 52px; }
@@ -67,7 +68,7 @@ const steps = [
     p { margin-top: .45rem; font-size: .87rem; line-height: 1.55; }
   }
   @media (max-width: 390px) {
-    .process__step { grid-template-columns: 27px 1fr 44px; gap: .55rem; }
+    .process__step { grid-template-columns: 27px 1fr 44px; gap: .55rem; padding-inline: .75rem; }
     .process__tile { width: 44px; height: 44px; }
   }
   @media (prefers-reduced-motion: reduce) {
