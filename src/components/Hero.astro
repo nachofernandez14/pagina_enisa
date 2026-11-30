@@ -3,18 +3,6 @@ import { whatsappUrl } from '../config/site';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media" aria-hidden="true">
-    <img
-      src="/servicio-logistica.avif"
-      alt=""
-      width="768"
-      height="538"
-      fetchpriority="high"
-      decoding="async"
-    />
-  </div>
-  <div class="hero__shade" aria-hidden="true"></div>
-
   <div class="container hero__inner">
     <div class="hero__content">
       <p class="hero__eyebrow"><span aria-hidden="true"></span> Despachante de aduana · Mendoza</p>
@@ -43,7 +31,10 @@ import { whatsappUrl } from '../config/site';
       </div>
     </div>
 
-    <p class="hero__photo-note"><span aria-hidden="true">EN / 32°53′S</span> Operaciones en Mendoza</p>
+    <div class="hero__globe" aria-hidden="true">
+      <canvas data-hero-globe></canvas>
+      <p class="hero__globe-tag"><span>MZA</span> Origen · envíos a Chile, China, Brasil, Europa y EE. UU. <em>[CONFIRMAR destinos]</em></p>
+    </div>
   </div>
 </section>
 
@@ -60,26 +51,21 @@ import { whatsappUrl } from '../config/site';
     position: relative;
     min-height: min(880px, 100svh);
     overflow: hidden;
-    background: #111416;
-    color: #fff;
-  }
-  .hero__media,
-  .hero__shade { position: absolute; inset: 0; }
-  .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
-  .hero__shade {
     background:
-      linear-gradient(90deg, rgb(10 13 15 / .97) 0%, rgb(10 13 15 / .88) 42%, rgb(10 13 15 / .25) 78%),
-      linear-gradient(0deg, rgb(10 13 15 / .65), transparent 55%);
+      radial-gradient(circle at 72% 45%, rgb(209 10 20 / .14), transparent 45%),
+      linear-gradient(180deg, #161b24 0%, #0c1016 100%);
+    color: #fff;
   }
   .hero__inner {
     position: relative;
-    display: flex;
+    display: grid;
     min-height: min(880px, 100svh);
+    grid-template-columns: 1fr;
     align-items: center;
     padding-top: 8rem;
     padding-bottom: 5rem;
   }
-  .hero__content { max-width: 720px; }
+  .hero__content { position: relative; z-index: 1; max-width: 720px; }
   .hero__eyebrow {
     display: flex;
     align-items: center;
@@ -93,9 +79,9 @@ import { whatsappUrl } from '../config/site';
   }
   .hero__eyebrow span { width: 1.75rem; height: 2px; background: var(--color-enisa); }
   h1 {
-    max-width: 690px;
+    max-width: 700px;
     margin: 0;
-    font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+    font-size: clamp(2.6rem, 4.6vw, 4rem);
     font-weight: 820;
     letter-spacing: -.055em;
     line-height: .98;
@@ -126,37 +112,52 @@ import { whatsappUrl } from '../config/site';
   }
   .hero__credential svg { flex: 0 0 1.4rem; width: 1.4rem; fill: none; stroke: #ff4b54; stroke-width: 1.7; }
   .hero__credential p { margin: 0; }
-  .hero__photo-note {
+
+  .hero__globe {
     position: absolute;
-    right: var(--gutter);
-    bottom: 1.5rem;
-    display: flex;
-    gap: 1rem;
+    top: 50%;
+    right: -14%;
+    width: min(760px, 62vw);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .hero__globe canvas { width: 100%; height: 100%; }
+  .hero__globe-tag {
+    position: absolute;
+    left: -2%;
+    bottom: -6%;
     margin: 0;
-    color: #fff;
-    font-size: .66rem;
-    font-weight: 700;
-    letter-spacing: .12em;
+    color: #c8ced0;
+    font-family: ui-monospace, monospace;
+    font-size: .62rem;
+    letter-spacing: .08em;
     text-transform: uppercase;
   }
-  .hero__photo-note span { color: #ff6b72; }
+  .hero__globe-tag span { color: #ff6b72; font-weight: 700; }
+  .hero__globe-tag em { color: #8e989a; font-style: normal; }
+
+  @media (max-width: 980px) {
+    .hero__globe { display: none; }
+  }
+  @media (max-width: 700px) {
+    .hero, .hero__inner { min-height: 790px; }
+    .hero__inner { align-items: flex-end; padding-top: 8rem; padding-bottom: 4.5rem; }
+    h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
+    .hero__lead { font-size: 1rem; }
+    .hero__actions { flex-direction: column; }
+    .hero__actions .button { width: 100%; }
+  }
+</style>
+
+<style is:global>
   .trust-strip { border-bottom: 1px solid var(--color-line); background: #fff; }
   .trust-strip__grid { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 1.6rem; padding-bottom: 1.6rem; }
   .trust-strip__grid > div { display: flex; flex-direction: column; gap: .25rem; padding: 0 2rem; border-left: 1px solid var(--color-line); }
   .trust-strip__grid > div:first-child { padding-left: 0; border-left: 0; }
   .trust-strip strong { color: var(--color-ink); font-size: clamp(1.2rem, 2vw, 1.6rem); letter-spacing: -.03em; }
   .trust-strip span { color: var(--color-muted); font-size: .83rem; }
-
   @media (max-width: 700px) {
-    .hero { min-height: 790px; }
-    .hero__media img { object-position: 66% center; }
-    .hero__shade { background: linear-gradient(90deg, rgb(10 13 15 / .94), rgb(10 13 15 / .67)), linear-gradient(0deg, rgb(10 13 15 / .9), transparent 70%); }
-    .hero__inner { min-height: 790px; align-items: flex-end; padding-top: 8rem; padding-bottom: 4.5rem; }
-    h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
-    .hero__lead { font-size: 1rem; }
-    .hero__actions { flex-direction: column; }
-    .hero__actions .button { width: 100%; }
-    .hero__photo-note { display: none; }
     .trust-strip__grid { grid-template-columns: 1fr; padding-top: .5rem; padding-bottom: .5rem; }
     .trust-strip__grid > div { flex-direction: row; align-items: baseline; gap: .75rem; padding: .85rem 0; border-top: 1px solid var(--color-line); border-left: 0; }
     .trust-strip__grid > div:first-child { border-top: 0; }

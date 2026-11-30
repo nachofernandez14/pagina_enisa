@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@lucide/astro": "^1.84.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "cobe": "^2.0.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
