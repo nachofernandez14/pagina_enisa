@@ -41,7 +41,7 @@ import { whatsappUrl } from '../config/site';
       <div data-hero-stat><strong>+<span data-count="30">30</span></strong><span>años de trayectoria</span></div>
       <div data-hero-stat><strong>+<span data-count="16000">16.000</span></strong><span>operaciones realizadas</span></div>
       <div data-hero-stat><strong>+<span data-count="20">20</span></strong><span>clientes activos</span></div>
-      <div data-hero-stat><strong><span data-count="2">2</span></strong><span>sedes propias en Puerto Terrestre Mendoza y Zona Franca</span></div>
+      <div data-hero-stat><strong><span data-count="2">2</span></strong><span>sedes propias en <span class="hero__name-full">Puerto Terrestre Mendoza</span><span class="hero__name-short">PTM</span> y Zona Franca</span></div>
     </div>
   </div>
 </section>
@@ -229,8 +229,17 @@ import { whatsappUrl } from '../config/site';
     .hero__inner { padding-bottom: 8rem; }
     .hero__stats { position: absolute; right: 0; bottom: 0; left: 0; }
   }
+  @media (max-width: 979px) {
+    .hero__photos { display: block; position: absolute; inset: 0; }
+    .hero__photos figure { height: 100%; }
+    .hero__photos figure:last-child { display: none; }
+    .hero__photos::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 19 24 / .7) 0%, rgb(15 19 24 / .93) 65%, #0f1318 100%); content: ''; }
+  }
+  .hero__name-short { display: none; }
   @media (max-width: 700px) {
     .hero { min-height: auto; }
+    .hero__name-full { display: none; }
+    .hero__name-short { display: inline; }
     .hero__inner { align-items: flex-end; min-height: 700px; padding-top: 8rem; padding-bottom: 3rem; }
     h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
     .hero__lead { font-size: 1rem; }

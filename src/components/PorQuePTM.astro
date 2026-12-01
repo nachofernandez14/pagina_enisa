@@ -30,7 +30,7 @@
         <div class="ptm__locations">
           <figure>
             <img src="/puerto-terrestre.jpg" alt="Vista aérea de camiones y contenedores en el Puerto Terrestre Mendoza" width="800" height="443" loading="lazy" decoding="async" />
-            <figcaption><strong>Puerto Terrestre</strong><small>Mendoza</small></figcaption>
+            <figcaption><strong><span class="ptm__name-full">Puerto Terrestre</span><span class="ptm__name-short">PTM</span></strong><small><span class="ptm__name-full">Mendoza</span><span class="ptm__name-short">Puerto Terrestre Mendoza</span></small></figcaption>
           </figure>
           <figure id="zona-franca">
             <img src="/zona-franca.webp" alt="Acceso de vehículos a Zona Franca Mendoza" width="1280" height="712" loading="lazy" decoding="async" />
@@ -70,10 +70,13 @@
     .ptm__grid { grid-template-columns: 1fr; }
     .ptm__visual { max-width: 560px; width: 100%; margin-inline: auto; }
   }
+  .ptm__name-short { display: none; }
   @media (max-width: 520px) {
     .ptm__benefits article { grid-template-columns: 1fr; }
     .ptm__benefits span { grid-row: auto; }
     .ptm__locations figure { min-height: 210px; }
     .ptm__locations figcaption { padding: .9rem; }
+    .ptm__name-full { display: none; }
+    .ptm__name-short { display: inline; }
   }
 </style>
