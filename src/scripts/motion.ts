@@ -24,19 +24,35 @@ document.addEventListener('keydown', (event) => {
 });
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const seals = document.querySelectorAll<HTMLElement>('[data-seal]');
-
-if (!reduceMotion && 'IntersectionObserver' in window && seals.length) {
-  document.documentElement.classList.add('motion-ready');
-  const observer = new IntersectionObserver((entries) => {
+const revealTargets = document.querySelectorAll<HTMLElement>('main .section .eyebrow, main .section .section-title, main .section .section-intro');
+if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
+  document.documentElement.classList.add('js-reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-stamped');
-      observer.unobserve(entry.target);
+      entry.target.classList.add('is-revealed');
+      revealObserver.unobserve(entry.target);
     });
-  }, { threshold: 0.55 });
-  seals.forEach((seal) => observer.observe(seal));
+  }, { threshold: 0.2, rootMargin: '0px 0px -5% 0px' });
+  revealTargets.forEach((target) => revealObserver.observe(target));
 }
+
+const progressBar = document.querySelector<HTMLElement>('.scroll-progress');
+const siteHeader = document.getElementById('header');
+let scrollScheduled = false;
+const updateScroll = () => {
+  const maximum = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maximum > 0 ? Math.min(window.scrollY / maximum, 1) : 0;
+  progressBar?.style.setProperty('--progress', progress.toFixed(4));
+  siteHeader?.classList.toggle('is-scrolled', window.scrollY > 40);
+  scrollScheduled = false;
+};
+window.addEventListener('scroll', () => {
+  if (scrollScheduled) return;
+  scrollScheduled = true;
+  requestAnimationFrame(updateScroll);
+}, { passive: true });
+updateScroll();
 
 const processSteps = document.querySelectorAll<HTMLElement>('[data-process-step]');
 if (!reduceMotion && 'IntersectionObserver' in window && processSteps.length) {
@@ -48,32 +64,4 @@ if (!reduceMotion && 'IntersectionObserver' in window && processSteps.length) {
   processSteps.forEach((step) => processObserver.observe(step));
 }
 
-const route = document.querySelector<HTMLElement>('[data-route-progress]');
-if (route) {
-  const stops = Array.from(route.querySelectorAll<HTMLElement>('[data-route-stop]'));
-  const current = route.querySelector<HTMLElement>('[data-route-current]');
-  let scheduled = false;
 
-  const updateRoute = () => {
-    const maximum = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maximum > 0 ? Math.min(Math.max(window.scrollY / maximum, 0), 1) : 0;
-    route.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.7);
-    const activeIndex = Math.min(stops.length - 1, Math.floor(progress * stops.length));
-
-    route.style.setProperty('--route-progress', progress.toFixed(4));
-    route.style.setProperty('--route-offset', `${(progress * 88).toFixed(2)}%`);
-    stops.forEach((stop, index) => stop.classList.toggle('is-active', index === activeIndex));
-    if (current) current.textContent = String(activeIndex + 1).padStart(2, '0');
-    scheduled = false;
-  };
-
-  const requestUpdate = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(updateRoute);
-  };
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate, { passive: true });
-  updateRoute();
-}

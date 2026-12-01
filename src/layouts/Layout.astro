@@ -27,7 +27,7 @@ const localBusiness = {
   email: site.email,
   logo: new URL('/enisa-logo.avif', Astro.site),
   image: ogImage,
-  description: 'Despachante de aduana en Mendoza con más de 30 años y oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca.',
+  description: 'Despachante de aduana en Mendoza con más de 30 años, oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca, y operaciones en Ezeiza y el Aeropuerto de Mendoza.',
   address: {
     '@type': 'PostalAddress',
     ...(streetAddress ? { streetAddress } : {}),
@@ -80,6 +80,7 @@ const localBusiness = {
     )}
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <slot />
     <script>import '../scripts/analytics';</script>
   </body>

@@ -30,7 +30,8 @@ const links = [
 </header>
 
 <style>
-  .site-header { position: absolute; inset: 0 0 auto; z-index: 50; padding-top: 1rem; color: #fff; }
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: 1rem; color: #fff; transition: padding .3s ease, background-color .3s ease, box-shadow .3s ease; }
+  .site-header.is-scrolled { padding-top: .5rem; background: rgb(15 19 24 / .94); box-shadow: 0 10px 30px rgb(0 0 0 / .25); backdrop-filter: blur(10px); }
   .site-header__nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding-top: .45rem; padding-bottom: .45rem; border-bottom: 1px solid rgb(255 255 255 / .18); }
   .site-header__logo { display: inline-flex; padding: .3rem .65rem; border-radius: .25rem; background: #fff; }
   .site-header__desktop { display: flex; align-items: center; gap: 1.75rem; }

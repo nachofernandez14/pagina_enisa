@@ -6,20 +6,18 @@ import { whatsappUrl } from '../config/site';
   <div class="hero__photos" aria-hidden="true">
     <figure>
       <img src="/zona-franca.webp" alt="" width="1280" height="712" loading="lazy" decoding="async" />
-      <figcaption><span>02</span> Zona Franca Mendoza</figcaption>
     </figure>
     <figure>
       <img src="/puerto-terrestre.jpg" alt="" width="800" height="443" loading="lazy" decoding="async" />
-      <figcaption><span>01</span> Puerto Terrestre Mendoza</figcaption>
     </figure>
   </div>
 
   <div class="container hero__inner">
     <div class="hero__content">
-      <p class="hero__eyebrow"><span aria-hidden="true"></span> Despachante de aduana · Mendoza</p>
-      <h1 id="hero-title">Despachante de aduana en Mendoza, con oficinas en el <em>PTM y la Zona Franca.</em></h1>
+      <p class="hero__eyebrow">Despachante de aduana · Mendoza</p>
+      <h1 id="hero-title">Despachamos tu importación y exportación desde adentro del <em>Puerto Terrestre y la Zona Franca.</em></h1>
       <p class="hero__lead">
-        Importación, exportación y logística con presencia directa en los puntos operativos de Mendoza.
+        Importación, exportación y logística con oficinas propias en Mendoza y flota propia para coordinar tu carga.
       </p>
       <div class="hero__actions">
         <a
@@ -33,127 +31,191 @@ import { whatsappUrl } from '../config/site';
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 19.9l1.3-4A8 8 0 1 1 20 11.6Z"/><path d="M8.7 8.2c.2-.4.4-.4.6-.4h.5c.2 0 .3 0 .5.4l.7 1.7c.1.3 0 .5-.1.6l-.5.6c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.3 2.3.2.1.4.1.6-.1l.7-.9c.2-.2.4-.3.6-.2l1.8.9c.3.1.4.3.4.5 0 .2-.1 1.1-.7 1.6-.5.5-1.2.8-2 .8-1 0-2.6-.5-4.4-2.1-2.2-2-3-4.1-3-5.2 0-.6.2-1 .4-1.2Z"/></svg>
           Consultar por WhatsApp
         </a>
-        <a class="button button--ghost" href="#servicios">Ver servicios <span aria-hidden="true">↓</span></a>
-      </div>
-
-      <div class="hero__credential">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.1 7-12A7 7 0 1 0 5 9c0 6.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        <p><strong>Único despachante</strong> con oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca.</p>
+        <a class="button button--ghost" href="#servicios">Ver servicios</a>
       </div>
     </div>
+  </div>
 
+  <div class="hero__stats">
+    <div class="container hero__stats-grid">
+      <div data-hero-stat><strong>+<span data-count="30">30</span></strong><span>años de trayectoria</span></div>
+      <div data-hero-stat><strong><span data-count="2">2</span></strong><span>sedes propias en Puerto Terrestre Mendoza y Zona Franca</span></div>
+      <div data-hero-stat><strong>Flota propia</strong><span>con presencia real en Mendoza</span></div>
+    </div>
   </div>
 </section>
 
-<section class="trust-strip" aria-label="ENISA en datos">
-  <div class="container trust-strip__grid">
-    <div><strong>+30</strong><span>años de trayectoria</span></div>
-    <div><strong>PTM + ZF</strong><span>oficinas dentro de ambos puntos</span></div>
-    <div><strong>Flota propia</strong><span>presencia real en Mendoza</span></div>
-  </div>
-</section>
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const title = document.getElementById('hero-title');
+
+  if (title && !reduceMotion) {
+    let wordIndex = 0;
+    const wrapWords = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const fragment = document.createDocumentFragment();
+        (node.textContent ?? '').split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            fragment.append(part);
+            return;
+          }
+          const word = document.createElement('span');
+          word.className = 'hero__word';
+          word.style.setProperty('--i', String(wordIndex++));
+          word.textContent = part;
+          fragment.append(word);
+        });
+        node.replaceWith(fragment);
+        return;
+      }
+      Array.from(node.childNodes).forEach(wrapWords);
+    };
+    wrapWords(title);
+  }
+
+  const counters = document.querySelectorAll<HTMLElement>('.hero [data-count]');
+
+  counters.forEach((counter) => {
+    const target = Number(counter.dataset.count);
+    if (reduceMotion || !target) return;
+    const duration = 1400;
+    const start = performance.now();
+    counter.textContent = '0';
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = String(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+</script>
+
+<style is:global>
+  .hero__word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(.45em);
+    animation: hero-word-in .8s cubic-bezier(.2,.8,.25,1) forwards;
+    animation-delay: calc(var(--i) * 70ms + 200ms);
+  }
+  @keyframes hero-word-in { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__word { opacity: 1; transform: none; animation: none; }
+  }
+</style>
 
 <style>
   .hero {
     position: relative;
-    min-height: min(880px, 100svh);
+    display: flex;
+    min-height: min(860px, 100svh);
+    flex-direction: column;
     overflow: hidden;
-    background:
-      linear-gradient(
-        90deg,
-        rgb(209 10 20 / .14) 0%,
-        transparent 38%,
-        #0f1318 54%,
-        #0f1318 100%
-      ),
-      linear-gradient(180deg, #161b24 0%, #0c1016 100%);
+    background: #0f1318;
     color: #fff;
   }
   .hero__inner {
     position: relative;
     z-index: 1;
-    display: grid;
-    min-height: min(880px, 100svh);
-    grid-template-columns: 1fr;
+    display: flex;
+    flex: 1;
+    width: 100%;
+    max-width: none;
     align-items: center;
+    margin-inline: 0;
     padding-top: 8rem;
-    padding-bottom: 5rem;
+    padding-bottom: 4rem;
+    padding-left: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter) - 100px));
   }
-  .hero__content { position: relative; z-index: 1; max-width: 720px; }
+  .hero__content { max-width: 680px; }
   .hero__eyebrow {
     display: flex;
     align-items: center;
     gap: .65rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.4rem;
     color: #e4e7e8;
     font-size: .75rem;
     font-weight: 750;
     letter-spacing: .15em;
     text-transform: uppercase;
   }
-  .hero__eyebrow span { width: 1.75rem; height: 2px; background: var(--color-enisa); }
+  .hero__eyebrow::before { width: 1.75rem; height: 2px; background: var(--color-enisa); content: ''; }
   h1 {
-    max-width: 700px;
     margin: 0;
-    font-size: clamp(2.6rem, 4.6vw, 4rem);
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
     font-weight: 820;
-    letter-spacing: -.055em;
-    line-height: .98;
+    letter-spacing: -.05em;
+    line-height: 1.02;
     text-wrap: balance;
   }
   h1 em { color: #ff3943; font-style: normal; }
   .hero__lead {
-    max-width: 590px;
-    margin: 1.6rem 0 0;
-    color: #e1e4e5;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    max-width: 540px;
+    margin: 1.5rem 0 0;
+    color: #d6dadb;
+    font-size: clamp(1.02rem, 1.8vw, 1.2rem);
     line-height: 1.6;
   }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
   .hero__actions svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
   .hero__actions svg path + path { fill: currentColor; stroke: none; }
-  .hero__credential {
-    display: flex;
-    max-width: 610px;
-    align-items: flex-start;
-    gap: .85rem;
-    margin-top: 2rem;
-    padding-top: 1.35rem;
-    border-top: 1px solid rgb(255 255 255 / .25);
-    color: #f1f2f2;
-    font-size: .94rem;
-    line-height: 1.55;
-  }
-  .hero__credential svg { flex: 0 0 1.4rem; width: 1.4rem; fill: none; stroke: #ff4b54; stroke-width: 1.7; }
-  .hero__credential p { margin: 0; }
 
   .hero__photos { display: none; }
   .hero__photos figure { position: relative; height: 100%; margin: 0; overflow: hidden; background: #20262a; }
   .hero__photos img { width: 100%; height: 100%; object-fit: cover; }
-  .hero__photos figcaption {
-    position: absolute;
-    top: 1.1rem;
-    left: 1.25rem;
-    display: flex;
-    gap: .6rem;
-    padding: .35rem .55rem;
-    background: rgb(10 13 16 / .75);
-    color: #fff;
-    font-family: ui-monospace, monospace;
-    font-size: .62rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+
+  .hero__stats {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgb(255 255 255 / .14);
+    background: rgb(8 11 14 / .92);
   }
-  .hero__photos figcaption span { color: #ff6b72; }
+  .hero__stats-grid {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-inline: 0;
+    padding-block: 1.6rem;
+    padding-left: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter) - 100px));
+  }
+  .hero__stats [data-hero-stat] { animation: hero-rise .8s cubic-bezier(.2,.8,.25,1) both; }
+  .hero__stats [data-hero-stat]:nth-child(2) { animation-delay: .15s; }
+  .hero__stats [data-hero-stat]:nth-child(3) { animation-delay: .3s; }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__photos img { animation: hero-zoom 9s ease-out both; }
+  }
+  @keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__stats [data-hero-stat] { animation: none; }
+  }
+  .hero__stats-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    padding-inline: 1.5rem;
+    border-left: 1px solid rgb(255 255 255 / .14);
+  }
+  .hero__stats-grid > div:first-child { padding-left: 0; border-left: 0; }
+  .hero__stats strong { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 820; letter-spacing: -.035em; line-height: 1; }
+  .hero__stats span { color: #aeb5b8; font-size: .85rem; line-height: 1.4; }
+  .hero__stats strong span { color: inherit; font-size: inherit; letter-spacing: inherit; line-height: inherit; }
 
   @media (min-width: 980px) {
     .hero__photos {
       position: absolute;
-      top: 5rem;
+      top: 0;
       right: 0;
       bottom: 0;
-      left: 54%;
+      left: 50%;
       display: grid;
       grid-template-rows: 1fr 1fr;
       gap: 2px;
@@ -161,39 +223,20 @@ import { whatsappUrl } from '../config/site';
     .hero__photos::after {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        90deg,
-        #0f1318 0%,
-        rgb(15 19 24 / .94) 12%,
-        rgb(15 19 24 / .78) 28%,
-        rgb(15 19 24 / .48) 48%,
-        rgb(15 19 24 / .15) 70%,
-        rgb(15 19 24 / 0) 90%
-      );
+      background: linear-gradient(90deg, #0f1318 0%, rgb(15 19 24 / 0) 22%);
       content: '';
     }
+    .hero__inner { padding-bottom: 8rem; }
+    .hero__stats { position: absolute; right: 0; bottom: 0; left: 0; }
   }
   @media (max-width: 700px) {
-    .hero, .hero__inner { min-height: 790px; }
-    .hero__inner { align-items: flex-end; padding-top: 8rem; padding-bottom: 4.5rem; }
-    h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
+    .hero { min-height: auto; }
+    .hero__inner { align-items: flex-end; min-height: 700px; padding-top: 8rem; padding-bottom: 3rem; }
+    h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
     .hero__lead { font-size: 1rem; }
     .hero__actions { flex-direction: column; }
     .hero__actions .button { width: 100%; }
-  }
-</style>
-
-<style is:global>
-  .trust-strip { border-bottom: 1px solid var(--color-line); background: #fff; }
-  .trust-strip__grid { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 1.6rem; padding-bottom: 1.6rem; }
-  .trust-strip__grid > div { display: flex; flex-direction: column; gap: .25rem; padding: 0 2rem; border-left: 1px solid var(--color-line); }
-  .trust-strip__grid > div:first-child { padding-left: 0; border-left: 0; }
-  .trust-strip strong { color: var(--color-ink); font-size: clamp(1.2rem, 2vw, 1.6rem); letter-spacing: -.03em; }
-  .trust-strip span { color: var(--color-muted); font-size: .83rem; }
-  @media (max-width: 700px) {
-    .trust-strip__grid { grid-template-columns: 1fr; padding-top: .5rem; padding-bottom: .5rem; }
-    .trust-strip__grid > div { flex-direction: row; align-items: baseline; gap: .75rem; padding: .85rem 0; border-top: 1px solid var(--color-line); border-left: 0; }
-    .trust-strip__grid > div:first-child { border-top: 0; }
-    .trust-strip strong { min-width: 7rem; }
+    .hero__stats-grid { grid-template-columns: 1fr; gap: .9rem; padding-block: 1.25rem; }
+    .hero__stats-grid > div { padding-inline: 0; border-left: 0; }
   }
 </style>

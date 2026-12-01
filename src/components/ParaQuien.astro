@@ -5,9 +5,9 @@ import Sprout from '@lucide/astro/icons/sprout';
 import { whatsappUrl } from '../config/site';
 
 const audiences = [
-  { number: '01', code: 'IMP / MZA', title: 'Importadores', text: 'Para gestionar el ingreso de tu mercadería y coordinar los pasos de la operación.', operation: 'una importación', Icon: ArrowDownToLine },
-  { number: '02', code: 'EXP / MZA', title: 'Exportadores', text: 'Para preparar el despacho de tu carga desde Mendoza hacia el exterior.', operation: 'una exportación', Icon: ArrowUpFromLine },
-  { number: '03', code: 'NEW / MZA', title: 'Empresas que recién empiezan', text: 'Para hacer una primera consulta antes de avanzar con tu operación.', operation: 'mi primera operación de comercio exterior', Icon: Sprout },
+  { title: 'Importadores', text: 'Para gestionar el ingreso de tu mercadería y coordinar los pasos de la operación.', operation: 'una importación', Icon: ArrowDownToLine },
+  { title: 'Exportadores', text: 'Para preparar el despacho de tu carga desde Mendoza hacia el exterior.', operation: 'una exportación', Icon: ArrowUpFromLine },
+  { title: 'Empresas que recién empiezan', text: 'Para hacer una primera consulta antes de avanzar con tu operación.', operation: 'mi primera operación de comercio exterior', Icon: Sprout },
 ];
 ---
 
@@ -21,7 +21,6 @@ const audiences = [
     <div class="audience__grid">
       {audiences.map((item) => (
         <article class="audience__item">
-          <div class="audience__meta"><span>{item.number}</span><span>{item.code}</span></div>
           <div class="audience__main">
             <div><h3>{item.title}</h3><p>{item.text}</p></div>
             <div class="audience__icon" aria-hidden="true"><item.Icon size={34} stroke-width={1.5} /></div>
@@ -39,16 +38,11 @@ const audiences = [
   .audience__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.5rem; }
   .audience__item { position: relative; display: flex; min-height: 320px; flex-direction: column; padding: 1.35rem; border: 1px solid #cfd5d3; background: #f5f6f3; transition: border-color .25s, transform .25s, box-shadow .25s; }
   .audience__item:nth-child(2) { background: #fff; }
-  .audience__item::before, .audience__item::after { position: absolute; top: 7px; width: 7px; height: 7px; border: 1px solid #929b9d; border-radius: 50%; content: ''; }
-  .audience__item::before { left: 7px; }
-  .audience__item::after { right: 7px; }
   .audience__item:hover { border-color: #697376; box-shadow: 6px 6px 0 #e3e6e4; transform: translateY(-3px); }
-  .audience__meta { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem .15rem 1rem; border-bottom: 1px solid #d3d8d6; color: #626b6e; font-family: ui-monospace, monospace; font-size: .65rem; letter-spacing: .1em; }
-  .audience__meta span:last-child { color: #a50710; }
   .audience__main { display: grid; grid-template-columns: 1fr 76px; align-items: start; gap: .75rem; }
-  h3 { margin: 1.7rem 0 .8rem; font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
+  h3 { margin: 0 0 .8rem; font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.15; }
   p { margin: 0; color: var(--color-muted); line-height: 1.65; }
-  .audience__icon { display: flex; width: 58px; height: 58px; align-items: center; justify-content: center; margin-top: 1.2rem; border: 1px solid var(--color-line); border-radius: .25rem; background: #fff; color: var(--color-enisa); }
+  .audience__icon { display: flex; width: 58px; height: 58px; align-items: center; justify-content: center; margin-top: 0; border: 1px solid var(--color-line); border-radius: .25rem; background: #fff; color: var(--color-enisa); }
   .audience__icon svg { fill: none; }
   .audience__item:hover .audience__icon svg { animation: audience-icon .45s ease-out; }
   a { display: inline-flex; align-self: flex-start; gap: .5rem; margin-top: auto; padding-top: 1.5rem; color: #a50710; font-size: .88rem; font-weight: 750; }
@@ -63,7 +57,6 @@ const audiences = [
     .audience__grid { grid-template-columns: 1fr; margin-top: 2.5rem; }
     .audience__item { min-height: 0; }
     .audience__main { grid-template-columns: 1fr 58px; }
-    h3 { margin-top: 1.25rem; }
     a { margin-top: 1rem; }
   }
 </style>

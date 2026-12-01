@@ -7,7 +7,6 @@ import Servicios from '../components/Servicios.astro';
 import PorQuePTM from '../components/PorQuePTM.astro';
 import Proceso from '../components/Proceso.astro';
 import Flota from '../components/Flota.astro';
-import Presencia from '../components/Presencia.astro';
 import Testimonio from '../components/Testimonio.astro';
 import ClientLogos from '../components/ClientLogos.astro';
 import SocioComercial from '../components/SocioComercial.astro';
@@ -15,29 +14,26 @@ import FAQ from '../components/FAQ.astro';
 import Contacto from '../components/Contacto.astro';
 import Footer from '../components/Footer.astro';
 import WhatsApp from '../components/WhatsApp.astro';
-import RouteProgress from '../components/RouteProgress.astro';
 ---
 
 <Layout
   title="Despachante de Aduana en Mendoza | ENISA"
-  description="Despachante de aduana en Mendoza con +30 años y oficinas dentro del Puerto Terrestre Mendoza y la Zona Franca. Consultá tu operación por WhatsApp."
+  description="Despachante de aduana en Mendoza con +30 años, oficinas en Puerto Terrestre y Zona Franca, y operaciones en Ezeiza y el Aeropuerto de Mendoza. Consultá por WhatsApp."
 >
   <Header />
   <main>
     <Hero />
+    <ClientLogos />
     <ParaQuien />
     <Servicios />
     <PorQuePTM />
     <Proceso />
     <Flota />
-    <Presencia />
     <Testimonio />
     <SocioComercial />
-    <ClientLogos />
     <FAQ />
     <Contacto />
   </main>
   <Footer />
   <WhatsApp />
-  <RouteProgress />
 </Layout>

@@ -27,23 +27,17 @@
 
     <div class="ptm__visual" aria-label="Más de 30 años de trayectoria y presencia en dos puntos operativos">
       <div class="ptm__plate">
-        <div class="ptm__plate-top"><span>ENISA / MENDOZA</span><span>AR · 32°53′S</span></div>
         <div class="ptm__locations">
           <figure>
             <img src="/puerto-terrestre.jpg" alt="Vista aérea de camiones y contenedores en el Puerto Terrestre Mendoza" width="800" height="443" loading="lazy" decoding="async" />
-            <figcaption><span>01</span><strong>PTM</strong><small>Puerto Terrestre Mendoza</small></figcaption>
+            <figcaption><strong>PTM</strong><small>Puerto Terrestre Mendoza</small></figcaption>
           </figure>
           <figure id="zona-franca">
             <img src="/zona-franca.webp" alt="Acceso de vehículos a Zona Franca Mendoza" width="1280" height="712" loading="lazy" decoding="async" />
-            <figcaption><span>02</span><strong>ZF</strong><small>Zona Franca Mendoza</small></figcaption>
+            <figcaption><strong>ZF</strong><small>Zona Franca Mendoza</small></figcaption>
           </figure>
         </div>
         <p>OFICINAS ENISA<br />DENTRO DE CADA PUNTO</p>
-      </div>
-      <div class="years-seal" data-seal>
-        <span>Trayectoria</span>
-        <strong>+30</strong>
-        <span>años · Mendoza</span>
       </div>
     </div>
   </div>
@@ -60,10 +54,6 @@
   .ptm__license { margin: 1.5rem 0 0; color: #c8cdce; font-size: .8rem; }
   .ptm__visual { position: relative; padding: 2rem 1rem 3rem; }
   .ptm__plate { position: relative; padding: 1.25rem; border: 1px solid #646b6e; background: #23282a; box-shadow: 16px 16px 0 #0d0f10; }
-  .ptm__plate::before, .ptm__plate::after { position: absolute; top: .55rem; width: 7px; height: 7px; border: 1px solid #7e8688; border-radius: 50%; content: ''; }
-  .ptm__plate::before { left: .55rem; }
-  .ptm__plate::after { right: .55rem; }
-  .ptm__plate-top { display: flex; justify-content: space-between; padding: .4rem 0 1rem; color: #aeb5b7; font-family: ui-monospace, monospace; font-size: .6rem; letter-spacing: .09em; }
   .ptm__locations { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #596164; }
   .ptm__locations figure { position: relative; min-width: 0; min-height: 280px; margin: 0; overflow: hidden; background: #303638; }
   .ptm__locations figure + figure { border-left: 1px solid #596164; }
@@ -72,15 +62,10 @@
   .ptm__locations figure:last-child img { object-position: 53% center; }
   .ptm__locations figure:hover img { filter: saturate(.95) brightness(.9); transform: scale(1.035); }
   .ptm__locations figcaption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; background: linear-gradient(0deg, rgb(12 15 16 / .9), transparent 72%); }
-  .ptm__locations figcaption > span { position: absolute; top: .85rem; left: .85rem; margin: 0; padding: .2rem .4rem; background: rgb(12 15 16 / .8); color: #ff7b82; font-family: ui-monospace, monospace; font-size: .7rem; font-weight: 700; }
   .ptm__locations strong { color: #fff; font-size: clamp(3rem, 6vw, 5rem); letter-spacing: -.06em; line-height: 1; }
   .ptm__locations small { margin-top: .6rem; color: #e2e6e7; font-size: .7rem; }
   #zona-franca { scroll-margin-top: 2rem; }
   .ptm__plate > p { margin: 1.25rem 0 .3rem; color: #d7dbdc; font-size: .75rem; font-weight: 700; letter-spacing: .12em; line-height: 1.6; }
-  .years-seal { position: absolute; right: -1rem; bottom: 0; display: flex; width: 154px; height: 154px; flex-direction: column; align-items: center; justify-content: center; border: 3px double #ef303b; border-radius: 50%; background: #171b1d; color: #ff5b64; text-align: center; text-transform: uppercase; transform: rotate(-9deg); }
-  .years-seal::before { position: absolute; inset: 7px; border: 1px dashed #ef303b; border-radius: inherit; content: ''; }
-  .years-seal strong { font-size: 3.1rem; letter-spacing: -.07em; line-height: 1; }
-  .years-seal span { z-index: 1; font-size: .6rem; font-weight: 800; letter-spacing: .12em; }
   @media (max-width: 850px) {
     .ptm__grid { grid-template-columns: 1fr; }
     .ptm__visual { max-width: 560px; width: 100%; margin-inline: auto; }
@@ -90,7 +75,5 @@
     .ptm__benefits span { grid-row: auto; }
     .ptm__locations figure { min-height: 210px; }
     .ptm__locations figcaption { padding: .9rem; }
-    .years-seal { right: -.25rem; width: 128px; height: 128px; }
-    .years-seal strong { font-size: 2.6rem; }
   }
 </style>
