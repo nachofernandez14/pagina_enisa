@@ -39,8 +39,9 @@ import { whatsappUrl } from '../config/site';
   <div class="hero__stats">
     <div class="container hero__stats-grid">
       <div data-hero-stat><strong>+<span data-count="30">30</span></strong><span>años de trayectoria</span></div>
+      <div data-hero-stat><strong>+<span data-count="16000">16.000</span></strong><span>operaciones realizadas</span></div>
+      <div data-hero-stat><strong>+<span data-count="20">20</span></strong><span>clientes activos</span></div>
       <div data-hero-stat><strong><span data-count="2">2</span></strong><span>sedes propias en Puerto Terrestre Mendoza y Zona Franca</span></div>
-      <div data-hero-stat><strong>Flota propia</strong><span>con presencia real en Mendoza</span></div>
     </div>
   </div>
 </section>
@@ -86,7 +87,7 @@ import { whatsappUrl } from '../config/site';
     const tick = (now: number) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      counter.textContent = String(Math.round(target * eased));
+      counter.textContent = Math.round(target * eased).toLocaleString('es-AR');
       if (progress < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -175,17 +176,14 @@ import { whatsappUrl } from '../config/site';
   }
   .hero__stats-grid {
     display: grid;
-    width: 100%;
-    max-width: none;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
-    margin-inline: 0;
     padding-block: 1.6rem;
-    padding-left: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter) - 100px));
   }
   .hero__stats [data-hero-stat] { animation: hero-rise .8s cubic-bezier(.2,.8,.25,1) both; }
   .hero__stats [data-hero-stat]:nth-child(2) { animation-delay: .15s; }
   .hero__stats [data-hero-stat]:nth-child(3) { animation-delay: .3s; }
+  .hero__stats [data-hero-stat]:nth-child(4) { animation-delay: .45s; }
   @keyframes hero-rise {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
@@ -200,11 +198,13 @@ import { whatsappUrl } from '../config/site';
   .hero__stats-grid > div {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: .3rem;
     padding-inline: 1.5rem;
     border-left: 1px solid rgb(255 255 255 / .14);
+    text-align: center;
   }
-  .hero__stats-grid > div:first-child { padding-left: 0; border-left: 0; }
+  .hero__stats-grid > div:first-child { border-left: 0; }
   .hero__stats strong { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 820; letter-spacing: -.035em; line-height: 1; }
   .hero__stats span { color: #aeb5b8; font-size: .85rem; line-height: 1.4; }
   .hero__stats strong span { color: inherit; font-size: inherit; letter-spacing: inherit; line-height: inherit; }
@@ -236,7 +236,8 @@ import { whatsappUrl } from '../config/site';
     .hero__lead { font-size: 1rem; }
     .hero__actions { flex-direction: column; }
     .hero__actions .button { width: 100%; }
-    .hero__stats-grid { grid-template-columns: 1fr; gap: .9rem; padding-block: 1.25rem; }
-    .hero__stats-grid > div { padding-inline: 0; border-left: 0; }
+    .hero__stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0; padding-block: 1.5rem; }
+    .hero__stats-grid > div { padding-inline: .75rem; }
+    .hero__stats-grid > div:nth-child(odd) { border-left: 0; }
   }
 </style>
