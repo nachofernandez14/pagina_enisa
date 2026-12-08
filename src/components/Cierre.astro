@@ -6,10 +6,10 @@ import { site, whatsappUrl } from '../config/site';
   <div class="container cierre__inner">
     <p class="eyebrow">Hablemos</p>
     <h2 id="cierre-title" class="section-title">Contanos tu operación y coordinamos los próximos pasos.</h2>
-    <p class="section-intro">Escribinos por WhatsApp o llamanos al <a href={site.phoneHref}>{site.phoneDisplay}</a>.</p>
+    <p class="section-intro">Escribinos por WhatsApp o llamanos al <a href={site.phoneHref} data-track="click_telefono" data-location="cierre">{site.phoneDisplay}</a>.</p>
     <div class="cierre__actions">
       <a class="button button--primary" href={whatsappUrl()} target="_blank" rel="noopener" data-track="click_whatsapp" data-location="cierre">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
-      <a class="button button--ghost" href={site.phoneHref}>Llamar {site.phoneDisplay}</a>
+      <a class="button button--ghost" href={site.phoneHref} data-track="click_telefono" data-location="cierre">Llamar {site.phoneDisplay}</a>
     </div>
   </div>
 </section>

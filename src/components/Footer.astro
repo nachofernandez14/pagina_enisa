@@ -12,7 +12,7 @@ import { site } from '../config/site';
       <a href="/#preguntas">Preguntas frecuentes</a>
       <a href="/politica-de-privacidad">Privacidad</a>
     </nav>
-    <div class="site-footer__contact"><span>Consultas</span><a href={site.phoneHref} data-track="click_telefono" data-location="footer">{site.phoneDisplay}</a><a href={`mailto:${site.email}`}>{site.email}</a></div>
+    <div class="site-footer__contact"><span>Consultas</span><a href={site.phoneHref} data-track="click_telefono" data-location="footer">{site.phoneDisplay}</a><a href={`mailto:${site.email}`} data-track="click_email" data-location="footer">{site.email}</a></div>
   </div>
   <div class="container site-footer__bottom"><p>© {new Date().getFullYear()} ENISA Soluciones Aduaneras.</p><p>Puerto Terrestre Mendoza · Zona Franca · Mendoza</p></div>
 </footer>

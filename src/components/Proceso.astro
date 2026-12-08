@@ -1,81 +1,99 @@
 ---
 import MessageSquareMore from '@lucide/astro/icons/message-square-more';
 import FileCheck from '@lucide/astro/icons/file-check';
-import Truck from '@lucide/astro/icons/truck';
+import Ship from '@lucide/astro/icons/ship';
 import CircleCheck from '@lucide/astro/icons/circle-check';
 
 const steps = [
-  { number: '01', label: 'Contacto', title: 'Contanos tu operación', text: 'Tipo de mercadería, origen, destino y si querés importar o exportar.', scene: 'talk', Icon: MessageSquareMore },
-  { number: '02', label: 'Revisión', title: 'Revisamos la información', text: 'Analizamos los datos disponibles y te indicamos qué necesitamos para avanzar.', scene: 'docs', Icon: FileCheck },
-  { number: '03', label: 'Despacho', title: 'Coordinamos el despacho', text: 'Gestionamos la operatoria aduanera y los pasos necesarios para tu carga.', scene: 'truck', Icon: Truck },
-  { number: '04', label: 'Cierre', title: 'Te acompañamos al cierre', text: 'Coordinamos los próximos pasos y te mantenemos al tanto de la operación.', scene: 'close', Icon: CircleCheck },
+  { number: '01', title: 'Contanos tu operación', text: 'Tipo de mercadería, origen, destino y si querés importar o exportar.', Icon: MessageSquareMore },
+  { number: '02', title: 'Revisamos la información', text: 'Analizamos los datos disponibles y te indicamos qué necesitamos para avanzar.', Icon: FileCheck },
+  { number: '03', title: 'Coordinamos el despacho', text: 'Gestionamos la operatoria aduanera y los pasos necesarios para tu carga.', Icon: Ship },
+  { number: '04', title: 'Te acompañamos al cierre', text: 'Coordinamos los próximos pasos y te mantenemos al tanto de la operación.', Icon: CircleCheck },
 ];
 ---
 
 <section id="proceso" class="section process" aria-labelledby="process-title">
   <div class="container">
-    <div class="process__heading">
-      <div><p class="eyebrow">Cómo trabajamos</p><h2 id="process-title" class="section-title">Cuatro pasos.<br />Un mismo equipo.</h2></div>
-      <p>Deslizá para recorrer el proceso <span aria-hidden="true">↓</span></p>
+    <div class="process__grid">
+      <div class="process__main">
+        <div class="process__head">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2 id="process-title" class="section-title">Cuatro pasos.<span class="process__accent">De principio a fin.</span></h2>
+        </div>
+
+        <ol class="process__list">
+          {steps.map((step) => (
+            <li class="process__step" data-process-step>
+              <span class="process__badge" aria-hidden="true">{step.number}</span>
+              <div class="process__card">
+                <span class="process__icon" aria-hidden="true"><step.Icon size={22} stroke-width={1.7} /></span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="process__visual-wrap">
+        <figure class="process__visual">
+          <img src="/contenedores.jpg" alt="Contenedores apilados en una operación logística" width="640" height="480" loading="lazy" decoding="async" />
+        </figure>
+      </div>
     </div>
-    <ol class="process__list">
-      {steps.map((step) => (
-        <li class="process__step" data-process-step>
-          <span class="process__number">{step.number}<small>{step.label}</small></span>
-          <div class="process__copy"><h3>{step.title}</h3><p>{step.text}</p></div>
-          <div class={`process__tile process__tile--${step.scene}`} aria-hidden="true">
-            <step.Icon size={26} stroke-width={1.5} />
-          </div>
-        </li>
-      ))}
-    </ol>
   </div>
 </section>
 
 <style>
-  .process__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
-  .process__heading > p { margin: 0 0 .4rem; color: #3d4649; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  .process__heading > p span { margin-left: .5rem; color: var(--color-enisa); }
-  .process__list { margin: 3rem 0 0; padding: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: .5rem; list-style: none; }
-  .process__step { --step-pad: 1rem; position: relative; display: grid; grid-template-columns: 88px minmax(0, 1fr) 72px; align-items: center; gap: 1.25rem; padding: 1.25rem var(--step-pad); border-bottom: 1px solid var(--color-line); background: #fff; transition: background-color .25s, box-shadow .25s; }
-  .process__step::before { position: absolute; top: 0; bottom: 0; left: calc(var(--step-pad) + 4px); width: 1px; background: rgb(209 10 20 / .25); content: ''; }
-  .process__step:last-child { border-bottom: 0; }
-  .process__step:hover { background: rgb(209 10 20 / .04); box-shadow: inset 3px 0 0 var(--color-enisa); }
-  .process__number { position: relative; display: flex; flex-direction: column; gap: .35rem; padding-left: 1.5rem; color: var(--color-enisa); font-family: ui-monospace, monospace; font-size: 1.4rem; font-weight: 700; line-height: 1; }
-  .process__number::before { position: absolute; top: .42rem; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--color-enisa); content: ''; }
-  .process__number small { color: #333; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .process__copy { display: grid; grid-template-columns: minmax(200px, .75fr) 1fr; align-items: center; gap: 1.25rem; }
-  h3 { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
-  p { margin: 0; color: var(--color-muted); line-height: 1.6; }
-  .process__copy p { color: #3d4649; font-size: 1rem; line-height: 1.6; }
-  .process__tile { display: flex; width: 72px; height: 72px; align-items: center; justify-content: center; border: 1px solid var(--color-enisa); border-radius: .25rem; background: #fff; color: var(--color-enisa); }
-  .process__tile svg { fill: none; }
-  .process__step.is-active .process__tile--talk { animation: tile-bob 2.6s ease-in-out infinite; }
-  .process__step.is-active .process__tile--docs { animation: tile-pulse 2.6s ease-in-out infinite; }
-  .process__step.is-active .process__tile--truck svg { animation: truck-roll 2.8s ease-in-out infinite; }
-  .process__step.is-active .process__tile--close { animation: tile-pulse 2.6s ease-in-out infinite; }
-  @keyframes tile-bob { 50% { transform: translateY(-3px); } }
-  @keyframes tile-pulse { 50% { transform: scale(1.05); } }
-  @keyframes truck-roll { 0%,100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+  .process__head { display: block; }
+  .process__accent { display: block; color: var(--color-enisa); }
+  .process__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: stretch; }
+  .process__main { display: flex; flex-direction: column; }
+  .process__list { display: grid; flex: 1; gap: 1.25rem; margin: 3.5rem 0 0; padding: 0; list-style: none; }
+  .process__step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .process__step:not(:last-child)::before { position: absolute; top: 40px; bottom: -1.25rem; left: 19px; width: 2px; background: rgb(209 10 20 / .25); content: ''; }
+  .process__badge { position: relative; z-index: 1; display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-enisa); color: #fff; font-family: ui-monospace, monospace; font-size: .8rem; font-weight: 700; transition: transform .3s ease, background-color .3s ease; }
+  .process__card { display: flex; align-items: center; gap: 1.1rem; padding: 1.2rem 1.4rem; border: 1px solid var(--color-line); border-radius: .5rem; background: #fff; box-shadow: 0 8px 24px rgb(23 27 29 / .06); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .process__icon { display: flex; flex: none; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: .4rem; background: #fbe9ea; color: var(--color-enisa); }
+  .process__card h3 { font-size: 1.08rem; letter-spacing: -.02em; }
+  .process__card p { margin: .3rem 0 0; color: #3d4649; font-size: .93rem; line-height: 1.5; }
+  .process__step:hover .process__card,
+  .process__step.is-active .process__card { border-color: rgb(209 10 20 / .4); box-shadow: 0 12px 30px rgb(23 27 29 / .1); transform: translateX(4px); }
+  .process__step:hover .process__badge,
+  .process__step.is-active .process__badge { background: var(--color-enisa-dark); transform: scale(1.08); }
+  .process__visual-wrap { min-height: 440px; filter: drop-shadow(-18px 22px 28px rgb(23 27 29 / .28)); }
+  .process__visual { position: relative; width: 100%; height: 100%; margin: 0; overflow: hidden; border-radius: .5rem; background: #dfe4e6; clip-path: polygon(32% 0, 100% 0, 100% 100%, 8% 100%); }
+  .process__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .process__visual img {
+        animation: process-zoom linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+  @keyframes process-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .process__visual::after { position: absolute; top: 0; right: 0; width: 22%; height: 30%; background: var(--color-enisa); clip-path: polygon(0 0, 100% 0, 100% 100%); content: ''; }
+  @media (max-width: 900px) {
+    .process__grid { grid-template-columns: 1fr; }
+    .process__visual-wrap { order: -1; min-height: 240px; }
+    .process__visual { clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+  }
   @media (max-width: 700px) {
-    .process__heading { display: block; }
-    .process__heading > p { margin-top: 1rem; }
-    .process__list { margin-top: 2rem; }
-    .process__step { grid-template-columns: 1fr 52px; grid-template-areas: "num tile" "copy tile"; gap: .4rem .75rem; }
-    .process__number { grid-area: num; flex-direction: row; align-items: center; gap: .6rem; }
-    .process__number::before { top: 50%; transform: translateY(-50%); }
-    .process__number small { font-size: .68rem; }
-    .process__copy { display: block; grid-area: copy; padding-left: 1.5rem; }
-    .process__tile { grid-area: tile; align-self: start; width: 52px; height: 52px; }
-    .process__tile svg { width: 20px; height: 20px; }
-    h3 { font-size: 1.08rem; }
-    .process__copy p { margin-top: .45rem; font-size: .95rem; line-height: 1.55; }
+    .process__list { margin-top: 2.5rem; }
+    .process__card { padding: 1rem; gap: .9rem; }
+    .process__icon { width: 40px; height: 40px; }
+    .process__card p { font-size: .9rem; }
   }
   @media (max-width: 390px) {
-    .process__step { --step-pad: .75rem; gap: .4rem .55rem; }
-    .process__tile { width: 44px; height: 44px; }
+    .process__step { grid-template-columns: 32px minmax(0, 1fr); gap: .6rem; }
+    .process__badge { width: 32px; height: 32px; font-size: .7rem; }
+    .process__step:not(:last-child)::before { top: 32px; left: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .process__step.is-active .process__tile svg, .process__step.is-active .process__tile { animation: none; }
+    .process__card, .process__badge { transition: none; }
   }
 </style>

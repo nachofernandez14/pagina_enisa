@@ -1,43 +1,790 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import ParaQuien from '../components/ParaQuien.astro';
-import Servicios from '../components/Servicios.astro';
-import PorQuePTM from '../components/PorQuePTM.astro';
-import Proceso from '../components/Proceso.astro';
-import Flota from '../components/Flota.astro';
-import Testimonio from '../components/Testimonio.astro';
-import ClientLogos from '../components/ClientLogos.astro';
-import CtaBanda from '../components/CtaBanda.astro';
-import Cierre from '../components/Cierre.astro';
-import SocioComercial from '../components/SocioComercial.astro';
-import FAQ from '../components/FAQ.astro';
-import Contacto from '../components/Contacto.astro';
-import Footer from '../components/Footer.astro';
-import WhatsApp from '../components/WhatsApp.astro';
+import { whatsappUrl } from '../config/site';
+
+const waGeneral = whatsappUrl('una operación de comercio exterior');
+
+const pains = [
+  { pain: 'Es mi primera importación y no sé por dónde empezar.', fix: 'Te decimos qué información y documentación necesitás antes de mover nada.', cta: 'Consultar mi primera operación', href: whatsappUrl('mi primera operación de comercio exterior') },
+  { pain: 'Mi carga está en el Puerto Terrestre y necesito a alguien ahí.', fix: 'Nuestro equipo trabaja dentro del predio, donde está tu mercadería.', cta: 'Consultar por el PTM', href: whatsappUrl('una carga en el Puerto Terrestre Mendoza') },
+  { pain: 'Coordino despachante y transporte por separado.', fix: 'Despacho y flota propia con un mismo equipo. Un solo contacto.', cta: 'Consultar despacho + transporte', href: whatsappUrl('despacho y transporte de mi carga') },
+  { pain: 'Necesito operar en la Zona Franca de Mendoza.', fix: 'Tenemos oficina propia dentro de la Zona Franca.', cta: 'Consultar por Zona Franca', href: whatsappUrl('una operación en Zona Franca') },
+];
+
+const services = [
+  { n: '01', title: 'Despacho de importación', text: 'Ingreso de tu mercadería con acompañamiento en todo el proceso aduanero.', href: whatsappUrl('una importación') },
+  { n: '02', title: 'Despacho de exportación', text: 'Preparamos y gestionamos la salida de tu carga desde Mendoza.', href: whatsappUrl('una exportación') },
+  { n: '03', title: 'Operaciones en Zona Franca', text: 'Operatoria de tu carga en Zona Franca Mendoza, con oficina en el predio.', href: whatsappUrl('una operación en Zona Franca') },
+  { n: '04', title: 'Gestión en Puerto Terrestre Mendoza', text: 'Coordinamos tu operación desde adentro del PTM.', href: whatsappUrl('una gestión en el Puerto Terrestre Mendoza') },
+  { n: '05', title: 'Logística con flota propia', text: 'Movemos tu carga con vehículos propios, coordinados con el despacho.', href: whatsappUrl('transporte de carga') },
+  { n: '06', title: 'Asesoramiento previo', text: 'Revisamos pasos e información necesaria antes de que avances.', href: whatsappUrl('asesoramiento previo a una operación') },
+];
+
+const steps = [
+  { n: '01', label: 'Contacto', title: 'Nos escribís', text: 'Qué mercadería, desde dónde y hacia dónde. Con lo que tengas.' },
+  { n: '02', label: 'Revisión', title: 'Revisamos tu caso', text: 'Te decimos qué necesitamos para avanzar.' },
+  { n: '03', label: 'Despacho', title: 'Despachamos', text: 'Gestionamos la operatoria aduanera y coordinamos la carga.' },
+  { n: '04', label: 'Cierre', title: 'Te acompañamos al cierre', text: 'Te mantenemos al tanto hasta el final de la operación.' },
+];
+
+const faqs = [
+  { q: '¿Qué necesito para hacer una primera consulta?', a: 'Contanos qué mercadería querés mover, desde dónde y hacia dónde, y si es importación o exportación. Si no tenés todos los datos, consultanos igual.' },
+  { q: '¿Dónde tienen oficinas?', a: 'Dentro del Puerto Terrestre Mendoza y de la Zona Franca. También gestionamos operaciones en Ezeiza y en el Aeropuerto de Mendoza.' },
+  { q: '¿Trabajan con empresas que recién empiezan?', a: 'Sí. Podés consultarnos antes de avanzar con tu primera operación.' },
+  { q: '¿Cuánto tarda un despacho?', a: 'Depende de la operación y sus requisitos. Contanos tu caso y te damos una estimación.' },
+  { q: '¿Coordinan el transporte?', a: 'Sí, contamos con flota propia coordinada por el mismo equipo de despacho.' },
+];
+
+const ops = [
+  { id: 'imp', code: 'IMP', label: 'Importación', txt: 'una importación' },
+  { id: 'exp', code: 'EXP', label: 'Exportación', txt: 'una exportación' },
+  { id: 'zf', code: 'ZF / PTM', label: 'Zona Franca o Puerto Terrestre', txt: 'una operación en Zona Franca / PTM' },
+  { id: 'new', code: '1RA VEZ', label: 'Es mi primera operación', txt: 'mi primera operación de comercio exterior' },
+];
+
+const whens = ['Urgente', 'Este mes', 'Estoy evaluando'];
+
+const logos = [
+  { src: '/logo_guerrini.png', alt: 'Guerrini Neumáticos', h: 34, wrap: false },
+  { src: '/aeb_logo.png', alt: 'AEB Argentina', h: 34, wrap: false },
+  { src: '/VINOEOLOGIlogo.png', alt: 'Vin Oenologie', h: 34, wrap: false },
+  { src: '/logo-laffite.webp', alt: 'Laffitte', h: 34, wrap: false },
+  { src: '/Della-Toffola-Group-logo.jpg', alt: 'Della Toffola', h: 34, wrap: false },
+  { src: '/Unimaq-logo.svg', alt: 'Unimaq SAS', h: 28, wrap: false },
+  { src: '/PNG-Italmaq-02.png', alt: 'Italmaq SA', h: 22, wrap: true },
+];
 ---
 
 <Layout
   title="Despachante de Aduana en Mendoza | ENISA"
   description="Despachante de aduana en Mendoza con +30 años, oficinas en Puerto Terrestre y Zona Franca, y operaciones en Ezeiza y el Aeropuerto de Mendoza. Consultá por WhatsApp."
 >
-  <Header />
-  <main>
-    <Hero />
-    <ClientLogos />
-    <ParaQuien />
-    <Servicios />
-    <PorQuePTM />
-    <Proceso />
-    <CtaBanda />
-    <Flota />
-    <Testimonio />
-    <SocioComercial />
-    <FAQ />
-    <Contacto />
-    <Cierre />
-  </main>
-  <Footer />
-  <WhatsApp />
+  <div class="landing">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="header-logo"><img src="/enisa-logo.avif" alt="ENISA Soluciones Aduaneras" style="height:34px;width:auto;display:block"></a>
+        <nav class="r-nav">
+          <a href="#servicios" class="nav-link">Servicios</a>
+          <a href="#presencia" class="nav-link">Dónde estamos</a>
+          <a href="#proceso" class="nav-link">Cómo trabajamos</a>
+          <a href="#preguntas" class="nav-link">Preguntas</a>
+        </nav>
+        <div class="header-actions">
+          <a class="r-phone header-phone" href="tel:+542616524481">261 652-4481</a>
+          <a href="#cotizar" class="nav-cta" data-track="click_whatsapp" data-location="header_cotizar">Cotizar operación</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="top" class="hero">
+      <img class="hero-bg" src="/puerto-terrestre.jpg" alt="">
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="hero-eyebrow-line"></span>Despachante de aduana · Mendoza</p>
+          <h1>Tu carga, despachada desde adentro del <span class="hero-accent">Puerto Terrestre y la Zona Franca.</span></h1>
+          <p class="hero-lead">Más de 30 años en Mendoza. Oficinas propias en los dos predios donde se mueve tu mercadería y flota propia para coordinarla.</p>
+          <div class="hero-links">
+            <a href={waGeneral} target="_blank" rel="noopener" class="hero-wa-link" data-track="click_whatsapp" data-location="hero">Escribir por WhatsApp</a>
+            <span>o llamá al <a href="tel:+542616524481" class="hero-tel-link">261 652-4481</a></span>
+          </div>
+        </div>
+
+        <div id="cotizar" class="quote-card">
+          <div class="quote-head">
+            <div class="quote-title">
+              <strong>Cotizá tu operación</strong>
+              <span>3 pasos · menos de 1 minuto</span>
+            </div>
+            <span class="quote-step" data-step-label>1 / 3</span>
+          </div>
+          <div class="quote-bars">
+            <span data-bar></span><span data-bar></span><span data-bar></span>
+          </div>
+          <div class="quote-body">
+            <div data-step="1">
+              <div class="step-col">
+                <strong class="step-title">¿Qué necesitás despachar?</strong>
+                <div class="ops-grid">
+                  {ops.map((o) => (
+                    <button type="button" class="op-btn" data-op={o.id} data-label={o.label} data-txt={o.txt}>
+                      <span class="op-code">{o.code}</span>
+                      <span class="op-label">{o.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div data-step="2" hidden>
+              <div class="step-col">
+                <strong class="step-title">Contanos sobre la carga</strong>
+                <label class="field">Mercadería<input data-field="carga" placeholder="Ej: maquinaria, vino a granel"></label>
+                <label class="field">Origen / destino<input data-field="ruta" placeholder="Ej: Italia → Mendoza"></label>
+                <div class="when-wrap">
+                  <span class="when-label">¿Para cuándo?</span>
+                  <div class="when-row">
+                    {whens.map((w) => (
+                      <button type="button" class="when-btn" data-when={w}>{w}</button>
+                    ))}
+                  </div>
+                </div>
+                <div class="step-actions">
+                  <button type="button" class="btn-back" data-action="back">Atrás</button>
+                  <button type="button" class="btn-next" data-action="next">Continuar</button>
+                </div>
+                <span class="step-note">Si no tenés todos los datos, seguí igual.</span>
+              </div>
+            </div>
+
+            <div data-step="3" hidden>
+              <div class="step-col">
+                <strong class="step-title">¿Cómo te contactamos?</strong>
+                <label class="field">Nombre y empresa<input data-field="nombre"></label>
+                <label class="field">Teléfono<input type="tel" data-field="tel" placeholder="261 ..."></label>
+                <a href={waGeneral} data-wa-quote target="_blank" rel="noopener" class="btn-wa"><span class="wa-dot"></span>Enviar por WhatsApp</a>
+                <button type="button" class="btn-call" data-action="call">Prefiero que me llamen</button>
+                <div class="step-foot">
+                  <button type="button" class="btn-volver" data-action="back">Volver</button>
+                  <span>Aceptás la <a href="/politica-de-privacidad">política de privacidad</a>.</span>
+                </div>
+              </div>
+            </div>
+
+            <div data-step="4" hidden>
+              <div class="done">
+                <strong class="done-title">Listo, <span data-done-name>gracias</span>.</strong>
+                <p class="done-text">Recibimos tu consulta por <span data-done-op>tu operación</span>. Un despachante de ENISA te llama al <span data-done-tel></span>.</p>
+                <button type="button" class="btn-reset" data-action="reset">Hacer otra consulta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stats-inner">
+          <div class="stat"><strong>+30</strong><span>años en Mendoza</span></div>
+          <div class="stat"><strong>+16.000</strong><span>operaciones despachadas</span></div>
+          <div class="stat"><strong>2</strong><span>oficinas propias: PTM y Zona Franca</span></div>
+          <div class="stat"><strong>4</strong><span>puntos: PTM, ZF, Ezeiza y Aeropuerto MDZ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos-band">
+      <div class="logos-inner">
+        <p class="logos-eyebrow"><span class="logos-eyebrow-line"></span>Confían en ENISA</p>
+        <div class="logos-row">
+          {logos.map((l) => (
+            <span class:list={['logo-wrap', { 'logo-wrap--dark': l.wrap }]}>
+              <img class="client-logo" src={l.src} alt={l.alt} style={`height:${l.h}px`}>
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-inner">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow">Lo que más nos consultan</p>
+            <h2 class="section-title">¿Te pasa alguna de estas?</h2>
+          </div>
+          <p class="section-side">Todas se resuelven igual: con un mensaje al equipo indicado.</p>
+        </div>
+        <div class="pains-grid">
+          {pains.map((p) => (
+            <a href={p.href} target="_blank" rel="noopener" class="pain-card" data-track="click_whatsapp" data-location="pains">
+              <span class="pain-quote">“{p.pain}”</span>
+              <div class="pain-body">
+                <span class="pain-fix">{p.fix}</span>
+                <span class="pain-cta">{p.cta} →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section section--paper">
+      <div class="services-inner">
+        <div class="services-left">
+          <div>
+            <p class="eyebrow">Servicios</p>
+            <h2 class="section-title">Un solo equipo, de la consulta a la entrega.</h2>
+          </div>
+          <img src="/flota-van.avif" alt="Vehículo de la flota ENISA con la cordillera de fondo" class="services-img">
+        </div>
+        <div class="services-list">
+          {services.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" class="svc" data-track="click_whatsapp" data-location="servicios">
+              <span class="svc-n">{s.n}</span>
+              <div class="svc-text">
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </div>
+              <span class="svc-arrow">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="presencia" class="presence">
+      <div class="presence-inner">
+        <div class="presence-left">
+          <p class="eyebrow eyebrow--light">Dónde estamos</p>
+          <h2 class="section-title">No te atendemos desde una oficina en el centro. Estamos adentro.</h2>
+          <p class="presence-lead">Oficinas propias dentro del Puerto Terrestre Mendoza y la Zona Franca. También gestionamos operaciones en el Aeropuerto de Ezeiza y en el Aeropuerto de Mendoza.</p>
+          <div class="presence-list">
+            <div class="presence-row"><span class="presence-num">01 / Coordinación</span><h3>En el mismo punto operativo</h3><p>El equipo trabaja en el mismo predio donde se gestiona tu carga.</p></div>
+            <div class="presence-row"><span class="presence-num">02 / Seguimiento</span><h3>Presencia durante la operación</h3><p>Seguimos en persona cada etapa del despacho.</p></div>
+            <div class="presence-row"><span class="presence-num">03 / Novedades</span><h3>Un equipo que ya está allí</h3><p>Si surge una novedad, la atendemos en el lugar.</p></div>
+          </div>
+        </div>
+        <div class="presence-card">
+          <div class="presence-figs">
+            <figure class="fig">
+              <img src="/servicio-logistica.avif" alt="Operación de carga en el Puerto Terrestre Mendoza">
+              <figcaption><strong>PTM</strong><small>Puerto Terrestre Mendoza</small></figcaption>
+            </figure>
+            <figure class="fig fig--right">
+              <img src="/zona-franca.webp" alt="Acceso a Zona Franca Mendoza">
+              <figcaption><strong>ZF</strong><small>Zona Franca Mendoza</small></figcaption>
+            </figure>
+          </div>
+          <p class="presence-caption">OFICINAS ENISA DENTRO DE CADA PREDIO</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="section">
+      <div class="container-inner">
+        <div class="process-head">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2 class="section-title">Vos nos contás. Nosotros nos encargamos.</h2>
+        </div>
+        <ol class="steps">
+          {steps.map((s) => (
+            <li class="step-li">
+              <span class="step-top">{s.n}<small>{s.label}</small></span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-band-inner">
+        <h2>Despachá tu carga con quienes llevan más de 30 años en Mendoza.</h2>
+        <div class="cta-band-links">
+          <a href="#cotizar" class="cta-band-a" data-track="click_whatsapp" data-location="banda_cotizar">Cotizar mi operación</a>
+          <a href={waGeneral} target="_blank" rel="noopener" class="cta-band-b" data-track="click_whatsapp" data-location="banda_whatsapp">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonio">
+      <div class="testimonio-inner">
+        <img src="/cumplimiento-normativo-volvo.avif" alt="Flota de camiones de ENISA" class="testimonio-img">
+        <div class="testimonio-copy">
+          <p class="eyebrow">Experiencia de cliente</p>
+          <blockquote>
+            <p>“Gracias a ENISA por su excepcional servicio aduanero. Sus soluciones de comercio exterior han hecho nuestro proceso más sencillo y eficiente. Altamente recomendados.”</p>
+            <footer>Mendohard S.A.</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section section--paper">
+      <div class="faq-inner">
+        <div class="faq-head">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="section-title">Antes de mover tu carga.</h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}<span class="faq-icon"><span class="faq-h"></span><span class="faq-v"></span></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <div class="contact-inner">
+        <div class="contact-main">
+          <p class="eyebrow eyebrow--light">Contacto</p>
+          <h2>¿Tenés una carga para mover? Hablemos hoy.</h2>
+          <p class="contact-lead">Escribinos con lo que tengas. Te decimos cuál es el próximo paso.</p>
+          <div class="contact-btns">
+            <a href={waGeneral} target="_blank" rel="noopener" class="contact-wa" data-track="click_whatsapp" data-location="contacto">Escribir por WhatsApp</a>
+            <a href="tel:+542616524481" class="contact-tel">Llamar al 261 652-4481</a>
+          </div>
+        </div>
+        <div class="contact-side">
+          <a href="mailto:importaciones@enisa.com.ar" class="mail-link"><span>Importaciones</span>importaciones@enisa.com.ar</a>
+          <a href="mailto:exportaciones@enisa.com.ar" class="mail-link"><span>Exportaciones</span>exportaciones@enisa.com.ar</a>
+          <a href="mailto:administracion@enisa.com.ar" class="mail-link"><span>Administración</span>administracion@enisa.com.ar</a>
+          <iframe title="Ubicación ENISA" src="https://www.google.com/maps?q=Enisa+Soluciones+Aduaneras+Mendoza&output=embed" loading="lazy" class="map"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo"><img src="/enisa-logo.avif" alt="ENISA Soluciones Aduaneras" style="height:30px;width:auto;display:block"></span>
+          <p>Despachante de aduana · Mendoza<br>Puerto Terrestre Mendoza · Zona Franca</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#servicios" class="foot-link">Servicios</a>
+          <a href="#proceso" class="foot-link">Cómo trabajamos</a>
+          <a href="#preguntas" class="foot-link">Preguntas frecuentes</a>
+          <a href="/politica-de-privacidad" class="foot-link">Privacidad</a>
+        </nav>
+        <div class="footer-contact">
+          <span class="footer-label">Consultas</span>
+          <a href="tel:+542616524481" class="foot-link">+54 261 652-4481</a>
+          <a href="mailto:administracion@enisa.com.ar" class="foot-link">administracion@enisa.com.ar</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 ENISA Soluciones Aduaneras.</div>
+    </footer>
+
+    <a class="float-wa r-desk" href={waGeneral} target="_blank" rel="noopener" aria-label="Consultar a ENISA por WhatsApp"><span class="wa-dot"></span>WhatsApp</a>
+    <nav class="r-mob mobile-bar" aria-label="Contacto rápido">
+      <a href={waGeneral} target="_blank" rel="noopener" class="mobile-wa">WhatsApp</a>
+      <a href="tel:+542616524481" class="mobile-call">Llamar</a>
+    </nav>
+  </div>
 </Layout>
+
+<style>
+  section[id] { scroll-margin-top: 76px; }
+  a { color: #aa0710; text-decoration: none; }
+  a:hover { color: #d10a14; }
+  details summary::-webkit-details-marker { display: none; }
+  input, select, textarea, button { font: inherit; }
+  input:focus { outline: 2px solid #d10a14; outline-offset: 1px; }
+  .landing { min-height: 100vh; display: flex; flex-direction: column; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: #b40711; font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+  .eyebrow::before { width: 26px; height: 2px; background: currentColor; content: ''; }
+  .eyebrow--light { color: #ff656d; }
+  .section-title { margin: 0; font-size: clamp(34px, 4.5vw, 58px); font-weight: 800; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+  .container-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 44px; }
+  .section { background: #fff; }
+  .section--paper { background: #f2f3f1; }
+
+  .site-header { position: sticky; top: 0; z-index: 50; background: #171b1d; color: #fff; border-bottom: 1px solid #2c3234; }
+  .header-inner { max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .header-logo { display: inline-flex; padding: 8px 13px; border-radius: 4px; background: #fff; }
+  .r-nav { display: flex; gap: 28px; font-size: 14px; font-weight: 700; margin-left: auto; white-space: nowrap; }
+  .nav-link { color: #f0f1f1; }
+  .nav-link:hover { color: #fff; }
+  .header-actions { display: flex; align-items: center; gap: 18px; }
+  .header-phone { color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .nav-cta { background: #d10a14; color: #fff; padding: 12px 18px; border-radius: 4px; font-size: 14px; font-weight: 750; white-space: nowrap; }
+  .nav-cta:hover { background: #b40711; color: #fff; }
+
+  .hero { position: relative; background: #0f1318; color: #fff; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0f1318 0%, rgba(15, 19, 24, .92) 42%, rgba(15, 19, 24, .55) 100%); }
+  .hero-inner { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 48px) clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 88px); align-items: center; }
+  .hero-copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .hero-eyebrow { margin: 0; display: flex; align-items: center; gap: 10px; color: #e4e7e8; font-size: 12px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+  .hero-eyebrow-line { width: 28px; height: 2px; background: #d10a14; display: inline-block; }
+  .hero h1 { margin: 0; font-size: clamp(38px, 5vw, 66px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+  .hero-accent { color: #ff3943; }
+  .hero-lead { margin: 0; max-width: 520px; color: #d6dadb; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.6; text-wrap: pretty; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; color: #aeb5b8; font-size: 15px; }
+  .hero-wa-link { color: #fff; font-weight: 700; border-bottom: 1px solid #ff4a54; padding-bottom: 2px; }
+  .hero-tel-link { color: #fff; font-weight: 700; }
+  .hero-links a:hover { color: #fff; }
+
+  .quote-card { flex: 1 1 380px; max-width: 480px; min-width: 0; background: #fff; color: #171b1d; border-radius: 4px; border-top: 4px solid #d10a14; box-shadow: 16px 16px 40px rgba(0, 0, 0, .3); }
+  .quote-head { padding: 22px 26px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .quote-title { display: flex; flex-direction: column; gap: 3px; }
+  .quote-title strong { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+  .quote-title span { font-size: 14px; color: #596166; }
+  .quote-step { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 700; color: #d10a14; }
+  .quote-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 26px; margin-top: 16px; }
+  .quote-bars span { height: 3px; background: #dce0df; }
+  .quote-bars span:first-child { background: #d10a14; }
+  .quote-body { padding: 22px 26px 24px; }
+  .step-col { display: flex; flex-direction: column; gap: 14px; }
+  .step-title { font-size: 17px; }
+  .ops-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .op-btn { text-align: left; cursor: pointer; min-height: 84px; padding: 14px; border-radius: 4px; border: 1px solid #dce0df; background: #f7f8f6; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; color: #171b1d; }
+  .op-btn:hover { border-color: #d10a14; }
+  .op-btn[aria-pressed="true"] { border-color: #d10a14; background: #fdf2f2; }
+  .op-code { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; color: #d10a14; }
+  .op-label { font-size: 15px; font-weight: 700; line-height: 1.2; }
+  .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #596166; }
+  .field input { height: 48px; border: 1px solid #cbd0cf; border-radius: 4px; padding: 0 14px; font-size: 16px; color: #171b1d; background: #fff; }
+  .when-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .when-label { font-size: 13px; font-weight: 700; color: #596166; }
+  .when-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .when-btn { cursor: pointer; padding: 9px 13px; border-radius: 4px; border: 1px solid #cbd0cf; background: #fff; color: #171b1d; font-size: 14px; font-weight: 700; }
+  .when-btn[aria-pressed="true"] { border-color: #171b1d; background: #171b1d; color: #fff; }
+  .step-actions { display: flex; gap: 10px; margin-top: 4px; }
+  .btn-back { cursor: pointer; height: 50px; padding: 0 18px; border-radius: 4px; border: 1px solid #cbd0cf; background: #fff; font-weight: 700; color: #171b1d; }
+  .btn-next { flex: 1; cursor: pointer; height: 50px; border-radius: 4px; border: 0; background: #d10a14; color: #fff; font-weight: 750; font-size: 16px; }
+  .btn-next:hover { background: #b40711; }
+  .step-note { font-size: 13px; color: #596166; }
+  .btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border-radius: 4px; background: #187c41; color: #fff; font-weight: 750; font-size: 16px; }
+  .btn-wa:hover { background: #126735; color: #fff; }
+  .wa-dot { width: 9px; height: 9px; border-radius: 50%; background: #7ce3a4; display: inline-block; }
+  .btn-call { cursor: pointer; height: 50px; border-radius: 4px; border: 1px solid #171b1d; background: #fff; color: #171b1d; font-weight: 750; font-size: 15px; }
+  .btn-call:hover { background: #171b1d; color: #fff; }
+  .step-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #596166; }
+  .btn-volver { cursor: pointer; border: 0; background: none; padding: 0; color: #596166; text-decoration: underline; }
+  .step-foot a { color: #aa0710; }
+  .done { display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
+  .done-title { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .done-text { margin: 0; color: #596166; font-size: 16px; line-height: 1.55; }
+  .btn-reset { cursor: pointer; align-self: flex-start; border: 0; background: none; padding: 0; color: #aa0710; font-weight: 700; font-size: 15px; }
+
+  .hero-stats { position: relative; border-top: 1px solid rgba(255, 255, 255, .14); background: rgba(8, 11, 14, .92); }
+  .hero-stats-inner { max-width: 1240px; margin: 0 auto; padding: 22px clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 18px 0; }
+  .stat { display: flex; flex-direction: column; gap: 6px; padding: 0 20px; border-left: 1px solid rgba(255, 255, 255, .14); }
+  .stat strong { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat span { color: #aeb5b8; font-size: 14px; }
+
+  .logos-band { background: #f2f3f1; border-bottom: 1px solid #dce0df; }
+  .logos-inner { max-width: 1240px; margin: 0 auto; padding: 30px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 20px 48px; }
+  .logos-eyebrow { margin: 0; display: flex; align-items: center; gap: 10px; color: #b40711; font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+  .logos-eyebrow-line { width: 26px; height: 2px; background: currentColor; display: inline-block; }
+  .logos-row { flex: 1; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+  .logo-wrap { display: inline-flex; }
+  .logo-wrap--dark { background: #171b1d; padding: 6px 10px; border-radius: 3px; }
+  .client-logo { max-width: 115px; object-fit: contain; filter: grayscale(1); opacity: .7; mix-blend-mode: multiply; }
+  .logo-wrap--dark .client-logo { max-width: 96px; mix-blend-mode: normal; }
+  .client-logo:hover { filter: none; opacity: 1; }
+
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; }
+  .section-head-main { max-width: 720px; }
+  .section-head .eyebrow { margin-bottom: 16px; }
+  .section-side { margin: 0; max-width: 360px; color: #596166; font-size: 17px; line-height: 1.6; }
+  .pains-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+  .pain-card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 260px; padding: 24px; background: #f2f3f1; color: #171b1d; border: 1px solid #dce0df; border-top: 3px solid #d10a14; }
+  .pain-card:hover { background: #fff; border-color: #171b1d; border-top-color: #d10a14; color: #171b1d; }
+  .pain-quote { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+  .pain-body { display: flex; flex-direction: column; gap: 12px; }
+  .pain-fix { font-size: 15px; line-height: 1.55; color: #3d4649; }
+  .pain-cta { font-size: 14px; font-weight: 750; color: #aa0710; }
+
+  .services-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 88px); }
+  .services-left { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .services-left .eyebrow { margin-bottom: 16px; }
+  .services-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 4px; }
+  .services-list { flex: 1.4 1 min(100%, 520px); min-width: 0; border-top: 1px solid #cbd0cf; }
+  .svc { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 22px 0; border-bottom: 1px solid #cbd0cf; color: #171b1d; }
+  .svc:hover { color: #d10a14; }
+  .svc-n { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 700; color: #d10a14; }
+  .svc-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .svc-text strong { font-size: clamp(19px, 1.9vw, 23px); font-weight: 800; letter-spacing: -.025em; }
+  .svc-text span { color: #596166; font-size: 15px; line-height: 1.5; }
+  .svc-arrow { width: 40px; height: 40px; border: 1px solid #171b1d; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+
+  .presence { background: #171b1d; color: #fff; overflow: hidden; }
+  .presence-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 56px clamp(48px, 7vw, 104px); align-items: center; }
+  .presence-left { flex: 1 1 420px; min-width: 0; }
+  .presence-left .section-title { color: #fff; }
+  .presence-lead { margin: 20px 0 0; max-width: 540px; color: #c4c9ca; font-size: 17px; line-height: 1.7; }
+  .presence-list { margin-top: 36px; border-top: 1px solid #454a4c; }
+  .presence-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid #454a4c; }
+  .presence-num { grid-row: span 2; color: #aeb5b7; font-family: ui-monospace, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .presence-row h3 { margin: 0; font-size: 18px; }
+  .presence-row p { margin: 0; color: #bfc5c6; font-size: 15px; line-height: 1.55; }
+  .presence-card { flex: 1 1 400px; min-width: 0; padding: 20px; border: 1px solid #646b6e; background: #23282a; box-shadow: 16px 16px 0 #0d0f10; }
+  .presence-figs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #596164; }
+  .fig { position: relative; margin: 0; min-height: 300px; overflow: hidden; background: #303638; }
+  .fig--right { border-left: 1px solid #596164; }
+  .fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.8); }
+  .fig figcaption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; background: linear-gradient(0deg, rgba(12, 15, 16, .9), transparent 72%); }
+  .fig strong { font-size: clamp(40px, 5vw, 66px); letter-spacing: -.06em; line-height: 1; }
+  .fig small { margin-top: 8px; color: #e2e6e7; font-size: 13px; }
+  .presence-caption { margin: 18px 0 4px; color: #d7dbdc; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+
+  .process-head { max-width: 720px; }
+  .process-head .eyebrow { margin-bottom: 16px; }
+  .steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); border: 1px solid #dce0df; border-radius: 4px; overflow: hidden; }
+  .step-li { display: flex; flex-direction: column; gap: 12px; padding: 28px 24px; border-right: 1px solid #dce0df; border-bottom: 1px solid #dce0df; margin: 0 -1px -1px 0; }
+  .step-li:hover { background: #fdf6f6; }
+  .step-top { display: flex; align-items: baseline; gap: 10px; color: #d10a14; font-family: ui-monospace, monospace; font-size: 22px; font-weight: 700; }
+  .step-top small { color: #333; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .step-li h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  .step-li p { margin: 0; color: #3d4649; font-size: 15px; line-height: 1.6; }
+
+  .cta-band { background: #d10a14; color: #fff; }
+  .cta-band-inner { max-width: 1240px; margin: 0 auto; padding: clamp(40px, 5vw, 56px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+  .cta-band h2 { margin: 0; max-width: 700px; font-size: clamp(26px, 3vw, 37px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+  .cta-band-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta-band-a, .cta-band-b { display: inline-flex; align-items: center; min-height: 52px; padding: 14px 22px; border-radius: 4px; font-size: 15px; font-weight: 750; }
+  .cta-band-a { background: #fff; color: #171b1d; }
+  .cta-band-a:hover { background: #171b1d; color: #fff; }
+  .cta-band-b { border: 1px solid rgba(255, 255, 255, .7); color: #fff; }
+  .cta-band-b:hover { border-color: #fff; color: #fff; }
+
+  .testimonio { background: #fff; }
+  .testimonio-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 7vw, 96px); align-items: center; }
+  .testimonio-img { flex: 1 1 320px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
+  .testimonio-copy { flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .testimonio-copy .eyebrow { margin: 0; }
+  .testimonio blockquote { margin: 0; padding-left: clamp(20px, 3vw, 40px); border-left: 2px solid #d10a14; }
+  .testimonio blockquote p { margin: 0; font-size: clamp(22px, 2.6vw, 32px); font-weight: 650; letter-spacing: -.03em; line-height: 1.35; text-wrap: pretty; }
+  .testimonio footer { margin-top: 20px; font-weight: 800; }
+
+  .faq-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 7vw, 104px); align-items: flex-start; }
+  .faq-head { flex: 1 1 280px; }
+  .faq-head .eyebrow { margin-bottom: 16px; }
+  .faq-list { flex: 2 1 min(100%, 520px); min-width: 0; border-top: 1px solid #cbd0cf; }
+  .faq-list details { border-bottom: 1px solid #cbd0cf; }
+  .faq-list summary { list-style: none; cursor: pointer; min-height: 68px; padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list p { margin: 0 40px 22px 0; color: #596166; font-size: 16px; line-height: 1.7; }
+  .faq-icon { position: relative; flex: 0 0 18px; height: 18px; }
+  .faq-h, .faq-v { position: absolute; top: 8px; left: 1px; width: 16px; height: 2px; background: #d10a14; }
+  .faq-v { transform: rotate(90deg); transition: transform .2s; }
+  .faq-list details[open] .faq-v { transform: rotate(0deg); }
+
+  .contact { background: #171b1d; color: #fff; }
+  .contact-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 48px clamp(48px, 7vw, 104px); align-items: flex-start; }
+  .contact-main { flex: 1.2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .contact-main .eyebrow { margin: 0; }
+  .contact-main h2 { margin: 0; font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+  .contact-lead { margin: 0; max-width: 520px; color: #c4c9ca; font-size: 17px; line-height: 1.6; }
+  .contact-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .contact-wa, .contact-tel { display: inline-flex; align-items: center; min-height: 54px; padding: 14px 24px; border-radius: 4px; font-size: 16px; font-weight: 750; }
+  .contact-wa { background: #d10a14; color: #fff; }
+  .contact-wa:hover { background: #b40711; color: #fff; }
+  .contact-tel { border: 1px solid rgba(255, 255, 255, .45); color: #fff; }
+  .contact-tel:hover { border-color: #fff; color: #fff; }
+  .contact-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #42494b; }
+  .mail-link { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid #42494b; color: #f1f3f3; overflow-wrap: anywhere; }
+  .mail-link span { color: #aeb6b8; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .mail-link:hover { color: #ff656d; }
+  .map { margin-top: 22px; width: 100%; height: 200px; border: 0; filter: grayscale(1) contrast(.9); }
+
+  .footer { background: #0e1112; color: #fff; }
+  .footer-inner { max-width: 1240px; margin: 0 auto; padding: 44px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+  .footer-brand { display: flex; flex-direction: column; gap: 14px; }
+  .footer-logo { display: inline-flex; align-self: flex-start; padding: 6px 10px; background: #fff; }
+  .footer-brand p { margin: 0; color: #aeb6b8; font-size: 14px; line-height: 1.6; }
+  .footer-nav { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .footer-label { color: #8e989a; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .foot-link { color: #d7dbdc; }
+  .foot-link:hover { color: #ff656d; }
+  .footer-bottom { max-width: 1240px; margin: 0 auto; padding: 18px clamp(20px, 4vw, 48px); border-top: 1px solid #33393b; color: #8f989a; font-size: 12px; }
+
+  .float-wa { position: fixed; z-index: 45; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 18px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 4px; background: #187c41; color: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .2); font-size: 14px; font-weight: 750; }
+  .float-wa:hover { background: #126735; color: #fff; }
+  .mobile-bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; min-height: 64px; box-shadow: 0 -4px 20px rgba(0, 0, 0, .15); }
+  .mobile-wa, .mobile-call { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; font-weight: 750; }
+  .mobile-wa { background: #187c41; }
+  .mobile-call { background: #202526; border-left: 1px solid #4c5153; }
+
+  @media (max-width: 979px) { .r-nav { display: none !important; } }
+  @media (max-width: 639px) { .r-phone { display: none !important; } }
+  @media (max-width: 759px) { .r-desk { display: none !important; } :global(body) { padding-bottom: 64px; } }
+  @media (min-width: 760px) { .r-mob { display: none !important; } }
+  @media (max-width: 700px) { .hero-shade { background: rgba(15, 19, 24, .85); } }
+
+  @keyframes hero-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes hero-right { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+  @keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  @keyframes step-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  .hero-copy { animation: hero-up 1s cubic-bezier(.2, .8, .25, 1) .1s both; }
+  .quote-card { animation: hero-right 1.1s cubic-bezier(.2, .8, .25, 1) .3s both; }
+  .hero-bg { animation: hero-zoom 2.8s ease-out both; }
+  .quote-bars span { transition: background-color .4s ease; }
+  .quote-body [data-step]:not([hidden]) { animation: step-in .45s ease both; }
+  .op-btn, .when-btn { transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+
+  :global(.js) [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .25, 1); }
+  :global(.js) [data-reveal="left"] { transform: translateX(-56px); }
+  :global(.js) [data-reveal="right"] { transform: translateX(56px); }
+  :global(.js) [data-reveal="zoom"] { transform: scale(.92); }
+  :global(.js) [data-reveal="clip"] { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1); }
+  :global(.js) [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); transition-delay: var(--d, 0ms); }
+  :global(.js) .fig img { transform: scale(1.15); transition: transform 1.8s cubic-bezier(.2, .8, .25, 1); }
+  :global(.js) .fig.is-in img { transform: scale(1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy, .quote-card, .hero-bg, .quote-body [data-step]:not([hidden]) { animation: none; }
+    :global(.js) [data-reveal], :global(.js) .fig img { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  }
+</style>
+
+<script>
+  const card = document.getElementById('cotizar');
+
+  if (card) {
+    const steps = card.querySelectorAll<HTMLElement>('[data-step]');
+    const bars = card.querySelectorAll<HTMLElement>('[data-bar]');
+    const stepLabel = card.querySelector<HTMLElement>('[data-step-label]')!;
+    const doneName = card.querySelector<HTMLElement>('[data-done-name]')!;
+    const doneOp = card.querySelector<HTMLElement>('[data-done-op]')!;
+    const doneTel = card.querySelector<HTMLElement>('[data-done-tel]')!;
+    const quote = card.querySelector<HTMLAnchorElement>('[data-wa-quote]')!;
+    const fields = card.querySelectorAll<HTMLInputElement>('[data-field]');
+    const waBase = 'https://wa.me/5492616524481?text=';
+
+    const state = { step: 1, op: '', opLabel: '', opTxt: '', when: '', carga: '', ruta: '', nombre: '', tel: '' };
+
+    const render = () => {
+      steps.forEach((el) => { el.hidden = Number(el.dataset.step) !== state.step; });
+      stepLabel.textContent = state.step < 4 ? `${state.step} / 3` : 'ENVIADO';
+      bars.forEach((bar, i) => { bar.style.background = state.step >= i + 1 ? '#d10a14' : '#dce0df'; });
+      card.querySelectorAll<HTMLElement>('[data-op]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.op === state.op)));
+      card.querySelectorAll<HTMLElement>('[data-when]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.when === state.when)));
+      doneName.textContent = state.nombre.split(' ')[0] || 'gracias';
+      doneOp.textContent = state.opLabel || 'tu operación';
+      doneTel.textContent = state.tel;
+
+      const lines = ['Hola ENISA, quiero cotizar ' + (state.opTxt || 'una operación') + '.'];
+      if (state.carga) lines.push('Mercadería: ' + state.carga);
+      if (state.ruta) lines.push('Origen/destino: ' + state.ruta);
+      if (state.when) lines.push('Plazo: ' + state.when);
+      if (state.nombre) lines.push('Soy ' + state.nombre + '.');
+      quote.href = waBase + encodeURIComponent(lines.join('\n'));
+    };
+
+    card.querySelectorAll<HTMLButtonElement>('[data-op]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.op = btn.dataset.op!;
+        state.opLabel = (btn.dataset.label || '').toLowerCase();
+        state.opTxt = btn.dataset.txt || '';
+        state.step = 2;
+        render();
+      });
+    });
+
+    card.querySelectorAll<HTMLButtonElement>('[data-when]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.when = btn.dataset.when!;
+        render();
+      });
+    });
+
+    fields.forEach((input) => {
+      input.addEventListener('input', () => {
+        const key = input.dataset.field as 'carga' | 'ruta' | 'nombre' | 'tel';
+        state[key] = input.value;
+        render();
+      });
+    });
+
+    card.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        if (action === 'next') state.step = 3;
+        if (action === 'back') state.step = Math.max(1, state.step - 1);
+        if (action === 'call') {
+          if (!state.tel) return;
+          state.step = 4;
+        }
+        if (action === 'reset') {
+          Object.assign(state, { step: 1, op: '', opLabel: '', opTxt: '', when: '', carga: '', ruta: '', nombre: '', tel: '' });
+          fields.forEach((input) => { input.value = ''; });
+        }
+        render();
+      });
+    });
+
+    render();
+  }
+
+  document.documentElement.classList.add('js');
+
+  const reveals: [string, string][] = [
+    ['.logos-eyebrow', 'up'],
+    ['.section-head-main', 'up'],
+    ['.section-side', 'right'],
+    ['.services-left .eyebrow', 'up'],
+    ['.services-left .section-title', 'up'],
+    ['.services-img', 'clip'],
+    ['.presence-left', 'left'],
+    ['.presence-card', 'right'],
+    ['.testimonio-img', 'clip'],
+    ['.testimonio-copy', 'right'],
+    ['.faq-head', 'left'],
+    ['.contact-main', 'left'],
+    ['.contact-side', 'right'],
+    ['.map', 'up'],
+    ['.process-head', 'up'],
+    ['.cta-band-inner', 'up'],
+    ['.footer-inner', 'up'],
+  ];
+
+  const staggers: [string, string, string][] = [
+    ['.hero-stats-inner', '.stat', 'up'],
+    ['.logos-row', '.logo-wrap', 'zoom'],
+    ['.pains-grid', '.pain-card', 'up'],
+    ['.services-list', '.svc', 'right'],
+    ['.presence-figs', '.fig', 'clip'],
+    ['.presence-list', '.presence-row', 'up'],
+    ['.steps', '.step-li', 'up'],
+    ['.faq-list', 'details', 'left'],
+  ];
+
+  const setReveal = (el: HTMLElement, variant: string, delay = 0) => {
+    el.setAttribute('data-reveal', variant);
+    el.style.setProperty('--d', `${delay}ms`);
+  };
+
+  reveals.forEach(([selector, variant]) => {
+    document.querySelectorAll<HTMLElement>(selector).forEach((el) => setReveal(el, variant));
+  });
+
+  staggers.forEach(([box, child, variant]) => {
+    document.querySelectorAll<HTMLElement>(box).forEach((container) => {
+      container.querySelectorAll<HTMLElement>(child).forEach((el, i) => setReveal(el, variant, i * 90));
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => observer.observe(el));
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      counterObserver.unobserve(entry.target);
+      const el = entry.target as HTMLElement;
+      const text = el.textContent?.trim() ?? '';
+      const target = Number(text.replace(/\D/g, ''));
+      const prefix = text.startsWith('+') ? '+' : '';
+      const duration = 1600;
+      const start = performance.now();
+      const frame = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = prefix + Math.round(target * eased).toLocaleString('es-AR');
+        if (progress < 1) requestAnimationFrame(frame);
+      };
+      el.textContent = prefix + '0';
+      requestAnimationFrame(frame);
+    });
+  }, { threshold: 0.5 });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.stat strong').forEach((el) => counterObserver.observe(el));
+  }
+</script>
+

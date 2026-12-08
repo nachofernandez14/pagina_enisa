@@ -1,19 +1,61 @@
+---
+const testimonios = [
+  {
+    empresa: 'Mendohard S.A.',
+    nombre: '[COMPLETAR: nombre y apellido]',
+    cargo: '[COMPLETAR: cargo]',
+    resultado: 'Un proceso más sencillo y eficiente',
+    texto: 'Gracias a ENISA por su excepcional servicio aduanero. Sus soluciones de comercio exterior han hecho nuestro proceso más sencillo y eficiente. Altamente recomendados.',
+  },
+];
+---
+
 <section id="testimonios" class="section testimonial" aria-labelledby="testimonial-title">
   <div class="container testimonial__grid">
     <div class="testimonial__meta">
       <p class="eyebrow">Experiencia de cliente</p>
-      <h2 id="testimonial-title">Mendohard S.A.</h2>
-      <p>[COMPLETAR: nombre y apellido]</p>
-      <p>[COMPLETAR: cargo]</p>
-      <div class="testimonial__result"><span>Resultado destacado</span><strong>Un proceso más sencillo y eficiente</strong></div>
+      <h2 id="testimonial-title">{testimonios[0].empresa}</h2>
+      <p>{testimonios[0].nombre}</p>
+      <p>{testimonios[0].cargo}</p>
+      <div class="testimonial__result"><span>Resultado destacado</span><strong>{testimonios[0].resultado}</strong></div>
     </div>
-    <blockquote>
-      <span class="testimonial__mark" aria-hidden="true">“</span>
-      <p>Gracias a ENISA por su excepcional servicio aduanero. Sus soluciones de comercio exterior han hecho nuestro proceso más sencillo y eficiente. Altamente recomendados.</p>
-      <footer>Testimonio original de Mendohard S.A.</footer>
-    </blockquote>
+    <div class="testimonial__slides" data-testimonial-slider>
+      {testimonios.map((t, i) => (
+        <blockquote data-testimonial-slide hidden={i > 0}>
+          <span class="testimonial__mark" aria-hidden="true">“</span>
+          <p>{t.texto}</p>
+          <footer>Testimonio original de {t.empresa}</footer>
+        </blockquote>
+      ))}
+      {testimonios.length > 1 && (
+        <nav class="testimonial__nav" aria-label="Opiniones de clientes">
+          <button type="button" data-testimonial-prev aria-label="Opinión anterior">←</button>
+          <span data-testimonial-count>1 / {testimonios.length}</span>
+          <button type="button" data-testimonial-next aria-label="Opinión siguiente">→</button>
+        </nav>
+      )}
+    </div>
   </div>
 </section>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-testimonial-slider]');
+
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('[data-testimonial-slide]'));
+    const count = slider.querySelector<HTMLElement>('[data-testimonial-count]');
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      if (count) count.textContent = `${current + 1} / ${slides.length}`;
+    };
+
+    slider.querySelector('[data-testimonial-prev]')?.addEventListener('click', () => show(current - 1));
+    slider.querySelector('[data-testimonial-next]')?.addEventListener('click', () => show(current + 1));
+  }
+</script>
 
 <style>
   .testimonial { background: #fff; }
@@ -24,12 +66,18 @@
   .testimonial__result span { display: block; margin-bottom: .45rem; color: var(--color-muted); font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .testimonial__result strong { font-size: .95rem; line-height: 1.5; }
   blockquote { position: relative; margin: 0; padding-left: 3rem; border-left: 2px solid var(--color-enisa); }
+  blockquote[hidden] { display: none; }
   .testimonial__mark { position: absolute; top: -2.5rem; left: 2rem; color: #e7e9e8; font-family: Georgia, serif; font-size: 7rem; line-height: 1; }
   blockquote p { position: relative; margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.35; }
   blockquote footer { margin-top: 2rem; color: var(--color-muted); font-size: .75rem; }
+  .testimonial__nav { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; padding-left: 3rem; }
+  .testimonial__nav button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--color-line); border-radius: 999px; background: #fff; color: var(--color-ink, #111); font-size: 1rem; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .testimonial__nav button:hover { background: var(--color-enisa); border-color: var(--color-enisa); color: #fff; }
+  .testimonial__nav span { color: var(--color-muted); font-family: ui-monospace, monospace; font-size: .75rem; letter-spacing: .08em; }
   @media (max-width: 750px) {
     .testimonial__grid { grid-template-columns: 1fr; gap: 3rem; }
     blockquote { padding-left: 1.5rem; }
     .testimonial__mark { left: 1rem; }
+    .testimonial__nav { padding-left: 1.5rem; }
   }
 </style>
