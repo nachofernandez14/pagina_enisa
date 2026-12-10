@@ -6,7 +6,8 @@ interface Props {
 }
 
 const { idPrefix = 'contact', defaultOperation = '', source = 'home' } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+// Por defecto guarda en el admin (/api/leads). PUBLIC_FORM_ENDPOINT permite usar otro destino.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/leads';
 const attributionFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
 ---
 
@@ -42,6 +43,11 @@ const attributionFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term
     <textarea id={`${idPrefix}-message`} name="mensaje" rows="3" placeholder="Mercadería, origen y destino, si ya los tenés."></textarea>
   </div>
 
+  <label class="contact-form__consent">
+    <input type="checkbox" name="novedades" />
+    <span>Quiero recibir novedades de ENISA por email. Podés darte de baja cuando quieras.</span>
+  </label>
+
   {attributionFields.map((name) => <input type="hidden" name={name} value="" data-attribution />)}
   <input type="hidden" name="pagina" value={source} />
   <div class="contact-form__trap" aria-hidden="true"><label>No completar<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
@@ -69,6 +75,8 @@ const attributionFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term
   input:focus, select:focus, textarea:focus { border-color: #8b0b12; outline-color: #d10a14; }
   [aria-invalid="true"] { border-color: #b00020 !important; }
   .contact-form__error { margin: .35rem 0 0; color: #a0001c; font-size: .75rem; }
+  .contact-form__consent { display: flex; align-items: flex-start; gap: .6rem; margin: 0 0 1rem; font-size: .78rem; font-weight: 400; line-height: 1.45; color: var(--color-muted); cursor: pointer; }
+  .contact-form__consent input[type="checkbox"] { width: auto; min-height: 0; margin: .15rem 0 0; flex: 0 0 auto; }
   .contact-form__submit { width: 100%; margin-top: .25rem; }
   .contact-form__submit:disabled { cursor: wait; opacity: .7; }
   .contact-form__trust { margin: 1rem 0 0; color: #4e585c; font-size: .76rem; line-height: 1.5; text-align: center; }

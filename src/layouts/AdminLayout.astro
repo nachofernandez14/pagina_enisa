@@ -1,0 +1,62 @@
+---
+interface Props {
+  title: string;
+  userEmail?: string;
+}
+
+const { title, userEmail } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · ENISA Admin</title>
+  </head>
+  <body>
+    <header class="top">
+      <strong>ENISA · Admin</strong>
+      {userEmail && (
+        <nav>
+          <a href="/admin">Panel</a>
+          <a href="/admin/consultas">Consultas</a>
+          <a href="/admin/importar">Importar métricas</a>
+          <form method="post" action="/api/admin/logout"><button type="submit">Salir</button></form>
+        </nav>
+      )}
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  :root { --ink: #171b1d; --muted: #596166; --line: #dce0df; --red: #d10a14; --bg: #f5f6f5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; background: var(--ink); color: #fff; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .top a { color: #fff; text-decoration: none; font-weight: 600; }
+  .top button { background: var(--red); color: #fff; border: 0; padding: 7px 14px; border-radius: 4px; cursor: pointer; font-weight: 700; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 18px; margin: 28px 0 12px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 18px; }
+  .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+  .kpi strong { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef0ef; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  .btn { display: inline-block; background: var(--ink); color: #fff; border: 0; padding: 10px 16px; border-radius: 4px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .btn--red { background: var(--red); }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-weight: 700; font-size: 13px; }
+  .field input { height: 42px; padding: 0 12px; border: 1px solid #b9c0bf; border-radius: 4px; font-size: 15px; }
+  .alert { padding: 12px 14px; border: 1px solid #d5979d; background: #fff2f3; color: #83001b; border-radius: 4px; margin: 14px 0; }
+  .ok { padding: 12px 14px; border: 1px solid #719079; background: #f1f8f2; color: #173e20; border-radius: 4px; margin: 14px 0; }
+  .chart-box { position: relative; height: 320px; }
+  @media (max-width: 700px) { main { padding: 18px 12px 48px; } }
+</style>

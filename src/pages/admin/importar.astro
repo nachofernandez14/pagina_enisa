@@ -1,0 +1,25 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+export const prerender = false;
+const ok = Astro.url.searchParams.get('ok');
+const error = Astro.url.searchParams.get('error');
+---
+
+<AdminLayout title="Importar métricas" userEmail={Astro.locals.userEmail}>
+  <h1>Importar métricas de Google Ads</h1>
+  <p class="muted">
+    En Google Ads: Campañas → Descargar → CSV (o Excel). Usá un informe con las columnas
+    <strong>Día</strong>, <strong>Campaña</strong>, <strong>Impresiones</strong>, <strong>Clics</strong>,
+    <strong>Coste</strong> y <strong>Conversiones</strong>, con desglose por día. Si ya existe la misma campaña
+    para el mismo día, se actualiza.
+  </p>
+  {ok && <div class="ok">{ok}</div>}
+  {error && <div class="alert">{error}</div>}
+  <div class="card" style="max-width:520px;margin-top:16px">
+    <form method="post" action="/api/admin/import" enctype="multipart/form-data">
+      <label class="field">Archivo CSV<input type="file" name="csv" accept=".csv,.txt,.tsv" required /></label>
+      <button class="btn btn--red" type="submit">Importar</button>
+    </form>
+  </div>
+</AdminLayout>

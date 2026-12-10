@@ -1,0 +1,46 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { supabaseForRequest } from '../../lib/supabase';
+
+export const prerender = false;
+
+const { data, error } = await supabaseForRequest(Astro.cookies, Astro.request)
+  .from('leads')
+  .select('id, created_at, nombre, telefono, operacion, mensaje, pagina, utm_campaign, utm_source, gclid, marketing_consent')
+  .order('created_at', { ascending: false })
+  .limit(200);
+const leads = data ?? [];
+
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleString('es-AR', { timeZone: 'America/Argentina/Mendoza', dateStyle: 'short', timeStyle: 'short' });
+---
+
+<AdminLayout title="Consultas" userEmail={Astro.locals.userEmail}>
+  <h1>Consultas</h1>
+  <p class="muted">Últimas 200 consultas que llegaron desde el sitio.</p>
+  {error && <div class="alert">No se pudieron leer las consultas: {error.message}</div>}
+  {!error && leads.length === 0 && <div class="alert">Todavía no llegó ninguna consulta.</div>}
+
+  {leads.length > 0 && (
+    <div class="table-wrap" style="margin-top:14px">
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Nombre</th><th>Teléfono</th><th>Operación</th><th>Mensaje</th><th>Origen</th><th>Novedades</th></tr>
+        </thead>
+        <tbody>
+          {leads.map((l) => (
+            <tr>
+              <td>{fmt(l.created_at)}</td>
+              <td>{l.nombre}</td>
+              <td><a href={`tel:${l.telefono}`}>{l.telefono}</a></td>
+              <td>{l.operacion ?? '—'}</td>
+              <td>{l.mensaje ?? '—'}</td>
+              <td>{l.utm_campaign || l.utm_source || l.pagina || 'directo'}{l.gclid ? ' · Google Ads' : ''}</td>
+              <td>{l.marketing_consent ? 'Sí' : 'No'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</AdminLayout>

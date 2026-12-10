@@ -11,8 +11,14 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/vercel": "^12.0.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@lucide/astro": "^1.84.0",
-    "astro": "^7.4.13"
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "astro": "^7.4.13",
+    "chart.js": "^4.6.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

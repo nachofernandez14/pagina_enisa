@@ -1,0 +1,133 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { supabaseForRequest } from '../../lib/supabase';
+
+export const prerender = false;
+
+const days = Number(Astro.url.searchParams.get('dias') ?? 30);
+const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+const supabase = supabaseForRequest(Astro.cookies, Astro.request);
+
+const { data: rows = [] } = await supabase
+  .from('campaign_metrics')
+  .select('campaign_id, day, impressions, clicks, cost, conversions, campaigns(name)')
+  .gte('day', since)
+  .order('day', { ascending: true });
+
+const { count: leadsCount } = await supabase
+  .from('leads')
+  .select('id', { count: 'exact', head: true })
+  .gte('created_at', new Date(Date.now() - days * 86400000).toISOString());
+
+type Row = { campaign_id: string; day: string; impressions: number; clicks: number; cost: number; conversions: number; campaigns: { name: string } | null };
+const metrics = rows as unknown as Row[];
+
+const totals = metrics.reduce(
+  (t, r) => ({
+    impressions: t.impressions + r.impressions,
+    clicks: t.clicks + r.clicks,
+    cost: t.cost + Number(r.cost),
+    conversions: t.conversions + Number(r.conversions),
+  }),
+  { impressions: 0, clicks: 0, cost: 0, conversions: 0 },
+);
+const ctr = totals.impressions ? (totals.clicks / totals.impressions) * 100 : 0;
+const cpc = totals.clicks ? totals.cost / totals.clicks : 0;
+const cpa = totals.conversions ? totals.cost / totals.conversions : 0;
+const fmtMoney = (n: number) => '$ ' + n.toLocaleString('es-AR', { maximumFractionDigits: 0 });
+const fmtNum = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 0 });
+
+// Agregado por campaña
+const byCampaign = new Map<string, { name: string; impressions: number; clicks: number; cost: number; conversions: number }>();
+for (const r of metrics) {
+  const cur = byCampaign.get(r.campaign_id) ?? { name: r.campaigns?.name ?? r.campaign_id, impressions: 0, clicks: 0, cost: 0, conversions: 0 };
+  cur.impressions += r.impressions;
+  cur.clicks += r.clicks;
+  cur.cost += Number(r.cost);
+  cur.conversions += Number(r.conversions);
+  byCampaign.set(r.campaign_id, cur);
+}
+const campaigns = [...byCampaign.values()].sort((a, b) => b.cost - a.cost);
+
+// Serie diaria para el gráfico
+const perDay = new Map<string, { cost: number; conversions: number; clicks: number }>();
+for (const r of metrics) {
+  const cur = perDay.get(r.day) ?? { cost: 0, conversions: 0, clicks: 0 };
+  cur.cost += Number(r.cost);
+  cur.conversions += Number(r.conversions);
+  cur.clicks += r.clicks;
+  perDay.set(r.day, cur);
+}
+const series = [...perDay.entries()].map(([day, v]) => ({ day, ...v }));
+---
+
+<AdminLayout title="Panel" userEmail={Astro.locals.userEmail}>
+  <h1>Panel de publicidad</h1>
+  <p class="muted">Últimos {days} días · Google Ads</p>
+  <p class="muted">
+    Ver: <a href="/admin?dias=7">7 días</a> · <a href="/admin?dias=30">30 días</a> · <a href="/admin?dias=90">90 días</a>
+  </p>
+
+  {metrics.length === 0 && (
+    <div class="alert">Todavía no hay métricas en este período. Cargá un CSV desde <a href="/admin/importar">Importar métricas</a>.</div>
+  )}
+
+  <div class="grid-kpi">
+    <div class="card kpi"><strong>{fmtMoney(totals.cost)}</strong><span>Inversión</span></div>
+    <div class="card kpi"><strong>{fmtNum(totals.impressions)}</strong><span>Impresiones</span></div>
+    <div class="card kpi"><strong>{fmtNum(totals.clicks)}</strong><span>Clics</span></div>
+    <div class="card kpi"><strong>{ctr.toFixed(2)}%</strong><span>CTR</span></div>
+    <div class="card kpi"><strong>{fmtMoney(cpc)}</strong><span>Costo por clic</span></div>
+    <div class="card kpi"><strong>{fmtNum(totals.conversions)}</strong><span>Conversiones (Ads)</span></div>
+    <div class="card kpi"><strong>{fmtMoney(cpa)}</strong><span>Costo por conversión</span></div>
+    <div class="card kpi"><strong>{leadsCount ?? 0}</strong><span>Consultas recibidas en el sitio</span></div>
+  </div>
+
+  <h2>Evolución diaria</h2>
+  <div class="card"><div class="chart-box"><canvas id="daily"></canvas></div></div>
+  <script id="series-data" type="application/json" set:html={JSON.stringify(series)}></script>
+  <script>
+    import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, Legend } from 'chart.js';
+    Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, Legend);
+    const data = JSON.parse(document.getElementById('series-data')!.textContent || '[]') as { day: string; cost: number; conversions: number; clicks: number }[];
+    const canvas = document.getElementById('daily') as HTMLCanvasElement;
+    new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: data.map((d) => d.day),
+        datasets: [
+          { label: 'Inversión', data: data.map((d) => d.cost), borderColor: '#d10a14', backgroundColor: '#d10a14', tension: 0.25 },
+          { label: 'Clics', data: data.map((d) => d.clicks), borderColor: '#171b1d', backgroundColor: '#171b1d', tension: 0.25, yAxisID: 'y1' },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          y: { position: 'left', beginAtZero: true },
+          y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false } },
+        },
+      },
+    });
+  </script>
+
+  <h2>Por campaña</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Campaña</th><th>Inversión</th><th>Impresiones</th><th>Clics</th><th>CTR</th><th>CPC</th><th>Conversiones</th><th>Costo/conv.</th></tr></thead>
+      <tbody>
+        {campaigns.map((c) => (
+          <tr>
+            <td>{c.name}</td>
+            <td>{fmtMoney(c.cost)}</td>
+            <td>{fmtNum(c.impressions)}</td>
+            <td>{fmtNum(c.clicks)}</td>
+            <td>{c.impressions ? ((c.clicks / c.impressions) * 100).toFixed(2) : '0.00'}%</td>
+            <td>{c.clicks ? fmtMoney(c.cost / c.clicks) : '—'}</td>
+            <td>{fmtNum(c.conversions)}</td>
+            <td>{c.conversions ? fmtMoney(c.cost / c.conversions) : '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>

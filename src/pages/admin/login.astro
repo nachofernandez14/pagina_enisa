@@ -1,0 +1,23 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { supabaseConfigured } from '../../lib/supabase';
+
+export const prerender = false;
+const failed = Astro.url.searchParams.has('error');
+---
+
+<AdminLayout title="Ingresar">
+  <div style="max-width:380px;margin:40px auto">
+    <div class="card">
+      <h1>Ingresar</h1>
+      <p class="muted">Acceso solo para el equipo de ENISA.</p>
+      {!supabaseConfigured && <div class="alert">Falta configurar Supabase (PUBLIC_SUPABASE_URL y PUBLIC_SUPABASE_ANON_KEY).</div>}
+      {failed && <div class="alert">Email o contraseña incorrectos.</div>}
+      <form method="post" action="/api/admin/login" style="margin-top:16px">
+        <label class="field">Email<input type="email" name="email" autocomplete="username" required /></label>
+        <label class="field">Contraseña<input type="password" name="password" autocomplete="current-password" required /></label>
+        <button class="btn btn--red" type="submit" style="width:100%">Entrar</button>
+      </form>
+    </div>
+  </div>
+</AdminLayout>
