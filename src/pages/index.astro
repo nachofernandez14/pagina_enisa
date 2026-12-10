@@ -14,10 +14,10 @@ const pains = [
 const services = [
   { n: '01', title: 'Despacho de importación', text: 'Ingreso de tu mercadería con acompañamiento en todo el proceso aduanero.', href: whatsappUrl('una importación') },
   { n: '02', title: 'Despacho de exportación', text: 'Preparamos y gestionamos la salida de tu carga desde Mendoza.', href: whatsappUrl('una exportación') },
-  { n: '03', title: 'Operaciones en Zona Franca', text: 'Operatoria de tu carga en Zona Franca Mendoza, con oficina en el predio.', href: whatsappUrl('una operación en Zona Franca') },
+  { n: '03', title: 'Operaciones en Zona Franca', text: 'Ingresos y egresos parciales o totales, con oficina dentro del predio.', href: whatsappUrl('una operación en Zona Franca') },
   { n: '04', title: 'Gestión en Puerto Terrestre Mendoza', text: 'Coordinamos tu operación desde adentro del PTM.', href: whatsappUrl('una gestión en el Puerto Terrestre Mendoza') },
   { n: '05', title: 'Logística con flota propia', text: 'Movemos tu carga con vehículos propios, coordinados con el despacho.', href: whatsappUrl('transporte de carga') },
-  { n: '06', title: 'Asesoramiento previo', text: 'Revisamos pasos e información necesaria antes de que avances.', href: whatsappUrl('asesoramiento previo a una operación') },
+  { n: '06', title: 'Asesoramiento previo', text: 'Te damos de alta como importador. Necesitás ser responsable inscripto.', href: whatsappUrl('asesoramiento previo a una operación') },
 ];
 
 const steps = [
@@ -30,7 +30,9 @@ const steps = [
 const faqs = [
   { q: '¿Qué necesito para hacer una primera consulta?', a: 'Contanos qué mercadería querés mover, desde dónde y hacia dónde, y si es importación o exportación. Si no tenés todos los datos, consultanos igual.' },
   { q: '¿Dónde tienen oficinas?', a: 'Dentro del Puerto Terrestre Mendoza y de la Zona Franca. También gestionamos operaciones en Ezeiza y en el Aeropuerto de Mendoza.' },
-  { q: '¿Trabajan con empresas que recién empiezan?', a: 'Sí. Podés consultarnos antes de avanzar con tu primera operación.' },
+  { q: '¿Trabajan con empresas que recién empiezan?', a: 'Sí. En el asesoramiento previo te damos de alta como importador. Para eso tenés que ser responsable inscripto. Consultanos para saber el costo.' },
+  { q: '¿Qué tipo de mercadería manejan?', a: 'Todo tipo de mercadería. Trabajamos habitualmente con neumáticos, maquinarias, vinos, corchos, barricas y todo lo relacionado con la enología.' },
+  { q: '¿Cómo funciona la Zona Franca?', a: 'Hacemos ingresos a Zona Franca: la mercadería ingresa y descarga en un depósito. Después se hace un egreso, que puede ser parcial o por el total de la mercadería.' },
   { q: '¿Cuánto tarda un despacho?', a: 'Depende de la operación y sus requisitos. Contanos tu caso y te damos una estimación.' },
   { q: '¿Coordinan el transporte?', a: 'Sí, contamos con flota propia coordinada por el mismo equipo de despacho.' },
 ];
@@ -45,18 +47,27 @@ const ops = [
 const whens = ['Urgente', 'Este mes', 'Estoy evaluando'];
 
 const logos = [
-  { src: '/logo_guerrini.png', alt: 'Guerrini Neumáticos', h: 34, wrap: false },
-  { src: '/aeb_logo.png', alt: 'AEB Argentina', h: 34, wrap: false },
-  { src: '/VINOEOLOGIlogo.png', alt: 'Vin Oenologie', h: 34, wrap: false },
-  { src: '/logo-laffite.webp', alt: 'Laffitte', h: 34, wrap: false },
-  { src: '/Della-Toffola-Group-logo.jpg', alt: 'Della Toffola', h: 34, wrap: false },
-  { src: '/Unimaq-logo.svg', alt: 'Unimaq SAS', h: 28, wrap: false },
-  { src: '/PNG-Italmaq-02.png', alt: 'Italmaq SA', h: 22, wrap: true },
+  { src: '/logo_guerrini.png', alt: 'Guerrini Neumáticos', dark: false },
+  { src: '/aeb_logo.png', alt: 'AEB Argentina', dark: false },
+  { src: '/cas.png', alt: 'CAS', dark: false },
+  { src: '/Della-Toffola-Group-logo.jpg', alt: 'Della Toffola', dark: false },
+  { src: '/Unimaq-logo.svg', alt: 'Unimaq SAS', dark: false },
+  { src: '/PNG-Italmaq-02.png', alt: 'Italmaq SA', dark: true },
+  { src: '/adamasa.avif', alt: 'Adamasa', dark: false },
+  { src: '/Fenix.png', alt: 'Finca Fénix', dark: true, zoom: 1.9 },
+  { src: '/ClosDeChacras.jpg', alt: 'Bodega Clos de Chacras', dark: false },
+  { src: '/BodegaSottano.png', alt: 'Bodega Sottano', dark: false },
+  { src: '/neumaticosNarvaez.png', alt: 'Neumáticos Narváez', dark: false, zoom: 1.7 },
+  { src: '/logo_ecur_blanco_Uverde.png', alt: 'Ecur', dark: true },
+  { src: '/biamaq-logo-blanco-910.webp', alt: 'Biamaq', dark: true },
+  { src: '/zfmlogistica.png', alt: 'ZFM Logística', dark: true, zoom: 1.5 },
+  { src: '/textil_crisa_srl_logo.jpg', alt: 'Textil Crisa', dark: false, zoom: 1.6 },
+  { src: '/globalvaluepartners.png', alt: 'Global Value Partners', dark: false },
 ];
 ---
 
 <Layout
-  title="Despachante de Aduana en Mendoza | ENISA"
+  title="ENISA - Despachante de aduana en Mendoza"
   description="Despachante de aduana en Mendoza con +30 años, oficinas en Puerto Terrestre y Zona Franca, y operaciones en Ezeiza y el Aeropuerto de Mendoza. Consultá por WhatsApp."
 >
   <div class="landing">
@@ -120,7 +131,10 @@ const logos = [
               <div class="step-col">
                 <strong class="step-title">Contanos sobre la carga</strong>
                 <label class="field">Mercadería<input data-field="carga" placeholder="Ej: maquinaria, vino a granel"></label>
-                <label class="field">Origen / destino<input data-field="ruta" placeholder="Ej: Italia → Mendoza"></label>
+                <div class="field-row">
+                  <label class="field">Origen<input data-field="origen" placeholder="Ej: Italia"></label>
+                  <label class="field">Destino<input data-field="destino" placeholder="Ej: Mendoza"></label>
+                </div>
                 <div class="when-wrap">
                   <span class="when-label">¿Para cuándo?</span>
                   <div class="when-row">
@@ -172,13 +186,15 @@ const logos = [
       </div>
     </section>
 
-    <section class="logos-band">
-      <div class="logos-inner">
-        <p class="logos-eyebrow"><span class="logos-eyebrow-line"></span>Confían en ENISA</p>
-        <div class="logos-row">
-          {logos.map((l) => (
-            <span class:list={['logo-wrap', { 'logo-wrap--dark': l.wrap }]}>
-              <img class="client-logo" src={l.src} alt={l.alt} style={`height:${l.h}px`}>
+    <section class="clients">
+      <div class="clients-head">
+        <p class="clients-title"><span class="eyebrow-line"></span>Empresas que confían en ENISA<span class="eyebrow-line"></span></p>
+      </div>
+      <div class="clients-carousel">
+        <div class="clients-track">
+          {[...logos, ...logos].map((l) => (
+            <span class:list={['logo-wrap', { 'logo-wrap--dark': l.dark }]}>
+              <img class="client-logo" src={l.src} alt={l.alt} loading="lazy" decoding="async" style={l.zoom ? `transform:scale(${l.zoom})` : undefined}>
             </span>
           ))}
         </div>
@@ -228,6 +244,7 @@ const logos = [
               <span class="svc-arrow">→</span>
             </a>
           ))}
+          <p class="services-goods"><strong>Todo tipo de mercadería:</strong> neumáticos, maquinarias, vinos, corchos, barricas e insumos para enología.</p>
         </div>
       </div>
     </section>
@@ -284,19 +301,6 @@ const logos = [
         <div class="cta-band-links">
           <a href="#cotizar" class="cta-band-a" data-track="click_whatsapp" data-location="banda_cotizar">Cotizar mi operación</a>
           <a href={waGeneral} target="_blank" rel="noopener" class="cta-band-b" data-track="click_whatsapp" data-location="banda_whatsapp">WhatsApp</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="testimonio">
-      <div class="testimonio-inner">
-        <img src="/cumplimiento-normativo-volvo.avif" alt="Flota de camiones de ENISA" class="testimonio-img">
-        <div class="testimonio-copy">
-          <p class="eyebrow">Experiencia de cliente</p>
-          <blockquote>
-            <p>“Gracias a ENISA por su excepcional servicio aduanero. Sus soluciones de comercio exterior han hecho nuestro proceso más sencillo y eficiente. Altamente recomendados.”</p>
-            <footer>Mendohard S.A.</footer>
-          </blockquote>
         </div>
       </div>
     </section>
@@ -383,10 +387,9 @@ const logos = [
   .landing-sec { background: #fff; }
   .landing-sec--paper { background: #f2f3f1; }
   @media (max-width: 700px) {
-    .logos-inner { flex-direction: column; align-items: flex-start; }
-    .logos-row { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; justify-items: center; align-items: center; }
     .svc { grid-template-columns: 26px minmax(0, 1fr) 34px; gap: 6px 12px; }
     .svc-arrow { width: 34px; height: 34px; }
+    .field-row { grid-template-columns: 1fr; }
   }
 
   .site-header { position: sticky; top: 0; z-index: 50; background: #171b1d; color: #fff; border-bottom: 1px solid #2c3234; }
@@ -433,6 +436,7 @@ const logos = [
   .op-btn[aria-pressed="true"] { border-color: #d10a14; background: #fdf2f2; }
   .op-code { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; color: #d10a14; }
   .op-label { font-size: 15px; font-weight: 700; line-height: 1.2; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #596166; }
   .field input { height: 48px; border: 1px solid #cbd0cf; border-radius: 4px; padding: 0 14px; font-size: 16px; color: #171b1d; background: #fff; }
   .when-wrap { display: flex; flex-direction: column; gap: 8px; }
@@ -464,16 +468,23 @@ const logos = [
   .stat strong { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
   .stat span { color: #aeb5b8; font-size: 14px; }
 
-  .logos-band { background: #f2f3f1; border-bottom: 1px solid #dce0df; }
-  .logos-inner { max-width: 1240px; margin: 0 auto; padding: 30px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 20px 48px; }
-  .logos-eyebrow { margin: 0; display: flex; align-items: center; gap: 10px; color: #b40711; font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-  .logos-eyebrow-line { width: 26px; height: 2px; background: currentColor; display: inline-block; }
-  .logos-row { flex: 1; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
-  .logo-wrap { display: inline-flex; }
-  .logo-wrap--dark { background: #171b1d; padding: 6px 10px; border-radius: 3px; }
-  .client-logo { max-width: 115px; object-fit: contain; filter: grayscale(1); opacity: .7; mix-blend-mode: multiply; }
-  .logo-wrap--dark .client-logo { max-width: 96px; mix-blend-mode: normal; }
-  .client-logo:hover { filter: none; opacity: 1; }
+  .clients { position: relative; background: #171b1d; border-top: 3px solid #d10a14; padding: clamp(32px, 4vw, 44px) 0; overflow: hidden; }
+  .clients-head { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); text-align: center; }
+  .eyebrow-line { width: 22px; height: 2px; background: #d10a14; display: inline-block; vertical-align: middle; margin: 0 14px 3px; }
+  .clients-title { margin: 0 0 26px; color: #fff; font-size: clamp(17px, 1.9vw, 21px); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .clients-carousel { position: relative; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .clients-track { display: flex; align-items: center; gap: 28px; width: max-content; animation: clients-scroll 42s linear infinite; }
+  .clients-carousel:hover .clients-track { animation-play-state: paused; }
+  .logo-wrap { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; overflow: hidden; height: 72px; min-width: 150px; padding: 10px 22px; background: #fff; border-radius: 4px; transition: transform .2s ease, box-shadow .2s ease; }
+  .logo-wrap:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+  .logo-wrap--dark { background: #0b0d0e; border: 1px solid #333a3d; }
+  .client-logo { max-width: 120px; max-height: 40px; object-fit: contain; }
+  .logo-wrap--dark .client-logo { max-width: 100px; }
+
+  @keyframes clients-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 
   .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; }
   .section-head-main { max-width: 720px; }
@@ -500,6 +511,8 @@ const logos = [
   .svc-text span { color: #596166; font-size: 15px; line-height: 1.5; }
   .svc-arrow { width: 40px; height: 40px; border: 1px solid #171b1d; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
 
+  .services-goods { margin: 14px 0 0; color: #596166; font-size: 14px; line-height: 1.55; }
+  .services-goods strong { color: #171b1d; }
   .presence { background: #171b1d; color: #fff; overflow: hidden; }
   .presence-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 56px clamp(48px, 7vw, 104px); align-items: center; }
   .presence-left { flex: 1 1 420px; min-width: 0; }
@@ -539,15 +552,6 @@ const logos = [
   .cta-band-a:hover { background: #171b1d; color: #fff; }
   .cta-band-b { border: 1px solid rgba(255, 255, 255, .7); color: #fff; }
   .cta-band-b:hover { border-color: #fff; color: #fff; }
-
-  .testimonio { background: #fff; }
-  .testimonio-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 7vw, 96px); align-items: center; }
-  .testimonio-img { flex: 1 1 320px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
-  .testimonio-copy { flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-  .testimonio-copy .eyebrow { margin: 0; }
-  .testimonio blockquote { margin: 0; padding-left: clamp(20px, 3vw, 40px); border-left: 2px solid #d10a14; }
-  .testimonio blockquote p { margin: 0; font-size: clamp(22px, 2.6vw, 32px); font-weight: 650; letter-spacing: -.03em; line-height: 1.35; text-wrap: pretty; }
-  .testimonio footer { margin-top: 20px; font-weight: 800; }
 
   .faq-inner { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 7vw, 104px); align-items: flex-start; }
   .faq-head { flex: 1 1 280px; }
@@ -626,7 +630,7 @@ const logos = [
   :global(.js) .fig.is-in img { transform: scale(1); }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-copy, .quote-card, .hero-bg, .quote-body [data-step]:not([hidden]) { animation: none; }
+    .hero-copy, .quote-card, .hero-bg, .quote-body [data-step]:not([hidden]), .clients-track { animation: none; }
     :global(.js) [data-reveal], :global(.js) .fig img { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
   }
 </style>
@@ -645,7 +649,7 @@ const logos = [
     const fields = card.querySelectorAll<HTMLInputElement>('[data-field]');
     const waBase = 'https://wa.me/5492616524481?text=';
 
-    const state = { step: 1, op: '', opLabel: '', opTxt: '', when: '', carga: '', ruta: '', nombre: '', tel: '' };
+    const state = { step: 1, op: '', opLabel: '', opTxt: '', when: '', carga: '', origen: '', destino: '', nombre: '', tel: '' };
 
     const render = () => {
       steps.forEach((el) => { el.hidden = Number(el.dataset.step) !== state.step; });
@@ -659,7 +663,8 @@ const logos = [
 
       const lines = ['Hola ENISA, quiero cotizar ' + (state.opTxt || 'una operación') + '.'];
       if (state.carga) lines.push('Mercadería: ' + state.carga);
-      if (state.ruta) lines.push('Origen/destino: ' + state.ruta);
+      if (state.origen) lines.push('Origen: ' + state.origen);
+      if (state.destino) lines.push('Destino: ' + state.destino);
       if (state.when) lines.push('Plazo: ' + state.when);
       if (state.nombre) lines.push('Soy ' + state.nombre + '.');
       quote.href = waBase + encodeURIComponent(lines.join('\n'));
@@ -684,7 +689,7 @@ const logos = [
 
     fields.forEach((input) => {
       input.addEventListener('input', () => {
-        const key = input.dataset.field as 'carga' | 'ruta' | 'nombre' | 'tel';
+        const key = input.dataset.field as 'carga' | 'origen' | 'destino' | 'nombre' | 'tel';
         state[key] = input.value;
         render();
       });
@@ -700,7 +705,7 @@ const logos = [
           state.step = 4;
         }
         if (action === 'reset') {
-          Object.assign(state, { step: 1, op: '', opLabel: '', opTxt: '', when: '', carga: '', ruta: '', nombre: '', tel: '' });
+          Object.assign(state, { step: 1, op: '', opLabel: '', opTxt: '', when: '', carga: '', origen: '', destino: '', nombre: '', tel: '' });
           fields.forEach((input) => { input.value = ''; });
         }
         render();
@@ -713,7 +718,7 @@ const logos = [
   document.documentElement.classList.add('js');
 
   const reveals: [string, string][] = [
-    ['.logos-eyebrow', 'up'],
+    ['.clients-title', 'up'],
     ['.section-head-main', 'up'],
     ['.section-side', 'right'],
     ['.services-left .eyebrow', 'up'],
@@ -721,8 +726,6 @@ const logos = [
     ['.services-img', 'clip'],
     ['.presence-left', 'left'],
     ['.presence-card', 'right'],
-    ['.testimonio-img', 'clip'],
-    ['.testimonio-copy', 'right'],
     ['.faq-head', 'left'],
     ['.contact-main', 'left'],
     ['.contact-side', 'right'],
@@ -733,7 +736,6 @@ const logos = [
   ];
 
   const staggers: [string, string, string][] = [
-    ['.logos-row', '.logo-wrap', 'zoom'],
     ['.pains-grid', '.pain-card', 'up'],
     ['.services-list', '.svc', 'right'],
     ['.presence-figs', '.fig', 'clip'],
@@ -757,18 +759,20 @@ const logos = [
     });
   });
 
-  const watched = new Map<Element, HTMLElement>();
+  const watched = new Map<Element, HTMLElement[]>();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      watched.get(entry.target)?.classList.add('is-in');
+      watched.get(entry.target)?.forEach((el) => el.classList.add('is-in'));
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
     const target = el.dataset.reveal === 'clip' && el.parentElement ? el.parentElement : el;
-    watched.set(target, el);
+    const targets = watched.get(target) ?? [];
+    targets.push(el);
+    watched.set(target, targets);
     observer.observe(target);
   });
 
