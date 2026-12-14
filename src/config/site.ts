@@ -5,7 +5,7 @@ export const site = {
   phoneDisplay: '+54 261 652-4481',
   phoneHref: 'tel:+542616524481',
   whatsappNumber: '5492616524481',
-  email: 'administracion@enisa.com.ar',
+  email: 'vitivinicola@enisa.com.ar',
   importEmail: 'importaciones@enisa.com.ar',
   exportEmail: 'exportaciones@enisa.com.ar',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Enisa+Soluciones+Aduaneras+Mendoza',
